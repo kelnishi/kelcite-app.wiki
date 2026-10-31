@@ -1,5 +1,35 @@
-Welcome to the [Kelcite](https://kelcite.app) wiki!
+Welcome to the [Kelcite](https://kelcite.app) wiki. Kelcite is a 3D modeling app for Makers, focused on 3D printing, that runs entirely in the browser.
 
-Help support the project by contributing to this wiki or [sponsoring](/sponsors/kelnishi).
+Development happens in a private repository; this repository tracks the deployed app, feature requests and bug reports. Report a bug or request a feature in the [issue tracker](https://github.com/kelnishi/kelcite-app/issues), and see the [release notes](https://github.com/kelnishi/kelcite-app/blob/main/CHANGELOG.md) for what changed in each version. You can support the project through [sponsorship](https://github.com/sponsors/kelnishi).
 
-Looking to give feedback? Report Bugs or Request Features in the [Issue Tracker](/kelnishi/kelcite-app/issues)
+## New here
+
+Start with [[Workflow-Getting-Started]], then [[Workflow-Import-and-Export]] to bring in a model, and [[Workflow-Prepare-for-Printing]] when it is ready to print.
+
+## How-to workflows
+
+| Goal | Page |
+|---|---|
+| Open the demo, navigate, select | [[Workflow-Getting-Started]] |
+| Bring models in and out, and handle units | [[Workflow-Import-and-Export]] |
+| Fix a scan | [[Workflow-Repair-a-Scan-for-Printing]] |
+| Sculpt with clay | [[Workflow-Sculpt-with-Clay]] |
+| Turn clay into a mesh | [[Workflow-Bake-an-SDF-to-a-Mesh]] |
+| Cut a model apart | [[Workflow-Split-and-Cut-a-Model]] |
+| Paint, decals and texture maps | [[Workflow-Paint-Decals-and-Texture-Maps]] |
+| Hair and strands | [[Workflow-Hair-and-Strands]] |
+| Rig and pose a character | [[Workflow-Rig-and-Pose-a-Character]] |
+| Turn an SVG into a mesh | [[Workflow-Trace-an-SVG-to-a-Mesh]] |
+| Check a model before slicing | [[Workflow-Prepare-for-Printing]] |
+| Keys and preferences | [[Workflow-Keyboard-Shortcuts-and-Preferences]] |
+| Something went wrong | [[Workflow-Troubleshooting]] |
+
+## Tool reference
+
+[[Tool-Create-and-Bake]] · [[Tool-Cut-and-Join]] · [[Tool-Surface-and-Refine]] · [[Tool-Construction-and-Rigging]] · [[Tool-Modifiers]]
+
+## Architecture
+
+How Kelcite is put together, at the level that explains its behavior. Start with [[Architecture-Overview]].
+
+[[Architecture-Scene-Model]] · [[Architecture-Geometry-Engine]] · [[Architecture-Tools-and-Modifiers]] · [[Architecture-Units-and-Files]] · [[Architecture-Rigging-and-Pose]] · [[Architecture-Storage-and-Privacy]] · [[Architecture-Rendering]]
