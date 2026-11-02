@@ -1,18 +1,22 @@
 # Modifiers
 
-A modifier changes an object without changing its underlying data, so it can be adjusted, turned off or removed at any time. Many Kelcite tools are wizards that set up a modifier for you; the Info panel's **Modifiers** section is where you adjust it afterward. Bake makes the result permanent.
+A modifier changes an object without changing its underlying data, so it can be adjusted, turned off or removed at any time. Many Kelcite tools are [[Architecture-Tools-and-Modifiers|wizards that set up a modifier]] for you, and the Info panel's **Modifiers** section is where you adjust it afterward. [[Workflow-Bake-an-SDF-to-a-Mesh|Bake]] makes the result permanent.
 
-## Work with modifiers
+## Working with modifiers
 
-- **See them:** select an object. Its modifiers are listed in the Info panel's **Modifiers** section, applied from top to bottom.
+An object's modifiers apply in the order listed, from top to bottom.
+
+- **See them:** select an object. Its modifiers are listed in the Info panel's **Modifiers** section.
 - **Add one:** use **Add Modifier** in the Modifiers section, or search with **Ctrl+K** (Cmd+K on a Mac) for **Add Extrude modifier**, **Add Boolean modifier**, **Add Decal modifier**, **Add Texture Map modifier**, **Add Hair modifier** or **Add Lattice modifier**.
 - **Limit one to a face group:** right-click a face group on the mesh, or in the Materials list, and choose **Extrude**, **Decal** or **Texture Map**.
 - **Reorder:** drag a modifier's grip, or focus the grip and press **↑** or **↓**.
 - **Turn one off:** uncheck it. It stays in the list.
 - **Read what it does:** hover the modifier's title.
-- **Make it permanent:** Bake (**B**). See [[Workflow-Bake-an-SDF-to-a-Mesh]].
+- **Make it permanent:** Bake (**B**).
 
-## Modifier reference
+## Modifier types
+
+Each modifier is usually made by a tool — [[Tool-Cut-and-Join|Combine]], [[Tool-Create-and-Bake|Clay]], [[Tool-Construction-and-Rigging|Jig]] and others — and its card in the Modifiers section keeps the tool's settings editable.
 
 | Modifier | What it does | Usually made by |
 |---|---|---|
@@ -29,7 +33,9 @@ A modifier changes an object without changing its underlying data, so it can be 
 | **Array** | Repeats this mesh, clay or rig's posed figure in a line, a ring or a grid, each copy changed by its variations. | Array |
 | **Constraint** | Holds this node to a rule the solver keeps while things move. | Jig |
 
-## Constraint types
+Decals, texture maps and masks are how Kelcite [[Workflow-Paint-Decals-and-Texture-Maps|puts images on a model]]. A decal baked into face groups, then raised by an Extrude, turns a drawing [[Workflow-Trace-an-SVG-to-a-Mesh|into relief]].
+
+## Constraints
 
 Constraints keep parts in relation while you move them. Jig sets most of them up; **Add Constraint** in the Modifiers section adds one by hand.
 
@@ -48,9 +54,3 @@ Constraints keep parts in relation while you move them. Jig sets most of them up
 | **Bracket Pos**, **Bracket Rot**, **Bracket Scale** | Keep this node's position, rotation or scale between the minimum and maximum set. |
 | **AABB Align** (bounding-box alignment) | Lines up this node's bounding box with a target's, axis by axis. |
 | **Collision** | Moves this node so its bounding box overlaps the targets', or stays clear of them. |
-
-## Related
-
-- [[Tool-Create-and-Bake]]
-- [[Workflow-Trace-an-SVG-to-a-Mesh]]
-- [[Workflow-Paint-Decals-and-Texture-Maps]]

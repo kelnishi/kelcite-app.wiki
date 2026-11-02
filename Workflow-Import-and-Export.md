@@ -1,15 +1,8 @@
 # Import and Export
 
-**Goal:** bring models, SVGs and images into a scene at the right size, and write the result to a file a slicer or another app can read.
+A model's size depends on what one number in its file means. Some formats say (3MF, STEP), and some do not (STL, OBJ, PLY). Kelcite reads each file in the [[Architecture-Units-and-Files|unit it declares]], or in a unit you set for files without one, so an imported part lands at its real size.
 
-A model's size depends on what one number in its file means. Some formats say (3MF, STEP), and some do not (STL, OBJ, PLY). Kelcite reads each file in the unit it declares, or in a unit you set for files without one, so an imported part lands at its real size.
-
-## Prerequisites
-
-- A scene open in Kelcite. See [[Workflow-Getting-Started]].
-- For STEP files, the **STEP Import** optional download (see below).
-
-## Supported formats
+## Formats
 
 | Direction | Formats |
 |---|---|
@@ -18,57 +11,48 @@ A model's size depends on what one number in its file means. Some formats say (3
 | Export a scene | 3MF, STL, OBJ, GLB, FBX |
 | Export selected images | PNG, JPEG, WebP |
 
-GLB is Kelcite's own document format. A GLB written by Kelcite keeps clay, modifiers and rigs live when Kelcite opens it again.
+GLB is Kelcite's own document format. A GLB written by Kelcite keeps [[Workflow-Sculpt-with-Clay|clay]], [[Tool-Modifiers|modifiers]] and [[Workflow-Rig-and-Pose-a-Character|rigs]] live when Kelcite opens it again.
 
-## Set your units first
+STEP import is an optional download, because its component is too large to ship with the app. You open **Downloads** from the download button beside the Asset Library, from the start screen or from the document list. Once downloaded, it works offline.
 
-1. Open the menu at the top right and choose **Preferences**.
-2. Under **Units**, set **Scene Units**: what one of the scene's numbers is (mm, cm, m or in).
-3. Set **Files Without Units**: what one number is in an STL, OBJ or PLY file. Imports are read in it and exports are written in it.
-4. Set **Display Units**: the unit the panels show lengths in. **Alt+U** cycles it without opening Preferences.
+## Units
 
-## Import a file
+The unit settings decide how every later import and export is read and written, so they are worth setting before the first import. They live under **Units** in **Preferences**, which the menu at the top right opens.
 
-1. Drag the file onto the Kelcite window, or open the **File** menu in the Objects panel and choose **Import…** (**Ctrl+I**, or Cmd+I on a Mac).
-2. Wait while the loading screen lists each step of a large import.
-3. Read any notice that appears. It says what the file held that this version could not bring in.
+| Setting | What it says |
+|---|---|
+| **Scene Units** | What one of the scene's numbers is (mm, cm, m or in) |
+| **Files Without Units** | What one number is in an STL, OBJ or PLY file — imports are read in it and exports are written in it |
+| **Display Units** | The unit the panels show lengths in; **Alt+U** cycles it without opening Preferences |
 
-To place an SVG on a model, drop it onto the model. It becomes a decal on that surface; dropped anywhere else, it stands on the ground. Dropping an image onto clay adds it as a displacement map. See [[Workflow-Paint-Decals-and-Texture-Maps]].
+## Importing
 
-### STEP files
+You import by dragging a file onto the Kelcite window, or by choosing **Import…** from the **File** menu in the Objects panel (**Ctrl+I**, or Cmd+I on a Mac). During a large import, the loading screen lists each step as it runs. A notice appears afterward if the file held anything this version could not bring in, and it says what.
 
-STEP import is an optional download, because its component is too large to ship with the app. Open **Downloads** from the download button beside the Asset Library, from the start screen or from the document list. Once downloaded, it works offline.
+Dropping a file onto a model changes what it becomes. An SVG dropped onto a model becomes a [[Workflow-Paint-Decals-and-Texture-Maps|decal]] on that surface; dropped anywhere else, it stands on the ground. An image dropped onto clay becomes a displacement map.
 
-## Check a model's size
+## Checking a model's size
 
-1. Select the model and look at the **Units** row in the Info panel. It shows the measure the model's numbers are read in, and where that measure came from.
-2. If the model came in at the wrong scale, pick the unit its file was really written in. The model's numbers are reread in that unit, and the change resizes nothing in the file until you commit it.
-3. Click **Commit** to multiply the model's numbers into the scene's unit.
+Each model carries a **measure** — the unit its numbers are read in — and the **Units** row in the Info panel shows it, with where that measure came from. When a model comes in at the wrong scale (typically 25.4 or 10 times too large or small, because the file's unit differs from **Files Without Units**), you pick the unit its file was really written in. Kelcite rereads the model's numbers in that unit and resizes nothing until you commit. **Commit** then multiplies the model's numbers into the scene's unit.
 
-## Export
+## Exporting
 
-1. Select the objects to export. With nothing selected, the whole scene is exported.
-2. Open the **File** menu and choose **Export…** (**Ctrl+E**, or Cmd+E on a Mac).
-3. Choose a **Format** and a **Filename**.
-4. Set the format's options:
-   - **Combine all objects into one file** writes one file. Off, Kelcite downloads one file per object.
-   - **Compress the file** (3MF, on by default) makes the file about a seventh of the size.
-   - **Include bake snapshot to maximize compatibility** (GLB) adds baked copies of clay, hair and lattices for software that cannot read Kelcite's live data.
-5. Click **Export**.
+Export writes the selection, or the whole scene when nothing is selected. You choose **Export…** from the **File** menu (**Ctrl+E**, or Cmd+E on a Mac), pick a **Format** and a **Filename**, set the format's options and click **Export**.
 
-STL and OBJ files are written in the **Files Without Units** setting. Every file Kelcite exports names the Kelcite version that wrote it.
+| Option | Effect |
+|---|---|
+| **Combine all objects into one file** | Writes one file; off, Kelcite downloads one file per object |
+| **Compress the file** | 3MF only, on by default; makes the file about a seventh of the size |
+| **Include bake snapshot to maximize compatibility** | GLB only; adds baked copies of clay, hair and lattices for software that cannot read Kelcite's live data |
 
-## What to expect
+STL and OBJ files are written in the **Files Without Units** setting. Every file Kelcite exports names the Kelcite version that wrote it. An OBJ export downloads its `.mtl` and texture files as separate files, so the browser may ask to allow several downloads. 3MF and OBJ carry materials, and 3MF can also carry [[Workflow-Prepare-for-Printing|filament assignments]].
 
-- An OBJ export downloads its `.mtl` and texture files as separate files. The browser may ask to allow several downloads.
-- 3MF and OBJ carry materials; 3MF can also carry filament assignments. See [[Workflow-Prepare-for-Printing]].
+STL, 3MF and OBJ hold triangle meshes, while clay, Extrude and displacing texture maps have no triangles until they are [[Workflow-Bake-an-SDF-to-a-Mesh|baked]]. The Export dialog refuses them, explains why and opens Bake on them. You can bake and export again, hide those objects, or export GLB to keep them editable.
 
-## Common problems
+## When an import or export fails
 
-- **The export is refused because of clay or modifiers.** STL, 3MF and OBJ hold triangle meshes, and clay, Extrude and displacing texture maps have no triangles until they are baked. The Export dialog explains this and opens Bake on them. Bake, then export again, or hide those objects. To keep them editable, export GLB instead. See [[Workflow-Bake-an-SDF-to-a-Mesh]].
-- **A model is 25.4 or 10 times too large or small.** The file's unit differs from **Files Without Units**. Fix it with the Units row, as above.
-- **"Kelcite doesn't recognize this kind of file."** The format is not supported. Convert it to STL, 3MF, OBJ or GLB in another app.
-- **"It is too large for the memory this browser gives Kelcite."** Try a desktop browser with more memory available, or reduce the model first in the app that made it.
-- **"It was saved by a newer Kelcite than this one."** Open the Kelcite name at the top left, then **About Kelcite → Check for updates**.
-
-More fixes are on [[Workflow-Troubleshooting]].
+| Message or symptom | Cause and fix |
+|---|---|
+| **"Kelcite doesn't recognize this kind of file."** | The format is not supported. Convert it to STL, 3MF, OBJ or GLB in another app. |
+| **"It is too large for the memory this browser gives Kelcite."** | Try a desktop browser with more memory available, or reduce the model first in the app that made it. |
+| **"It was saved by a newer Kelcite than this one."** | Open the Kelcite name at the top left, then **About Kelcite → Check for updates**. |

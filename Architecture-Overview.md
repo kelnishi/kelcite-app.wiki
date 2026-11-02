@@ -1,6 +1,6 @@
 # Architecture Overview
 
-This page answers how Kelcite is put together, and why it runs entirely in your browser. The other architecture pages each take one part of the picture in more depth.
+Kelcite is a 3D modeling app for 3D printing, and it runs entirely in your browser.
 
 ## Why client-side
 
@@ -12,7 +12,7 @@ The cost is that your computer does all the work. A boolean on a dense scan or a
 
 Kelcite is a progressive web app (PWA). The first visit downloads the app and stores it in the browser's cache; later visits start from that cache. A newer version installs in the background and takes effect on the next load, or immediately when you accept the update prompt (the open document is saved first).
 
-There is no account, no login and no server-side copy of your work. See [[Architecture-Storage-and-Privacy]] for what does and does not leave the browser.
+There is no account, no login and no server-side copy of your work, because [[Architecture-Storage-and-Privacy|documents stay in the browser]] until you save a file.
 
 ## Layers
 
@@ -25,17 +25,17 @@ The app has four layers. Each one hands work to the next one down and gets resul
 | Viewport | The 3D view, gizmos, selection and hover overlays | Main thread and GPU (Three.js, WebGL, WebGPU where available) |
 | Geometry engine | Booleans, meshing clay, repair, segmentation, rigging solves, file parsing | Web workers, mostly WebAssembly |
 
-The interface and viewport read the scene state; tools change it. Anything slow goes to a worker, and its result comes back as a scene edit. [[Architecture-Geometry-Engine]] explains that split.
+The interface and the [[Architecture-Rendering|viewport]] read the scene state; tools change it. Anything slow goes to a worker in the [[Architecture-Geometry-Engine|geometry engine]], and its result comes back as a scene edit.
 
 ## The editing model
 
-A document is a tree of nodes. A mesh, a clay body, a pin, a wire, an image and a bone are all nodes. Many changes are stored as **modifiers** on a node rather than written into its geometry, so you can adjust or remove them later. **Bake** turns a node and its modifiers into plain mesh geometry, which is what printers and most other software need. [[Architecture-Scene-Model]] covers the tree and the modifier stack.
+A document is a [[Architecture-Scene-Model|tree of nodes]]. A mesh, a clay body, a pin, a wire, an image and a bone are all nodes. Many changes are stored as **modifiers** on a node rather than written into its geometry, so you can adjust or remove them later. **Bake** turns a node and its modifiers into plain mesh geometry, which is what printers and most other software need ([[Workflow-Bake-an-SDF-to-a-Mesh|baking clay to a mesh]] walks through it).
 
-Tools are the way you change the scene. Most show a preview while you adjust them and apply the change when you commit (Space, or the accept button). Every committed change is an undo step. [[Architecture-Tools-and-Modifiers]] describes the tool families.
+[[Architecture-Tools-and-Modifiers|Tools]] are the way you change the scene. Most show a preview while you adjust them and apply the change when you commit (Space, or the accept button). Every committed change is an undo step.
 
 ## Open source components
 
-Kelcite builds on open source libraries for the heavy lifting. The ones a user is most likely to meet by name:
+Kelcite builds on open source libraries for the heavy lifting. These are the ones a user is most likely to meet by name.
 
 | Library | Used for |
 |---|---|
@@ -44,15 +44,3 @@ Kelcite builds on open source libraries for the heavy lifting. The ones a user i
 | Assimp | Importing the long tail of mesh formats |
 | Open CASCADE (via an optional download) | Importing STEP files |
 | ONNX Runtime with SlimSAM (via an optional download) | The Rig tool's Refine with vision |
-
-## Architecture pages
-
-| Page | Question it answers |
-|---|---|
-| [[Architecture-Scene-Model]] | What is in a document, and how non-destructive edits work |
-| [[Architecture-Geometry-Engine]] | Why some operations take time, and what Bake does |
-| [[Architecture-Tools-and-Modifiers]] | What each tool family is for, and how wizards differ from modifiers |
-| [[Architecture-Units-and-Files]] | What a number means, and which file formats carry units |
-| [[Architecture-Rigging-and-Pose]] | How rigs, weights, poses and clips fit together |
-| [[Architecture-Storage-and-Privacy]] | Where documents live, and what leaves the browser |
-| [[Architecture-Rendering]] | How the 3D view draws the scene, and what its colors mean |

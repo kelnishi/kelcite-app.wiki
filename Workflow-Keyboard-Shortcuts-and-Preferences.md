@@ -1,19 +1,12 @@
 # Keyboard Shortcuts and Preferences
 
-**Goal:** learn the default keys, change them, and set the preferences that affect sizes, files and navigation.
+Every tool has a single-letter key, and pressing that key again while the tool is open runs the tool's most common action, such as cycling its mode. Knowing the keys of the tools you use most saves a trip to the palette for each step. On a Mac, **Ctrl** is **Cmd**: Kelcite treats the two as one modifier so the same bindings work on every platform.
 
-Every tool has a single-letter key, and pressing that key again while the tool is open runs the tool's most common action, such as cycling its mode. Learning the keys of the tools you use most saves a trip to the palette for each step.
-
-On a Mac, **Ctrl** in the tables below is **Cmd**. Kelcite treats the two as one modifier so the same bindings work on every platform.
-
-## See and change the keys
-
-- Press **Shift+?**, or click **?** at the bottom right, for the keyboard cheatsheet.
-- Hover a tool's icon in the palette to see its key.
-- **Ctrl+K** opens the search, which lists every tool with its key.
-- To change a key, open the menu at the top right and choose **Keybindings**.
+Kelcite shows the keys in several places. **Shift+?**, or **?** at the bottom right, opens the keyboard cheatsheet. Hovering a tool's icon in the palette shows its key, and **Ctrl+K** opens a search that lists every tool with its key. **Keybindings**, in the menu at the top right, changes them.
 
 ## Global keys
+
+Global keys act on the document, the selection and the view rather than on one tool.
 
 | Key | Action |
 |---|---|
@@ -43,6 +36,8 @@ On a Mac, **Ctrl** in the tables below is **Cmd**. Kelcite treats the two as one
 
 ### View toggles
 
+The **Alt** keys change what the view draws without changing the scene.
+
 | Key | Toggles |
 |---|---|
 | **Alt+W** | Wireframe |
@@ -56,6 +51,8 @@ On a Mac, **Ctrl** in the tables below is **Cmd**. Kelcite treats the two as one
 | **Alt+U** | Cycle display units: mm, cm, m, in |
 
 ## Tool keys
+
+The palette orders the tools by what they work on: [[Tool-Construction-and-Rigging|placing and relating parts]], [[Tool-Cut-and-Join|cutting and joining solids]], [[Tool-Surface-and-Refine|a mesh's own triangles]], and [[Tool-Create-and-Bake|making new geometry and baking it]].
 
 | Key | Tool | Pressing the key again |
 |---|---|---|
@@ -83,6 +80,8 @@ On a Mac, **Ctrl** in the tables below is **Cmd**. Kelcite treats the two as one
 | **B** | Bake | |
 
 ### Keys inside tools
+
+While a tool is open, some keys take a meaning of their own within it.
 
 | Tool | Key | Action |
 |---|---|---|
@@ -113,9 +112,11 @@ On a Mac, **Ctrl** in the tables below is **Cmd**. Kelcite treats the two as one
 
 ## Preferences
 
-Open the menu at the top right and choose **Preferences**. It has two tabs, **General** and **Data**.
+Preferences hold the settings that apply across documents: units, file defaults, colors and navigation. **Preferences**, in the menu at the top right, has two tabs, **General** and **Data**.
 
 ### General
+
+The **Units** section sets what the scene's numbers mean and what [[Architecture-Units-and-Files|files without a unit]] are read in.
 
 | Section | Settings |
 |---|---|
@@ -132,15 +133,10 @@ Open the menu at the top right and choose **Preferences**. It has two tabs, **Ge
 
 ### Data
 
-The Data tab moves your setup between browsers and resets it.
+The Data tab moves your setup between browsers and resets it. Kelcite keeps that setup in [[Architecture-Storage-and-Privacy|this browser's storage]].
 
 - **Export settings** and **Import settings** copy keybindings, tool settings and preferences to another Kelcite as one file.
 - **Tool settings**: tools reopen on the options you last chose. **Reset all tool settings** returns every tool to factory defaults, and each tool has its own reset.
 - **Remember tool mode between invocations** reopens tools in the mode you left them in, such as Move's rotate.
 - **Storage** shows how much this browser holds for Kelcite.
 - **Reset everything…** clears documents, the Asset Library, settings and downloads from this browser. Export what you want to keep first; this cannot be undone.
-
-## Related
-
-- [[Workflow-Getting-Started]]
-- [[Workflow-Troubleshooting]]
