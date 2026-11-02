@@ -2,6 +2,8 @@
 
 Many printed figures start as a character in a neutral stance, such as an A-pose or T-pose. Reposing one by editing its triangles is slow and breaks the surface. A rig moves the surface with a skeleton instead, so a new pose is a matter of turning joints. Bake then freezes that pose into an ordinary mesh for printing. Kelcite's Rig tool builds the skeleton and its weights, the Pose tool and the Timeline move it, and the Pose step of Bake makes the result printable ([[Workflow-Rig-and-Pose-a-Character|rigging and posing a character]] walks through the whole path).
 
+![From a figure in rest pose through Rig, Weights, Pose and the Timeline, and a self-intersection check, to the Pose step of Bake](images/arch-rigging-and-pose.svg)
+
 ## The pieces of a rig
 
 A rig is a subtree in the [[Architecture-Scene-Model|scene]]. Copying, deleting or saving the rig's group takes all of it along.

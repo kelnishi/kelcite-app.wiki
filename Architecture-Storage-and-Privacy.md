@@ -4,6 +4,8 @@ Kelcite has no server-side storage, no account and no analytics. Your documents 
 
 The flip side is that the browser is the only place a document lives until you save it as a file. Browser storage is durable in normal use, but it belongs to the browser profile. Clearing site data for Kelcite, or using a private window, removes it.
 
+![The open document autosaves to IndexedDB inside the browser profile; requests come in from Kelcite's site, optional downloads, asset sources and a SpaceMouse bridge; a document leaves only as a saved file](images/arch-storage-and-privacy.svg)
+
 ## Where documents live
 
 The document list on the start page is read from the browser's IndexedDB storage. Each document keeps several records there.

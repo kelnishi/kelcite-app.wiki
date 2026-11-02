@@ -56,6 +56,8 @@ A posed rig bakes through the [[Architecture-Rigging-and-Pose|Pose step]], which
 
 Clay baking is where most of the time goes. The cost grows with the resolution you pick: halving the cell size gives roughly four times the surface to compute. Bake sizes the mesh either by cell size or by a target triangle count, and shows a preview before you commit, so you can trade detail against time and file size ([[Workflow-Bake-an-SDF-to-a-Mesh|baking clay to a mesh]] covers the settings). On a machine with WebGPU, the contouring runs on the graphics card, which is usually much faster than the CPU path.
 
+![On Bake, a clay body goes to contouring on the GPU or in a worker, a mesh's booleans go to Manifold in a worker, and both come back to the main thread as a baked mesh](images/arch-geometry-engine.svg)
+
 ## Why results can differ between machines
 
 The engine aims for results that depend only on the document and the settings. GPU meshing is written to give the same output across runs. Some limits are still physical: a machine without WebGPU uses the CPU path, and a browser tab with less memory can fail on a very large bake where another succeeds. When a solver cannot produce a result, Kelcite reports the failure; it never substitutes a lower-quality answer.
