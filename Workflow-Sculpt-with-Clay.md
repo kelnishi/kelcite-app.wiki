@@ -17,7 +17,7 @@ While Clay is open, **T** cycles the gizmo between translate, rotate and scale, 
 
 ## Shaping it
 
-A selected clay shape shows four shape controls in the Tool panel and the Info panel.
+Each primitive takes its own shape controls. **Round** and **Threshold** apply to every primitive, **Tension** to Platonic and Cylinder, and **Draft** to Cylinder and Polygon. The Clay tool's panel shows the ones that apply to the primitive being placed. On a selected clay shape, the Info panel shows Tension and Draft with the primitive's other parameters, while Round and Threshold are modifiers in its Modifiers section, which **Add Modifier** can add later.
 
 | Control | Effect |
 |---|---|

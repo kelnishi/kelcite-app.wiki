@@ -13,6 +13,8 @@ A multi-material printer assigns a filament to each region of a model, so color 
 3. Choose a mode; pressing **P** again switches between them. **Fill** floods a region bounded by traces and existing face-group borders, when you click the region. **Brush** paints the triangles under a sphere, and **Shift+scroll** resizes the brush.
 4. Click **Dismiss** when you are done.
 
+![Paint open on the demo's painted ball, with the Fill and Brush modes and the Face Group Palette](images/Workflow-Paint-Decals-and-Texture-Maps-1-paint-panel.png)
+
 Paint works triangle by triangle, so a brushed border follows the triangle edges. A smooth border comes from drawing it first with [[Tool-Construction-and-Rigging|Trace]], then filling the region it bounds.
 
 Each face group becomes a material of the mesh. A 3MF export carries the materials, ready to [[Workflow-Prepare-for-Printing|map to filaments]].
@@ -55,6 +57,8 @@ A **texture map** reads an image's brightness as height, and light parts rise. I
 3. Choose the image under **Image Source**.
 4. Set **Mode** to **Displacement** and set **Scale**, the most the light parts rise above the **Bias**.
 5. Under **Face Groups**, switch on only the painted group, to keep the relief to that area.
+
+![The demo's brick wall and its Texture Map modifier card: the Brick map image in Displacement mode, Scale and Bias, and Face Groups with only group 1 switched on](images/Workflow-Paint-Decals-and-Texture-Maps-2-texture-map-card.png)
 
 On clay, dropping an image onto it adds the image and a displacing texture map in one step. The demo's **Texture map** and **Displacement** stops show both. A displacing texture map stays live until baked, and has to be baked before exporting for print.
 

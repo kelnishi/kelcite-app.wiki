@@ -8,6 +8,8 @@ The model has to be [[Workflow-Repair-a-Scan-for-Printing|manifold]] to receive 
 
 Dragging the SVG file onto a model in the scene turns it into a [[Tool-Modifiers|Decal modifier]] on that surface. With the model selected, the Info panel's Modifiers section adjusts the decal's placement.
 
+![The demo's decal ball: a checker SVG projected onto it, and its Decal modifier card in the Info panel's Modifiers section](images/Workflow-Trace-an-SVG-to-a-Mesh-1-decal-card.png)
+
 An SVG dropped anywhere other than a model stands on the ground as its own node. **Add Modifier** in a model's Modifiers section adds a decal to it afterward, and so does searching **Add Decal modifier** with **Ctrl+K**.
 
 ## Strokes and pixels
@@ -28,6 +30,8 @@ Relief comes from an Extrude modifier, which raises a face group off the surface
 2. Set **Depth**. A positive depth raises the group; a negative depth sinks it.
 3. Set **Inset** and **Direction** if the walls should taper or the extrusion should run along a particular axis. **Along Average Normal** raises the patch straight off its surface.
 4. Repeat for each group that should change height.
+
+![An Extrude modifier limited to face group 1 of a painted ball, raising it 1 mm along its normals, with the Face Groups, Wall Groups, Depth, Inset, Direction and End Limit settings](images/Workflow-Trace-an-SVG-to-a-Mesh-2-extrude-card.png)
 
 The extrusion's side walls get a face group of their own, which baking turns into a material named after the top's.
 

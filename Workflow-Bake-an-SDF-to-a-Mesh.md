@@ -8,13 +8,13 @@ Bake works on the selection: the clay, or the mesh that carries live [[Tool-Modi
 
 1. Select the objects to bake.
 2. Press **B**, or click [[Tool-Create-and-Bake|Bake]] in the tool palette.
-3. On the **SDF to Mesh** card, choose a **Method**:
+3. On the **SDF to Mesh** card, choose a **Method**. Its buttons carry the method's initials, and hovering one shows the full name:
 
-   | Method | Description |
-   |---|---|
-   | **Dual Contouring** | Best all-around quality, sharp features and smooth curves |
-   | **Surface Nets** | Smooth meshes, fast and simple |
-   | **Marching Cubes** | Classic approach, uniform voxel grid |
+   | Button | Method | Description |
+   |---|---|---|
+   | **DC** | Dual Contouring | Best all-around quality, sharp features and smooth curves |
+   | **SN** | Surface Nets | Smooth meshes, fast and simple |
+   | **MC** | Marching Cubes | Classic approach, uniform voxel grid |
 
 4. Choose a **Size**. **Cell size** sets the largest cell the mesh may have, and a smaller cell gives more detail and more triangles. **Target triangles** sets the most triangles the mesh may have instead; Bake meshes the clay a few times to find the cell size that comes closest without going over, and shows the count and cell it reached.
 5. Set **Detail** if the clay carries displaced relief. Where the relief varies by more than this across a cell, the cell is split, up to two levels finer. At 0 the mesh is even.

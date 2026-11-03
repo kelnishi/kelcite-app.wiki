@@ -24,6 +24,8 @@ For **By hand**, each click on the figure places a joint of a chain. Each joint 
 
 The chain list shows the result. Picking a chain or joint shows the edits that apply to it, such as **Re-fit**, **Add chain** and **Add fingers**.
 
+![The Rig tool's Skeleton stage on the demo mannequin: the Humanoid, Generic and By hand methods above the list of chains, and the joints drawn on the figure](images/Workflow-Rig-and-Pose-a-Character-1-skeleton-stage.png)
+
 ### Weights
 
 Weights say how strongly each bone moves each part of the mesh.
@@ -32,6 +34,8 @@ Weights say how strongly each bone moves each part of the mesh.
 2. Click **Bind**. Kelcite binds each mesh to the bones with automatic weights.
 3. Turn on **Show weights** to see a bone's weight, from none to full.
 4. Drag on the figure to paint a correction. Alt-click picks the bone under the cursor, and **Shift+scroll** resizes the brush.
+
+![The Weights stage with Show weights on: the left upper arm's weight colors the arm from none to full, and the panel shows the Bind, Weight Classes, Bone Regions and Paint sections](images/Workflow-Rig-and-Pose-a-Character-2-weights-stage.png)
 
 Clothing and rigid parts such as props, eyes or a helmet are weighted when you bind, but do not affect the skeleton fit.
 
@@ -47,6 +51,8 @@ Pose turns bones directly or pulls joints by IK, the bones above a pulled joint 
 2. Click the figure, a joint, or a bone row to pick a bone.
 3. Turn the bone with the rings, or type its angles.
 4. Drag a joint, or the arrows beside it, to pull it by IK.
+
+![The Pose tool on the demo's posed figure: the left forearm picked, with its rotation rings in the scene and its angles in the Pose panel, and the Timeline below the scene](images/Workflow-Rig-and-Pose-a-Character-3-pose-tool.png)
 
 A few keys handle locking, mirroring and clearing:
 

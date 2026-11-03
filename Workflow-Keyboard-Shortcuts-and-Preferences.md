@@ -4,6 +4,8 @@ Every tool has a single-letter key, and pressing that key again while the tool i
 
 Kelcite shows the keys in several places. **Shift+?**, or **?** at the bottom right, opens the keyboard cheatsheet. Hovering a tool's icon in the palette shows its key, and **Ctrl+K** opens a search that lists every tool with its key. **Keybindings**, in the menu at the top right, changes them.
 
+![The keyboard cheatsheet beside the view buttons, listing the general and system keys with their Mac symbols](images/Workflow-Keyboard-Shortcuts-and-Preferences-1-cheatsheet.png)
+
 ## Global keys
 
 Global keys act on the document, the selection and the view rather than on one tool.
@@ -118,6 +120,8 @@ Preferences hold the settings that apply across documents: units, file defaults,
 
 The **Units** section sets what the scene's numbers mean and what [[Architecture-Units-and-Files|files without a unit]] are read in.
 
+![Preferences on the General tab: the Units, Import / Export, Tools and Manufacturing sections, and the start of the Mesh Colors palette](images/Workflow-Keyboard-Shortcuts-and-Preferences-2-preferences-general.png)
+
 | Section | Settings |
 |---|---|
 | **Units** | **Scene Units**, what one of the scene's numbers is; **Files Without Units**, the unit for STL, OBJ and PLY files; **Display Units**, the unit panels show |
@@ -140,3 +144,5 @@ The Data tab moves your setup between browsers and resets it. Kelcite keeps that
 - **Remember tool mode between invocations** reopens tools in the mode you left them in, such as Move's rotate.
 - **Storage** shows how much this browser holds for Kelcite.
 - **Reset everything…** clears documents, the Asset Library, settings and downloads from this browser. Export what you want to keep first; this cannot be undone.
+
+![Preferences on the Data tab: Export and Import under Transfer, each tool's settings with its own reset, Reset all tool settings, and Keybindings](images/Workflow-Keyboard-Shortcuts-and-Preferences-3-preferences-data.png)

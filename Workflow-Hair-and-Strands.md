@@ -12,6 +12,8 @@ The Hair tool is a wizard that adds a Hair modifier to the mesh.
 2. Click the color region the hair should grow from. Kelcite adds a Hair modifier, with strands from the region out to a wall.
 3. If the mesh has several Hair modifiers, press **Y** again to cycle through them. **M** cycles the surface preview.
 
+![The Hair tool on the demo's dome: strands from its top color region out to a hull wall around it, with the hair's strand counts in the Hair panel](images/Workflow-Hair-and-Strands-1-strands-and-wall.png)
+
 ## Strand placement
 
 The **Placement** strategy decides where strands stand on the region, and so how the hair reads once printed. Hovering a tab shows a picture of its layout.
@@ -24,6 +26,8 @@ The **Placement** strategy decides where strands stand on the region, and so how
 | **Cellular** | Clumps with bare gaps. **Iterations** sets clump size, and **Clumping** sets edge sharpness from 0 (scattered) to 1 (hard-edged). | Tufts, patchy fur, moss, grass |
 
 **Density** sets how many strands grow. **Seed** picks a different random layout for the strategies that use one.
+
+![The Hair panel's Placement section with Stratified chosen among Grid, Stratified, Poisson and Cellular, and its Density, Stratum size, Seed and pitch sliders](images/Workflow-Hair-and-Strands-2-placement.png)
 
 ## Walls
 

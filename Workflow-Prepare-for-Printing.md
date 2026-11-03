@@ -26,6 +26,8 @@ Touching shapes print as one solid once [[Tool-Cut-and-Join|Combine]]'s **Union*
 
 Clay, Extrude, displacement, hair, lattices and arrays have no triangles until [[Workflow-Bake-an-SDF-to-a-Mesh|baked]]. You select them and press **B**. The Export dialog refuses STL, 3MF and OBJ while any of these are visible and unbaked, and opens Bake on them for you.
 
+![The Export dialog refusing 3MF for the demo's brick wall, whose texture map is not yet baked](images/Workflow-Prepare-for-Printing-1-export-refused.png)
+
 ## Triangle count
 
 A mesh denser than the printer's resolution slows the slicer without adding detail. Refine reduces it: you select the mesh, press **T**, choose **Simplify**, and set **Tolerance**, the largest distance the surface may move.
@@ -39,6 +41,8 @@ For a multi-material print, each material of the mesh becomes a filament assignm
 3. To have new materials, such as the face groups a bake creates, take the closest-colored filament as they appear, turn on **Auto-map filaments** under **Preferences → Manufacturing**.
 4. In **Preferences → Manufacturing**, set **3MF filament format** to match your slicer: **Bambu** or **Slic3rPE**.
 
+![The Auto Setup Filaments dialog: the scene's colors, the filament type and color source, the number of filaments, Closest color match as the mapping strategy, and the meshes to map](images/Workflow-Prepare-for-Printing-2-auto-setup.png)
+
 ## Export
 
 A 3MF opens in the slicer with its parts, materials and filament slots. An STL holds geometry only, written in the **Files Without Units** unit.
@@ -47,6 +51,8 @@ A 3MF opens in the slicer with its parts, materials and filament slots. An STL h
 2. Choose **3MF** to keep materials and filament assignments, or **STL** for a plain single-color mesh.
 3. Leave **Compress the file** on for 3MF; the file is about a seventh of the size.
 4. Click **Export**.
+
+![The Export dialog for a painted ball, with 3MF (.3mf) as the format and Compress the file on](images/Workflow-Prepare-for-Printing-3-export-dialog.png)
 
 ## Common problems
 
