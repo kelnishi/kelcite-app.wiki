@@ -44,6 +44,8 @@ On [[Workflow-Import-and-Export|import]], a format that names its unit either ta
 | STL, OBJ, PLY | No | Read in the unit for files without one, and tagged with it | Written in the unit for files without one (STL, OBJ) |
 | Other mesh formats (3DS, AMF, X3D, DXF, IFC, Blender and more) | Not read | Read in the unit for files without one, like STL | Not exported |
 
+![A length of 2 from a 3MF file in inches: stored as 2 with an inch measure, shown as 50.8 mm, exported to STL as 50.8, and stored as 50.8 after Commit](images/arch-units-and-files.svg)
+
 A unit Kelcite has no setting for, such as microns or feet in a 3MF or STEP file, is converted to the nearest one it has.
 
 ## Exporting for printing

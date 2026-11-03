@@ -32,6 +32,8 @@ A **modifier** is an edit stored on a node rather than applied to its geometry. 
 
 Modifiers run in the order the Modifiers panel lists them. Each one takes the result of the one before.
 
+![A scene tree beside the modifier stack of one mesh: its geometry, then a Difference with another node, then a Decal from an SVG node, then the result](images/arch-scene-model.svg)
+
 | Modifier | Applies to | What it does |
 |---|---|---|
 | Union, Difference, Intersect | Mesh, clay | Booleans against other nodes, or against every node on chosen layers |

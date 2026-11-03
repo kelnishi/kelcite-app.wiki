@@ -20,6 +20,8 @@ Drawing runs on the main thread and the GPU. Geometry work runs elsewhere, in th
 
 Ray marching is why clay looks perfectly smooth at any zoom: the view reads the shape function directly. It is also why a clay body can look finished in the view and still need [[Workflow-Bake-an-SDF-to-a-Mesh|Bake]] before a slicer can read it.
 
+![A mesh is rasterized; clay, and a mesh turned into clay through its distance field, are ray marched; both reach the 3D view, and Bake turns clay into a mesh](images/arch-rendering.svg)
+
 ## Why objects appear in stages on open
 
 The browser has to compile a shader program for each kind of material before it can draw it. A document with many materials, such as the demo, would freeze the app while that happened. Kelcite instead compiles them in the background where the browser supports it, and leaves each object out of the view until its shaders are ready. The Object Browser shows a spinner beside a [[Architecture-Scene-Model|node]] that is still preparing. A load screen covers the view until the document is ready to use.

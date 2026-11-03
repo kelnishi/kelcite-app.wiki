@@ -22,10 +22,12 @@ The app has four layers. Each one hands work to the next one down and gets resul
 |---|---|---|
 | Interface | Docked panels, the tool palette, the inspector, dialogs | Main thread (React) |
 | Scene state | The document: nodes, modifiers, geometry, materials, layers, undo history | Main thread (in-memory store) |
-| Viewport | The 3D view, gizmos, selection and hover overlays | Main thread and GPU (Three.js, WebGL, WebGPU where available) |
-| Geometry engine | Booleans, meshing clay, repair, segmentation, rigging solves, file parsing | Web workers, mostly WebAssembly |
+| Viewport | The 3D view, gizmos, selection and hover overlays | Main thread and GPU (Three.js on WebGL) |
+| Geometry engine | Booleans, meshing clay, repair, segmentation, rigging solves, file parsing | Web workers, mostly WebAssembly, and the GPU (WebGPU) where available |
 
 The interface and the [[Architecture-Rendering|viewport]] read the scene state; tools change it. Anything slow goes to a worker in the [[Architecture-Geometry-Engine|geometry engine]], and its result comes back as a scene edit.
+
+![The interface, viewport, scene state, geometry engine and browser storage inside the browser; only the app comes in, and a document leaves only as a saved file](images/arch-overview.svg)
 
 ## The editing model
 
