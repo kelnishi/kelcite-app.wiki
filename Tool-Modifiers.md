@@ -1,6 +1,6 @@
 # Modifiers
 
-A modifier changes an object without changing its underlying data, so it can be adjusted, turned off or removed at any time. Many Kelcite tools are [[Architecture-Tools-and-Modifiers|wizards that set up a modifier]] for you, and the Info panel's **Modifiers** section is where you adjust it afterward. [[Workflow-Bake-an-SDF-to-a-Mesh|Bake]] makes the result permanent.
+A modifier changes an object without changing its underlying data, so it can be adjusted, turned off or removed at any time. Many Kelcite tools are [wizards that set up a modifier](Architecture-Tools-and-Modifiers) for you, and the Info panel's **Modifiers** section is where you adjust it afterward. [Bake](Workflow-Bake-an-SDF-to-a-Mesh) makes the result permanent.
 
 ## Working with modifiers
 
@@ -16,7 +16,7 @@ An object's modifiers apply in the order listed, from top to bottom.
 
 ## Modifier types
 
-Each modifier is usually made by a tool — [[Tool-Cut-and-Join|Combine]], [[Tool-Create-and-Bake|Clay]], [[Tool-Construction-and-Rigging|Jig]] and others — and its card in the Modifiers section keeps the tool's settings editable.
+Each modifier is usually made by a tool — [Combine](Tool-Cut-and-Join), [Clay](Tool-Create-and-Bake), [Jig](Tool-Construction-and-Rigging) and others — and its card in the Modifiers section keeps the tool's settings editable.
 
 | Modifier | What it does | Usually made by |
 |---|---|---|
@@ -33,7 +33,7 @@ Each modifier is usually made by a tool — [[Tool-Cut-and-Join|Combine]], [[Too
 | **Array** | Repeats this mesh, clay or rig's posed figure in a line, a ring or a grid, each copy changed by its variations. | Array |
 | **Constraint** | Holds this node to a rule the solver keeps while things move. | Jig |
 
-Decals, texture maps and masks are how Kelcite [[Workflow-Paint-Decals-and-Texture-Maps|puts images on a model]]. A decal baked into face groups, then raised by an Extrude, turns a drawing [[Workflow-Trace-an-SVG-to-a-Mesh|into relief]].
+Decals, texture maps and masks are how Kelcite [puts images on a model](Workflow-Paint-Decals-and-Texture-Maps). A decal baked into face groups, then raised by an Extrude, turns a drawing [into relief](Workflow-Trace-an-SVG-to-a-Mesh).
 
 ## Constraints
 

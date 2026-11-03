@@ -54,7 +54,7 @@ The **Alt** keys change what the view draws without changing the scene.
 
 ## Tool keys
 
-The palette orders the tools by what they work on: [[Tool-Construction-and-Rigging|placing and relating parts]], [[Tool-Cut-and-Join|cutting and joining solids]], [[Tool-Surface-and-Refine|a mesh's own triangles]], and [[Tool-Create-and-Bake|making new geometry and baking it]].
+The palette orders the tools by what they work on: [placing and relating parts](Tool-Construction-and-Rigging), [cutting and joining solids](Tool-Cut-and-Join), [a mesh's own triangles](Tool-Surface-and-Refine), and [making new geometry and baking it](Tool-Create-and-Bake).
 
 | Key | Tool | Pressing the key again |
 |---|---|---|
@@ -118,7 +118,7 @@ Preferences hold the settings that apply across documents: units, file defaults,
 
 ### General
 
-The **Units** section sets what the scene's numbers mean and what [[Architecture-Units-and-Files|files without a unit]] are read in.
+The **Units** section sets what the scene's numbers mean and what [files without a unit](Architecture-Units-and-Files) are read in.
 
 ![Preferences on the General tab: the Units, Import / Export, Tools and Manufacturing sections, and the start of the Mesh Colors palette](images/Workflow-Keyboard-Shortcuts-and-Preferences-2-preferences-general.png)
 
@@ -137,7 +137,7 @@ The **Units** section sets what the scene's numbers mean and what [[Architecture
 
 ### Data
 
-The Data tab moves your setup between browsers and resets it. Kelcite keeps that setup in [[Architecture-Storage-and-Privacy|this browser's storage]].
+The Data tab moves your setup between browsers and resets it. Kelcite keeps that setup in [this browser's storage](Architecture-Storage-and-Privacy).
 
 - **Export…** and **Import…**, under **Transfer**, copy keybindings, tool settings and preferences to another Kelcite as one file.
 - **Tool settings**: tools reopen on the options you last chose. **Reset all tool settings** returns every tool to factory defaults, and each tool has its own reset.

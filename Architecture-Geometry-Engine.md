@@ -34,13 +34,13 @@ Kelcite works with two representations of a solid, and each is good at different
 | Edited with | Triangle tools: Part, Repair, Refine, Split, Paint, Scribe | Modifiers: booleans with a blend radius, Round, Threshold, displacement |
 | Drawn by | Rasterizing its triangles | Ray marching the shape function on the GPU |
 
-**Polygon meshes** are what printers and other software read. [[Architecture-Tools-and-Modifiers|Tools]] that change them either edit triangles directly, followed by a quick repair, or work at the solid level and assume the surface stays closed. A [[Workflow-Repair-a-Scan-for-Printing|mesh with holes]] is still a mesh, but solid-level operations such as booleans need a closed one.
+**Polygon meshes** are what printers and other software read. [Tools](Architecture-Tools-and-Modifiers) that change them either edit triangles directly, followed by a quick repair, or work at the solid level and assume the surface stays closed. A [mesh with holes](Workflow-Repair-a-Scan-for-Printing) is still a mesh, but solid-level operations such as booleans need a closed one.
 
-**Clay** has no triangles until you Bake it. Its surface is wherever the shape function crosses zero, so [[Workflow-Sculpt-with-Clay|combining, rounding or growing]] a body is arithmetic on that function. Clay booleans can therefore blend smoothly, and their result is always a valid solid. A mesh can become clay from its context menu. Kelcite then builds a distance field from its triangles, which takes time on a detailed mesh. That field is cached locally so a return visit to the document skips the rebuild. A mesh with holes still converts, but its inside is an estimate near the holes, and the Info panel says so.
+**Clay** has no triangles until you Bake it. Its surface is wherever the shape function crosses zero, so [combining, rounding or growing](Workflow-Sculpt-with-Clay) a body is arithmetic on that function. Clay booleans can therefore blend smoothly, and their result is always a valid solid. A mesh can become clay from its context menu. Kelcite then builds a distance field from its triangles, which takes time on a detailed mesh. That field is cached locally so a return visit to the document skips the rebuild. A mesh with holes still converts, but its inside is an estimate near the holes, and the Info panel says so.
 
 ## What Bake does
 
-Bake turns whatever a node currently shows into plain triangles — the boundary where the [[Architecture-Scene-Model|modifier stack]] becomes geometry.
+Bake turns whatever a node currently shows into plain triangles — the boundary where the [modifier stack](Architecture-Scene-Model) becomes geometry.
 
 | Source | What Bake does |
 |---|---|
@@ -52,9 +52,9 @@ Bake turns whatever a node currently shows into plain triangles — the boundary
 | Array | Makes each copy a node of its own |
 | Transform | Writes position, rotation and scale into the vertices |
 
-A posed rig bakes through the [[Architecture-Rigging-and-Pose|Pose step]], which also checks where the figure passes through itself.
+A posed rig bakes through the [Pose step](Architecture-Rigging-and-Pose), which also checks where the figure passes through itself.
 
-Clay baking is where most of the time goes. The cost grows with the resolution you pick: halving the cell size gives roughly four times the surface to compute. Bake sizes the mesh either by cell size or by a target triangle count, and shows a preview before you commit, so you can trade detail against time and file size ([[Workflow-Bake-an-SDF-to-a-Mesh|baking clay to a mesh]] covers the settings). On a machine with WebGPU, the contouring runs on the graphics card, which is usually much faster than the CPU path.
+Clay baking is where most of the time goes. The cost grows with the resolution you pick: halving the cell size gives roughly four times the surface to compute. Bake sizes the mesh either by cell size or by a target triangle count, and shows a preview before you commit, so you can trade detail against time and file size ([baking clay to a mesh](Workflow-Bake-an-SDF-to-a-Mesh) covers the settings). On a machine with WebGPU, the contouring runs on the graphics card, which is usually much faster than the CPU path.
 
 ![On Bake, a clay body goes to contouring on the GPU or in a worker, a mesh's booleans go to Manifold in a worker, and both come back to the main thread as a baked mesh](images/arch-geometry-engine.svg)
 

@@ -1,6 +1,6 @@
 # Surface and Refine Tools
 
-The third and fourth groups in the tool palette work on a mesh's own triangles. They separate shells, close holes, divide the surface into regions, color those regions, and rebuild the triangles themselves. **Face groups** — sets of triangles that each carry one material — tie them together: Crack, Scribe and Paint make face groups, and [[Workflow-Prepare-for-Printing|printing]], [[Workflow-Hair-and-Strands|Hair]] and the face-group [[Tool-Modifiers|modifiers]] read them. **Alt+F** shows face group coloring in the view.
+The third and fourth groups in the tool palette work on a mesh's own triangles. They separate shells, close holes, divide the surface into regions, color those regions, and rebuild the triangles themselves. **Face groups** — sets of triangles that each carry one material — tie them together: Crack, Scribe and Paint make face groups, and [printing](Workflow-Prepare-for-Printing), [Hair](Workflow-Hair-and-Strands) and the face-group [modifiers](Tool-Modifiers) read them. **Alt+F** shows face group coloring in the view.
 
 | Tool | Key | What it does |
 |---|---|---|
@@ -27,7 +27,7 @@ Crack divides a surface into face groups along crack lines, and extracts chosen 
 
 ## Repair
 
-Cutting, painting and printing all need a closed surface. Repair patches holes, welds open cracks and reorients flipped faces — the fixes a [[Workflow-Repair-a-Scan-for-Printing|scan needs before printing]]. It opens only on a mesh that is not manifold.
+Cutting, painting and printing all need a closed surface. Repair patches holes, welds open cracks and reorients flipped faces — the fixes a [scan needs before printing](Workflow-Repair-a-Scan-for-Printing). It opens only on a mesh that is not manifold.
 
 - Holes are outlined in red; click one to patch it.
 - **R** cycles the patch strategy: **Liepa**, **RBF**, **Star** or **Smooth**.
@@ -50,7 +50,7 @@ Paint assigns face groups triangle by triangle, for marking surface features and
 - **Tab** cycles the palette, and **Shift** with the **+** key adds a color.
 - On a BitCanvas, Paint paints pixels: click paints, Shift-click erases and Alt-click picks a color. With **Unproject** on, it paints the canvas where it lies on a body.
 
-Smooth region borders come from a [[Tool-Construction-and-Rigging|trace]] drawn first, which Fill then stops at. Paint is one way of [[Workflow-Paint-Decals-and-Texture-Maps|coloring a model]], alongside decals and texture maps.
+Smooth region borders come from a [trace](Tool-Construction-and-Rigging) drawn first, which Fill then stops at. Paint is one way of [coloring a model](Workflow-Paint-Decals-and-Texture-Maps), alongside decals and texture maps.
 
 ## Refine
 

@@ -1,12 +1,12 @@
 # Architecture: Rigging and Pose
 
-Many printed figures start as a character in a neutral stance, such as an A-pose or T-pose. Reposing one by editing its triangles is slow and breaks the surface. A rig moves the surface with a skeleton instead, so a new pose is a matter of turning joints. Bake then freezes that pose into an ordinary mesh for printing. Kelcite's Rig tool builds the skeleton and its weights, the Pose tool and the Timeline move it, and the Pose step of Bake makes the result printable ([[Workflow-Rig-and-Pose-a-Character|rigging and posing a character]] walks through the whole path).
+Many printed figures start as a character in a neutral stance, such as an A-pose or T-pose. Reposing one by editing its triangles is slow and breaks the surface. A rig moves the surface with a skeleton instead, so a new pose is a matter of turning joints. Bake then freezes that pose into an ordinary mesh for printing. Kelcite's Rig tool builds the skeleton and its weights, the Pose tool and the Timeline move it, and the Pose step of Bake makes the result printable ([rigging and posing a character](Workflow-Rig-and-Pose-a-Character) walks through the whole path).
 
 ![From a figure in rest pose through Rig, Weights, Pose and the Timeline, and a self-intersection check, to the Pose step of Bake](images/arch-rigging-and-pose.svg)
 
 ## The pieces of a rig
 
-A rig is a subtree in the [[Architecture-Scene-Model|scene]]. Copying, deleting or saving the rig's group takes all of it along.
+A rig is a subtree in the [scene](Architecture-Scene-Model). Copying, deleting or saving the rig's group takes all of it along.
 
 | Piece | What it is |
 |---|---|
@@ -29,7 +29,7 @@ The Rig tool fits a skeleton to a figure in one of three ways.
 | Humanoid | A fit made for human-shaped figures, which places standard humanoid joints, so poses and exports follow common character conventions |
 | By hand | You place joints and grow chains of bones yourself |
 
-Both fits run in a [[Architecture-Geometry-Engine|worker]], so the view stays responsive. The optional Refine with vision step uses an image-segmentation model to find and name limbs more reliably. That model is an [[Architecture-Storage-and-Privacy|optional download]], and it runs locally like everything else.
+Both fits run in a [worker](Architecture-Geometry-Engine), so the view stays responsive. The optional Refine with vision step uses an image-segmentation model to find and name limbs more reliably. That model is an [optional download](Architecture-Storage-and-Privacy), and it runs locally like everything else.
 
 A rig also carries a **template** — the naming and axis conventions it follows and exports with.
 
@@ -43,7 +43,7 @@ Automatic weights are solved on the figure's own meshes, one connected piece at 
 | Clothing | Bends with the bones near it, solved apart from the body beneath |
 | Rigid | Moves with one bone, without bending |
 
-The weights panel shows why each piece got its class, and you can override it. You can also paint weights by hand with add, subtract, replace and smooth brushes. The weight view colors a bone's influence on a [[Architecture-Rendering|ramp]] from none to full. Those colors mean an amount, never a selection or a warning.
+The weights panel shows why each piece got its class, and you can override it. You can also paint weights by hand with add, subtract, replace and smooth brushes. The weight view colors a bone's influence on a [ramp](Architecture-Rendering) from none to full. Those colors mean an amount, never a selection or a warning.
 
 ## Pose and the Timeline
 

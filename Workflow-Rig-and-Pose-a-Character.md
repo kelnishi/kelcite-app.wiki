@@ -1,8 +1,8 @@
 # Rig and Pose a Character
 
-A static figure prints in one pose. Rigging it once lets you print it in any pose, or in several, without resculpting. Kelcite's [[Tool-Construction-and-Rigging|Rig tool]] builds a skeleton and binds the mesh to it, and the Pose tool turns the bones. Bake then fixes the pose as an ordinary mesh for printing.
+A static figure prints in one pose. Rigging it once lets you print it in any pose, or in several, without resculpting. Kelcite's [Rig tool](Tool-Construction-and-Rigging) builds a skeleton and binds the mesh to it, and the Pose tool turns the bones. Bake then fixes the pose as an ordinary mesh for printing.
 
-The starting point is a figure mesh in the scene, or a rigged character [[Workflow-Import-and-Export|imported]] from FBX or glTF. An imported rig can go straight to the Pose tool.
+The starting point is a figure mesh in the scene, or a rigged character [imported](Workflow-Import-and-Export) from FBX or glTF. An imported rig can go straight to the Pose tool.
 
 ## Rigging the figure
 
@@ -76,14 +76,14 @@ Rigs and authored clips are saved with the document and export to GLB and FBX.
 
 ## Printing the pose
 
-A pose lives in the [[Architecture-Rigging-and-Pose|skin]] until baked, so printing it means [[Workflow-Bake-an-SDF-to-a-Mesh|baking]] the figure.
+A pose lives in the [skin](Architecture-Rigging-and-Pose) until baked, so printing it means [baking](Workflow-Bake-an-SDF-to-a-Mesh) the figure.
 
 1. Select the posed figure and press **B**.
 2. Bake the pose. Each skinned mesh keeps the pose it stands in, as an ordinary mesh.
 3. Read the overlap report. Places where the pose makes the figure pass through itself are marked in orange. Most slicers merge overlapping volumes on their own.
-4. [[Workflow-Prepare-for-Printing|Export for printing]].
+4. [Export for printing](Workflow-Prepare-for-Printing).
 
-A part hung on a bone, such as the helmet in the demo's **Rig** stop, follows the pose. To print several poses side by side, the [[Tool-Create-and-Bake|Array tool]] (**D**) can repeat a rig's figure with a different animation frame per copy.
+A part hung on a bone, such as the helmet in the demo's **Rig** stop, follows the pose. To print several poses side by side, the [Array tool](Tool-Create-and-Bake) (**D**) can repeat a rig's figure with a different animation frame per copy.
 
 ## Common problems
 

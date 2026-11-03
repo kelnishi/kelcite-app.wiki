@@ -2,7 +2,7 @@
 
 Kelcite grows hair, fur and bristles for a printer rather than a renderer. Each strand runs from a colored region of the model out to a **wall** — a surface that holds the strand tips so the printer can bridge them. Kelcite checks strand spacing, width and the places where strands cross against what a slicer can print, and flags the strands that would fail.
 
-Hair grows from a face group, so the region it grows from must first be [[Workflow-Paint-Decals-and-Texture-Maps|painted as its own face group]] on the mesh.
+Hair grows from a face group, so the region it grows from must first be [painted as its own face group](Workflow-Paint-Decals-and-Texture-Maps) on the mesh.
 
 ## Add hair to a region
 
@@ -55,7 +55,7 @@ Flagged strands show where printing will fail: strands too close together, cross
 
 ## Applying and baking
 
-Pressing **Space** applies the hair setup, which stays live as a modifier. [[Workflow-Bake-an-SDF-to-a-Mesh|Baking the mesh]] turns the hair into printable meshes. Each hair becomes its own mesh of strands, and the surface it grows from is unchanged. A wall is baked once every hair that uses it is baked.
+Pressing **Space** applies the hair setup, which stays live as a modifier. [Baking the mesh](Workflow-Bake-an-SDF-to-a-Mesh) turns the hair into printable meshes. Each hair becomes its own mesh of strands, and the surface it grows from is unchanged. A wall is baked once every hair that uses it is baked.
 
 Kelcite remembers hair settings, so the next hair starts from your last choices.
 

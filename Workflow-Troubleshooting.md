@@ -19,7 +19,7 @@ Model problems come from the mesh, from a tool still waiting for input, or from 
 
 ## Files
 
-File problems come from formats Kelcite cannot read, from the browser's memory limit, or from [[Architecture-Units-and-Files|units]] that differ between the file and the scene.
+File problems come from formats Kelcite cannot read, from the browser's memory limit, or from [units](Architecture-Units-and-Files) that differ between the file and the scene.
 
 | Symptom or message | Cause | Fix |
 |---|---|---|
@@ -34,7 +34,7 @@ File problems come from formats Kelcite cannot read, from the browser's memory l
 
 ## Storage, privacy and offline use
 
-Files you edit stay on your device, in the browser's own storage, and Kelcite [[Architecture-Storage-and-Privacy|collects and sends no data]]: it has no analytics, no tracking, no login and no cloud storage. Save writes a `.glb` copy wherever you choose. Clearing site data in the browser removes the documents stored there, so important scenes belong in saved files as you go.
+Files you edit stay on your device, in the browser's own storage, and Kelcite [collects and sends no data](Architecture-Storage-and-Privacy): it has no analytics, no tracking, no login and no cloud storage. Save writes a `.glb` copy wherever you choose. Clearing site data in the browser removes the documents stored there, so important scenes belong in saved files as you go.
 
 Kelcite is a progressive web app. Once loaded, it works without a connection, and all processing happens on your computer. Chrome and other browsers also offer to install it locally. Optional downloads, such as STEP import, work offline once downloaded.
 

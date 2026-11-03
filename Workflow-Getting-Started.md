@@ -1,6 +1,6 @@
 # Getting Started
 
-Kelcite is a 3D modeling app for people who print what they make, and it runs in the browser at [kelcite.app](https://kelcite.app) with no installation or account. Everything it does happens on your computer, and your files stay in [[Architecture-Storage-and-Privacy|your browser's storage]]. Once the page has loaded, it also works offline. A desktop browser is enough; a mouse with a middle button or wheel makes navigation easiest.
+Kelcite is a 3D modeling app for people who print what they make, and it runs in the browser at [kelcite.app](https://kelcite.app) with no installation or account. Everything it does happens on your computer, and your files stay in [your browser's storage](Architecture-Storage-and-Privacy). Once the page has loaded, it also works offline. A desktop browser is enough; a mouse with a middle button or wheel makes navigation easiest.
 
 ## The demo tour
 
@@ -18,7 +18,7 @@ The camera answers to the mouse and a few keys.
 | Reset the view | **H**, or the Home button |
 | Frame the selection | **F**, or the target button |
 
-The view cube turns the camera to look at one side. While you orbit or zoom, a diamond marks the point the view turns about. The options for this pivot, and **Trackpad Pan** for two-finger panning, live in [[Workflow-Keyboard-Shortcuts-and-Preferences|**Preferences → Controls**]].
+The view cube turns the camera to look at one side. While you orbit or zoom, a diamond marks the point the view turns about. The options for this pivot, and **Trackpad Pan** for two-finger panning, live in [**Preferences → Controls**](Workflow-Keyboard-Shortcuts-and-Preferences).
 
 ## The panels
 
@@ -44,15 +44,15 @@ In a large scene, **Ctrl+F** (Cmd+F on a Mac) searches the Objects panel by name
 
 ## Running a tool
 
-Most tools [[Architecture-Tools-and-Modifiers|preview their change]] before it is applied, so you can adjust a result before it touches your model. Running one takes four steps.
+Most tools [preview their change](Architecture-Tools-and-Modifiers) before it is applied, so you can adjust a result before it touches your model. Running one takes four steps.
 
 1. Select the object the tool should work on. Some tools treat the first object you selected as the target.
 2. Open the tool from the palette, or press its key. **Ctrl+K** (Cmd+K on a Mac) searches tools and commands by name or by what they do.
 3. Adjust the result in the Tool panel or directly in the scene. The status line at the top left says what the tool expects next.
 4. Press **Space**, or click the blue button beside the status line, to apply. The button names what the tool does, such as **Apply**, **Bake** or **Create**, and **Cancel** leaves without changes.
 
-Tools that have nothing to apply, such as [[Tool-Construction-and-Rigging|Move and Pin]], show **Dismiss** instead. Some tools need a particular selection and do nothing on any other: [[Tool-Surface-and-Refine|Repair]], for example, opens only on a mesh that is not manifold. When an icon seems dead, the status line says what is missing.
+Tools that have nothing to apply, such as [Move and Pin](Tool-Construction-and-Rigging), show **Dismiss** instead. Some tools need a particular selection and do nothing on any other: [Repair](Tool-Surface-and-Refine), for example, opens only on a mesh that is not manifold. When an icon seems dead, the status line says what is missing.
 
 **Ctrl+Z** undoes, and **Ctrl+Shift+Z** (Mac) or **Ctrl+Y** (Windows and Linux) redoes. Kelcite keeps your documents in this browser; Save, in the File menu, also writes the scene to a `.glb` file, which is Kelcite's own document format. If the panels end up in the wrong place, **Reset Panel Layout**, found with Ctrl+K, puts them back.
 
-From here, most work starts by [[Workflow-Import-and-Export|importing a model]] or by [[Workflow-Sculpt-with-Clay|placing clay]], and ends by [[Workflow-Prepare-for-Printing|preparing the result for a printer]].
+From here, most work starts by [importing a model](Workflow-Import-and-Export) or by [placing clay](Workflow-Sculpt-with-Clay), and ends by [preparing the result for a printer](Workflow-Prepare-for-Printing).

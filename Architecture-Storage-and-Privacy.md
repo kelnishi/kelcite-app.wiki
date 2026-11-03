@@ -1,6 +1,6 @@
 # Architecture: Storage and Privacy
 
-Kelcite has no server-side storage, no account and no analytics. Your documents never leave your machine unless you export or save a file yourself. That choice follows from the app [[Architecture-Overview|running entirely in the browser]].
+Kelcite has no server-side storage, no account and no analytics. Your documents never leave your machine unless you export or save a file yourself. That choice follows from the app [running entirely in the browser](Architecture-Overview).
 
 The flip side is that the browser is the only place a document lives until you save it as a file. Browser storage is durable in normal use, but it belongs to the browser profile. Clearing site data for Kelcite, or using a private window, removes it.
 
@@ -17,7 +17,7 @@ The document list on the start page is read from the browser's IndexedDB storage
 | Undo history | One snapshot per undo step, so undo survives a reload |
 | Geometry and images | Mesh arrays and pictures, stored once and shared by the session and the undo history |
 
-A second local database caches the distance fields that let a mesh act as [[Architecture-Geometry-Engine|clay]]. Those fields can be rebuilt from the mesh at any time, so the cache stays outside the document and out of every save and export.
+A second local database caches the distance fields that let a mesh act as [clay](Architecture-Geometry-Engine). Those fields can be rebuilt from the mesh at any time, so the cache stays outside the document and out of every save and export.
 
 Two more local databases sit beside the documents. The asset library keeps the models, pictures and fonts you add to it, available in every document. The pasteboard keeps what you copy, so you can paste it into another document.
 
@@ -31,9 +31,9 @@ The browser copy needs no Save button. A file on disk is a separate step.
 
 ## Saving a file
 
-Save writes a Kelcite GLB file — a standard glTF binary that also carries Kelcite's [[Architecture-Scene-Model|scene data]], so reopening it restores nodes, modifiers, layers and rigs. In browsers that let a page write files directly, Save keeps writing to the same file after the first time. In other browsers, Save opens the export dialog and the file arrives as a download.
+Save writes a Kelcite GLB file — a standard glTF binary that also carries Kelcite's [scene data](Architecture-Scene-Model), so reopening it restores nodes, modifiers, layers and rigs. In browsers that let a page write files directly, Save keeps writing to the same file after the first time. In other browsers, Save opens the export dialog and the file arrives as a download.
 
-Saving a GLB is the way to keep work that must outlive the browser profile, move it to another machine, or share it. [[Workflow-Import-and-Export|Export]] to STL, 3MF, OBJ or FBX gives a file for other software, written in the [[Architecture-Units-and-Files|units]] each format expects.
+Saving a GLB is the way to keep work that must outlive the browser profile, move it to another machine, or share it. [Export](Workflow-Import-and-Export) to STL, 3MF, OBJ or FBX gives a file for other software, written in the [units](Architecture-Units-and-Files) each format expects.
 
 ## What leaves the browser
 

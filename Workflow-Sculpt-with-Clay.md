@@ -1,10 +1,10 @@
 # Sculpt with Clay
 
-A shape built from triangles loses its history: once an edge is rounded or a hole is cut, the triangles are all that remain. **Clay** keeps the history instead. It is a signed-distance (SDF) shape, which Kelcite [[Architecture-Geometry-Engine|computes from a primitive and its modifiers]] rather than storing triangles, so a rounded edge or a cut stays editable after you make it. The price is that clay has no triangles until it is [[Workflow-Bake-an-SDF-to-a-Mesh|baked]], and an STL, 3MF or OBJ export refuses it until then.
+A shape built from triangles loses its history: once an edge is rounded or a hole is cut, the triangles are all that remain. **Clay** keeps the history instead. It is a signed-distance (SDF) shape, which Kelcite [computes from a primitive and its modifiers](Architecture-Geometry-Engine) rather than storing triangles, so a rounded edge or a cut stays editable after you make it. The price is that clay has no triangles until it is [baked](Workflow-Bake-an-SDF-to-a-Mesh), and an STL, 3MF or OBJ export refuses it until then.
 
 ## Placing a primitive
 
-Every clay shape starts from a primitive, which the [[Tool-Create-and-Bake|Clay tool]] places.
+Every clay shape starts from a primitive, which the [Clay tool](Tool-Create-and-Bake) places.
 
 1. Press **A**, or click Clay in the tool palette.
 2. Pick a **Primitive Type**: **Sphere**, **Platonic**, **Cylinder** or **Polygon**. Pressing **A** again cycles through them. **Platonic** offers a tetrahedron, octahedron, cube, dodecahedron and icosahedron; **Polygon** sets its number of **Sides** and can be a star.
@@ -30,7 +30,7 @@ Each primitive takes its own shape controls. **Round** and **Threshold** apply t
 
 ## Joining and cutting clay
 
-[[Tool-Cut-and-Join|Combine]] sets up a live Boolean, so the tool shapes stay movable after the cut. Combine reads the selection order: the first object selected is the target, and the rest are the tools.
+[Combine](Tool-Cut-and-Join) sets up a live Boolean, so the tool shapes stay movable after the cut. Combine reads the selection order: the first object selected is the target, and the rest are the tools.
 
 1. Select the target clay first.
 2. Ctrl-click (Cmd-click on a Mac) the clay pieces that act as tools.
@@ -38,11 +38,11 @@ Each primitive takes its own shape controls. **Round** and **Threshold** apply t
 4. Choose **Union**, **Difference** or **Intersect**. Pressing **C** again cycles them.
 5. Apply. The tools move under the target and drive a Boolean modifier on it.
 
-When Combine says the target has no meshes, or asks for tools, the selection order was wrong. A Boolean modifier's **Smooth** control blends the seam over a distance, for a filleted join instead of a sharp crease. To slice clay with a plane, [[Workflow-Split-and-Cut-a-Model|Split]] adds a **Split Plane** modifier to it.
+When Combine says the target has no meshes, or asks for tools, the selection order was wrong. A Boolean modifier's **Smooth** control blends the seam over a distance, for a filleted join instead of a sharp crease. To slice clay with a plane, [Split](Workflow-Split-and-Cut-a-Model) adds a **Split Plane** modifier to it.
 
 ## The modifier stack
 
-Every [[Tool-Modifiers|modifier]] on the clay is listed in the Info panel's Modifiers section, and they [[Architecture-Scene-Model|apply from top to bottom]]. Their order therefore changes the result. Dragging a modifier's grip reorders it, and so does focusing the grip and pressing ↑ or ↓. Unchecking a modifier turns it off without removing it.
+Every [modifier](Tool-Modifiers) on the clay is listed in the Info panel's Modifiers section, and they [apply from top to bottom](Architecture-Scene-Model). Their order therefore changes the result. Dragging a modifier's grip reorders it, and so does focusing the grip and pressing ↑ or ↓. Unchecking a modifier turns it off without removing it.
 
 ## Turning a mesh into clay
 
@@ -50,7 +50,7 @@ An existing mesh becomes clay through **Convert to Clay** in its right-click men
 
 ## Surface detail
 
-Dropping a file onto clay adds surface detail. An image dropped onto clay raises its surface by the image's brightness — a [[Workflow-Paint-Decals-and-Texture-Maps|Texture Map]] in displacement mode. An SVG dropped onto clay projects onto it as a decal.
+Dropping a file onto clay adds surface detail. An image dropped onto clay raises its surface by the image's brightness — a [Texture Map](Workflow-Paint-Decals-and-Texture-Maps) in displacement mode. An SVG dropped onto clay projects onto it as a decal.
 
 ## Baking
 

@@ -6,7 +6,7 @@ The 3D view is where you judge a model before it prints, so it gets the largest 
 
 The 3D view is drawn with Three.js on WebGL. The interface around it is a set of docked panels. Panels can be docked, floated over the view, or collapsed.
 
-Drawing runs on the main thread and the GPU. Geometry work runs elsewhere, in the [[Architecture-Geometry-Engine|geometry engine]]'s workers, so a long computation does not stop you orbiting the view.
+Drawing runs on the main thread and the GPU. Geometry work runs elsewhere, in the [geometry engine](Architecture-Geometry-Engine)'s workers, so a long computation does not stop you orbiting the view.
 
 ## How each kind of body is drawn
 
@@ -18,13 +18,13 @@ Drawing runs on the main thread and the GPU. Geometry work runs elsewhere, in th
 | Hair, lattice | Previews of the generated bodies, updated as you change the modifier |
 | SVG, image | Flat shapes and pictures placed in the scene |
 
-Ray marching is why clay looks perfectly smooth at any zoom: the view reads the shape function directly. It is also why a clay body can look finished in the view and still need [[Workflow-Bake-an-SDF-to-a-Mesh|Bake]] before a slicer can read it.
+Ray marching is why clay looks perfectly smooth at any zoom: the view reads the shape function directly. It is also why a clay body can look finished in the view and still need [Bake](Workflow-Bake-an-SDF-to-a-Mesh) before a slicer can read it.
 
 ![A mesh is rasterized; clay, and a mesh turned into clay through its distance field, are ray marched; both reach the 3D view, and Bake turns clay into a mesh](images/arch-rendering.svg)
 
 ## Why objects appear in stages on open
 
-The browser has to compile a shader program for each kind of material before it can draw it. A document with many materials, such as the demo, would freeze the app while that happened. Kelcite instead compiles them in the background where the browser supports it, and leaves each object out of the view until its shaders are ready. The Object Browser shows a spinner beside a [[Architecture-Scene-Model|node]] that is still preparing. A load screen covers the view until the document is ready to use.
+The browser has to compile a shader program for each kind of material before it can draw it. A document with many materials, such as the demo, would freeze the app while that happened. Kelcite instead compiles them in the background where the browser supports it, and leaves each object out of the view until its shaders are ready. The Object Browser shows a spinner beside a [node](Architecture-Scene-Model) that is still preparing. A load screen covers the view until the document is ready to use.
 
 ## What the colors mean
 
@@ -41,7 +41,7 @@ Color in the view communicates state. Each meaning has its own color family, and
 | Yellow glow on part of a surface | The face group under the pointer, in tools that pick face groups |
 | Magenta or thicker line | A selected trace or wire, which mark their own selection instead of a box |
 
-The dimension labels on the selection box use the [[Architecture-Units-and-Files|display unit]] from Preferences.
+The dimension labels on the selection box use the [display unit](Architecture-Units-and-Files) from Preferences.
 
 ### Axes and construction
 
@@ -56,7 +56,7 @@ Preferences sets which axis points up, Y or Z. It also turns the pivot diamond o
 
 ### Weights
 
-The Rig tool's weight view colors each vertex by how strongly a [[Architecture-Rigging-and-Pose|bone]] moves it, on a ramp from dark (none) to light (full). The ramp is data: its purples, magentas and oranges mean an amount, never a selection or a warning. Preferences can change the ramp's colors for each theme.
+The Rig tool's weight view colors each vertex by how strongly a [bone](Architecture-Rigging-and-Pose) moves it, on a ramp from dark (none) to light (full). The ramp is data: its purples, magentas and oranges mean an amount, never a selection or a warning. Preferences can change the ramp's colors for each theme.
 
 ## Display aids
 

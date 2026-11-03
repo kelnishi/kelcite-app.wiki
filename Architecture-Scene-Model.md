@@ -52,11 +52,11 @@ A boolean's other bodies stay in the scene as ordinary nodes. Moving one of them
 
 ### Array
 
-An **Array** draws copies of its node without adding nodes to the scene. A pin, a wire, another node or one of the scene's construction planes locates the layout, and the layout can also stand on a mesh's surface. Each copy can differ from the last by **variations** — a turn, a scale, a random offset, or, for a [[Architecture-Rigging-and-Pose|rig]], a different frame of an animation clip. Changing the original changes every copy. Baking an Array makes each copy a node of its own. Clay copies are separate bodies, so where two touch they meet with a crease instead of a blend.
+An **Array** draws copies of its node without adding nodes to the scene. A pin, a wire, another node or one of the scene's construction planes locates the layout, and the layout can also stand on a mesh's surface. Each copy can differ from the last by **variations** — a turn, a scale, a random offset, or, for a [rig](Architecture-Rigging-and-Pose), a different frame of an animation clip. Changing the original changes every copy. Baking an Array makes each copy a node of its own. Clay copies are separate bodies, so where two touch they meet with a crease instead of a blend.
 
 ## Bake: when the stack becomes geometry
 
-Most of the outside world understands only triangles. A slicer cannot read a [[Architecture-Geometry-Engine|clay body]] or a pending boolean. **Bake** evaluates a node's modifiers and writes the result into plain mesh geometry, after which the modifiers are gone. It takes time in proportion to the detail you ask for, and [[Workflow-Bake-an-SDF-to-a-Mesh|baking clay to a mesh]] walks through the settings.
+Most of the outside world understands only triangles. A slicer cannot read a [clay body](Architecture-Geometry-Engine) or a pending boolean. **Bake** evaluates a node's modifiers and writes the result into plain mesh geometry, after which the modifiers are gone. It takes time in proportion to the detail you ask for, and [baking clay to a mesh](Workflow-Bake-an-SDF-to-a-Mesh) walks through the settings.
 
 Some tools need baked geometry to work. Tools that edit triangles directly (Part, Repair, Refine, and Split on meshes) ask to bake first when the selection holds modifiers or clay. A rotation or scale alone is baked into the vertices without asking. Export to STL, 3MF or OBJ reports unbaked bodies instead of writing a shape the file cannot represent. Kelcite's own GLB format keeps the modifiers, so a saved document stays editable.
 
@@ -66,8 +66,8 @@ A **layer** is a named collection of nodes with its own visibility switch. A nod
 
 ## Setup table
 
-The setup table holds named parameters and measured features, such as a wire's length or the distance between two nodes. [[Architecture-Tools-and-Modifiers|Constraint]] values can be expressions that refer to these names. Changing one parameter then updates every constraint that uses it.
+The setup table holds named parameters and measured features, such as a wire's length or the distance between two nodes. [Constraint](Architecture-Tools-and-Modifiers) values can be expressions that refer to these names. Changing one parameter then updates every constraint that uses it.
 
 ## Undo
 
-Every edit, from a panel slider to a node move, writes an undo step. The history is [[Architecture-Storage-and-Privacy|saved with the document in the browser]], so it survives a reload. Some tools also keep a short history of their own while they are active, which the same undo buttons and keys step through.
+Every edit, from a panel slider to a node move, writes an undo step. The history is [saved with the document in the browser](Architecture-Storage-and-Privacy), so it survives a reload. Some tools also keep a short history of their own while they are active, which the same undo buttons and keys step through.

@@ -1,6 +1,6 @@
 # Create and Bake Tools
 
-The fifth group in the tool palette makes new geometry, and almost all of it starts live. Clay, text decals, hair, lattices and arrays are computed from their settings, so you can keep adjusting them until the shape is right. Most of these tools are wizards that set up a [[Tool-Modifiers|modifier]], which stays editable afterward. Bake, at the end of the group, turns live geometry into ordinary triangles for printing and export.
+The fifth group in the tool palette makes new geometry, and almost all of it starts live. Clay, text decals, hair, lattices and arrays are computed from their settings, so you can keep adjusting them until the shape is right. Most of these tools are wizards that set up a [modifier](Tool-Modifiers), which stays editable afterward. Bake, at the end of the group, turns live geometry into ordinary triangles for printing and export.
 
 | Tool | Key | What it does |
 |---|---|---|
@@ -15,7 +15,7 @@ The palette's last tool, [Demo](#demo), plays or edits a scene's tour.
 
 ## Clay
 
-Clay creates a [[Architecture-Geometry-Engine|signed-distance]] primitive at the pointer: a **Sphere**, a **Platonic** solid, a **Cylinder** or a **Polygon**. The shape is a distance field rather than triangles, so it stays editable until baked; [[Workflow-Sculpt-with-Clay|sculpting with clay]] works on that editable shape.
+Clay creates a [signed-distance](Architecture-Geometry-Engine) primitive at the pointer: a **Sphere**, a **Platonic** solid, a **Cylinder** or a **Polygon**. The shape is a distance field rather than triangles, so it stays editable until baked; [sculpting with clay](Workflow-Sculpt-with-Clay) works on that editable shape.
 
 - **A** cycles the primitive type.
 - **Round**, **Tension** and **Draft** shape it.
@@ -30,7 +30,7 @@ The panel sets the font, size, alignment and spacing. Markdown sets bold and ita
 
 ## Hair
 
-Hair is a wizard for [[Workflow-Hair-and-Strands|3D-printable hair]]. A click on a color region adds a Hair modifier whose strands grow from the region out to a wall.
+Hair is a wizard for [3D-printable hair](Workflow-Hair-and-Strands). A click on a color region adds a Hair modifier whose strands grow from the region out to a wall.
 
 - The panel shapes the strands, and a click on a strand excludes it.
 - **Y** cycles the mesh's Hair modifiers, and **M** cycles the surface preview.
@@ -63,7 +63,7 @@ The demo's **Array** stop shows dice whose pips are arrays on the cube's faces.
 
 ## Bake
 
-Live geometry has no triangles of its own, so STL, 3MF and OBJ files cannot hold it until Bake writes it out. Bake converts live modifiers, clay, decals, texture maps, hair, lattices, arrays and poses into mesh geometry. Each operation has a card with its own settings and preview; clay adds a [[Workflow-Bake-an-SDF-to-a-Mesh|meshing method and a cell size]]. Apply with **Bake**, or **Space**.
+Live geometry has no triangles of its own, so STL, 3MF and OBJ files cannot hold it until Bake writes it out. Bake converts live modifiers, clay, decals, texture maps, hair, lattices, arrays and poses into mesh geometry. Each operation has a card with its own settings and preview; clay adds a [meshing method and a cell size](Workflow-Bake-an-SDF-to-a-Mesh). Apply with **Bake**, or **Space**.
 
 ## Demo
 
@@ -72,4 +72,4 @@ Demo plays or edits a scene's tour. Each stop frames a pin and selects nodes, an
 - **Play** steps between stops.
 - **Edit** records the current view as a stop, and sets what each stop selects.
 
-A scene with a demo also plays it from an overlay while no tool is open. The [[Workflow-Getting-Started|demo scene]] is such a tour, with a stop for every tool.
+A scene with a demo also plays it from an overlay while no tool is open. The [demo scene](Workflow-Getting-Started) is such a tour, with a stop for every tool.

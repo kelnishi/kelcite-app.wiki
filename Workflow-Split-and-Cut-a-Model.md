@@ -9,7 +9,7 @@ A model often has to be cut before it prints: to fit the print bed, to print wit
 | Cut along creases into capped pieces | [Crack](Tool-Surface-and-Refine) | **K** |
 | Separate disconnected shells, or merge meshes | [Part](Tool-Surface-and-Refine) | **O** |
 
-Split needs a manifold mesh and refuses one that needs repair with **"Mesh requires repair before using this tool."** A scan or download usually has to go through [[Workflow-Repair-a-Scan-for-Printing|Repair]] first.
+Split needs a manifold mesh and refuses one that needs repair with **"Mesh requires repair before using this tool."** A scan or download usually has to go through [Repair](Workflow-Repair-a-Scan-for-Printing) first.
 
 ## Cutting with a plane
 
@@ -26,11 +26,11 @@ Split cuts the selected model along a plane you draw, then lets you refine the p
 
 A plane that misses the model shows **"No cuts on this plane."**, and offsetting or realigning it brings the cuts back. If every loop has been clicked off, Split shows **"No cuts selected — select at least one cut loop."** until one is clicked back on.
 
-The model becomes an **A** piece, above the plane, and a **B** piece, below it. Both are closed, so each prints as a solid part. Each cut face carries a [[Tool-Construction-and-Rigging|pin]] — a ready attachment point for aligning the pieces or placing a connector.
+The model becomes an **A** piece, above the plane, and a **B** piece, below it. Both are closed, so each prints as a solid part. Each cut face carries a [pin](Tool-Construction-and-Rigging) — a ready attachment point for aligning the pieces or placing a connector.
 
 ![The demo's split ball as two closed pieces, A above and B below, with pins on the cut faces](images/Workflow-Split-and-Cut-a-Model-2-a-and-b.png)
 
-On [[Workflow-Sculpt-with-Clay|clay]], Split adds a **Split Plane** modifier instead, which keeps the side the pin's up axis points to and stays editable.
+On [clay](Workflow-Sculpt-with-Clay), Split adds a **Split Plane** modifier instead, which keeps the side the pin's up axis points to and stays editable.
 
 ## Subtracting one shape from another
 
@@ -39,10 +39,10 @@ Combine cuts with the shape of other objects. It reads the selection order: the 
 1. Select the model to cut.
 2. Ctrl-click (Cmd-click on a Mac) the shapes that cut it.
 3. Press **C** and choose **Difference**. **Union** joins, and **Intersect** keeps the shared volume.
-4. Turn on **Bake on apply** to get one finished mesh. With it off, the tools stay live under a Boolean [[Tool-Modifiers|modifier]], and you can still move them.
+4. Turn on **Bake on apply** to get one finished mesh. With it off, the tools stay live under a Boolean [modifier](Tool-Modifiers), and you can still move them.
 5. Apply.
 
-A live Boolean stays editable until [[Workflow-Bake-an-SDF-to-a-Mesh|Bake]] turns it into a fixed mesh. The demo's **Combine** stop shows a cube with a hidden sphere subtracted from it.
+A live Boolean stays editable until [Bake](Workflow-Bake-an-SDF-to-a-Mesh) turns it into a fixed mesh. The demo's **Combine** stop shows a cube with a hidden sphere subtracted from it.
 
 ## Lifting a region out as a piece
 
@@ -51,7 +51,7 @@ Crack cuts along the folds of a single mesh, so the pieces follow the model's ow
 1. Select a single mesh and press **K**.
 2. Click a face to grow a crack line. **Crease angle** sets how sharp a fold must be to start a group.
 3. Press **K** again to switch to extraction.
-4. Click the [[Workflow-Paint-Decals-and-Texture-Maps|face groups]] to lift out. Each becomes a capped piece.
+4. Click the [face groups](Workflow-Paint-Decals-and-Texture-Maps) to lift out. Each becomes a capped piece.
 5. Apply.
 
 **Cap holes** closes each cut, so Crack pieces are closed while it is on. **Curved cap** makes the cap meet the surface at its slope instead of lying flat.

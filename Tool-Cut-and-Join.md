@@ -1,6 +1,6 @@
 # Cut and Join Tools
 
-The second group in the tool palette changes how many solids a model is. Split divides one model with a plane, and Combine joins, subtracts or intersects several. Both work at the [[Architecture-Geometry-Engine|manifold level]], so both produce closed solids that print, and both need a [[Workflow-Repair-a-Scan-for-Printing|manifold mesh]] to start from. [[Tool-Surface-and-Refine|Crack and Part]], in the next group, divide and separate meshes without a plane or a boolean. [[Workflow-Split-and-Cut-a-Model|Cutting a model into printable pieces]] can call on all four.
+The second group in the tool palette changes how many solids a model is. Split divides one model with a plane, and Combine joins, subtracts or intersects several. Both work at the [manifold level](Architecture-Geometry-Engine), so both produce closed solids that print, and both need a [manifold mesh](Workflow-Repair-a-Scan-for-Printing) to start from. [Crack and Part](Tool-Surface-and-Refine), in the next group, divide and separate meshes without a plane or a boolean. [Cutting a model into printable pieces](Workflow-Split-and-Cut-a-Model) can call on all four.
 
 | Tool | Key | What it does |
 |---|---|---|
@@ -9,7 +9,7 @@ The second group in the tool palette changes how many solids a model is. Split d
 
 ## Split
 
-Split cuts along a plane and puts a [[Tool-Construction-and-Rigging|pin]] on each cut face, which marks where the pieces meet.
+Split cuts along a plane and puts a [pin](Tool-Construction-and-Rigging) on each cut face, which marks where the pieces meet.
 
 - Drag a line across the view to set the plane.
 - **X**, **Y** and **Z** align the plane to an axis.
@@ -18,7 +18,7 @@ Split cuts along a plane and puts a [[Tool-Construction-and-Rigging|pin]] on eac
 - Click a cut loop in the scene to leave that loop uncut.
 - **Add centroid pin to result bodies** adds a pin at the center of each piece.
 
-On a mesh, Split makes an **A** piece (above the plane) and a **B** piece (below). On clay, it adds a **Split Plane** [[Tool-Modifiers|modifier]], which keeps the side the pin's up axis points to and stays editable.
+On a mesh, Split makes an **A** piece (above the plane) and a **B** piece (below). On clay, it adds a **Split Plane** [modifier](Tool-Modifiers), which keeps the side the pin's up axis points to and stays editable.
 
 ## Combine
 

@@ -4,27 +4,27 @@ Most failed prints from an edited model trace back to a few causes: the wrong un
 
 ## Size
 
-A model read in the wrong unit prints tiny or huge. STL files carry no [[Architecture-Units-and-Files|unit]], so Kelcite and the slicer each assume one.
+A model read in the wrong unit prints tiny or huge. STL files carry no [unit](Architecture-Units-and-Files), so Kelcite and the slicer each assume one.
 
 1. Press **Alt+L** to show measurement labels on the model.
-2. Select the model and check the **Units** row in the Info panel. If the model came in at the wrong scale, read it in the right unit and click **Commit**, as when [[Workflow-Import-and-Export|importing]].
+2. Select the model and check the **Units** row in the Info panel. If the model came in at the wrong scale, read it in the right unit and click **Commit**, as when [importing](Workflow-Import-and-Export).
 3. Confirm **Files Without Units**, under **Preferences → Units**, matches what your slicer expects for STL files. Most slicers read STL in millimeters.
 
 ## A closed surface
 
-Cutting and painting tools refuse open meshes, so a mesh has to be manifold before anything else. A notification says when a mesh is not manifold, with a link to Repair. Every mesh it names needs [[Workflow-Repair-a-Scan-for-Printing|repairing]] before going further.
+Cutting and painting tools refuse open meshes, so a mesh has to be manifold before anything else. A notification says when a mesh is not manifold, with a link to Repair. Every mesh it names needs [repairing](Workflow-Repair-a-Scan-for-Printing) before going further.
 
 ## Fitting the bed
 
-A model larger than the bed, or one that would need heavy supports, can be [[Workflow-Split-and-Cut-a-Model|cut into pieces]] with Split (**S**). Each cut face gets a pin, which marks where the pieces meet.
+A model larger than the bed, or one that would need heavy supports, can be [cut into pieces](Workflow-Split-and-Cut-a-Model) with Split (**S**). Each cut face gets a pin, which marks where the pieces meet.
 
 ## What prints as one part
 
-Touching shapes print as one solid once [[Tool-Cut-and-Join|Combine]]'s **Union** (**C**) joins them. Loose pieces print separately once [[Tool-Surface-and-Refine|Part]] (**O**) separates them. Meshes merged with Part stay intersecting where they overlap, and most slicers merge such overlaps on their own.
+Touching shapes print as one solid once [Combine](Tool-Cut-and-Join)'s **Union** (**C**) joins them. Loose pieces print separately once [Part](Tool-Surface-and-Refine) (**O**) separates them. Meshes merged with Part stay intersecting where they overlap, and most slicers merge such overlaps on their own.
 
 ## Live geometry
 
-Clay, Extrude, displacement, hair, lattices and arrays have no triangles until [[Workflow-Bake-an-SDF-to-a-Mesh|baked]]. You select them and press **B**. The Export dialog refuses STL, 3MF and OBJ while any of these are visible and unbaked, and opens Bake on them for you.
+Clay, Extrude, displacement, hair, lattices and arrays have no triangles until [baked](Workflow-Bake-an-SDF-to-a-Mesh). You select them and press **B**. The Export dialog refuses STL, 3MF and OBJ while any of these are visible and unbaked, and opens Bake on them for you.
 
 ![The Export dialog refusing 3MF for the demo's brick wall, whose texture map is not yet baked](images/Workflow-Prepare-for-Printing-1-export-refused.png)
 

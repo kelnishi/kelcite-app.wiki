@@ -36,7 +36,7 @@ Pins mark where things attach. Some tools use a pin up: Text, for example, remov
 
 ## Wire
 
-A wire measures the distance between pins and is a target for [[Tool-Modifiers|constraints]].
+A wire measures the distance between pins and is a target for [constraints](Tool-Modifiers).
 
 1. Press **W** and click two pins to create a wire.
 2. Click more pins to extend it.
@@ -46,7 +46,7 @@ The panel lists each segment's length and the **Total Length**.
 
 ## Trace
 
-Trace draws paths on a mesh surface and can cut the surface along them into new face groups. Traces give [[Tool-Surface-and-Refine|Paint]] a smooth border to fill up to. Trace does not turn an SVG into geometry; that runs through a decal and a bake, as in [[Workflow-Trace-an-SVG-to-a-Mesh|tracing an SVG to a mesh]].
+Trace draws paths on a mesh surface and can cut the surface along them into new face groups. Traces give [Paint](Tool-Surface-and-Refine) a smooth border to fill up to. Trace does not turn an SVG into geometry; that runs through a decal and a bake, as in [tracing an SVG to a mesh](Workflow-Trace-an-SVG-to-a-Mesh).
 
 1. Select a mesh and press **Z**.
 2. Make a path in one of three ways:
@@ -71,8 +71,8 @@ In the demo's **Jig** stop, a bounding-box alignment holds a block on one end of
 
 ## Rig
 
-Rig and Pose let one figure print in many poses without resculpting. Rig builds a [[Architecture-Rigging-and-Pose|skeleton]] in three stages (**Skeleton**, **Weights**, **Test**) so the Pose tool can pose a figure. The skeleton comes from the **Humanoid** auto-rig, the **Generic** auto-rig, or joints placed by hand.
+Rig and Pose let one figure print in many poses without resculpting. Rig builds a [skeleton](Architecture-Rigging-and-Pose) in three stages (**Skeleton**, **Weights**, **Test**) so the Pose tool can pose a figure. The skeleton comes from the **Humanoid** auto-rig, the **Generic** auto-rig, or joints placed by hand.
 
 ## Pose
 
-Pose turns a rig's bones with rings or typed angles, pulls joints by IK, mirrors edits to the other side, and keys poses into animation clips on the Timeline. A posed figure becomes a printable mesh once [[Workflow-Rig-and-Pose-a-Character|its pose is baked]].
+Pose turns a rig's bones with rings or typed angles, pulls joints by IK, mirrors edits to the other side, and keys poses into animation clips on the Timeline. A posed figure becomes a printable mesh once [its pose is baked](Workflow-Rig-and-Pose-a-Character).

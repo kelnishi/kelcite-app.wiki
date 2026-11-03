@@ -1,6 +1,6 @@
 # Import and Export
 
-A model's size depends on what one number in its file means. Some formats say (3MF, STEP), and some do not (STL, OBJ, PLY). Kelcite reads each file in the [[Architecture-Units-and-Files|unit it declares]], or in a unit you set for files without one, so an imported part lands at its real size.
+A model's size depends on what one number in its file means. Some formats say (3MF, STEP), and some do not (STL, OBJ, PLY). Kelcite reads each file in the [unit it declares](Architecture-Units-and-Files), or in a unit you set for files without one, so an imported part lands at its real size.
 
 ## Formats
 
@@ -11,7 +11,7 @@ A model's size depends on what one number in its file means. Some formats say (3
 | Export a scene | 3MF, STL, OBJ, GLB, FBX |
 | Export selected images | PNG, JPEG, WebP |
 
-GLB is Kelcite's own document format. A GLB written by Kelcite keeps [[Workflow-Sculpt-with-Clay|clay]], [[Tool-Modifiers|modifiers]] and [[Workflow-Rig-and-Pose-a-Character|rigs]] live when Kelcite opens it again.
+GLB is Kelcite's own document format. A GLB written by Kelcite keeps [clay](Workflow-Sculpt-with-Clay), [modifiers](Tool-Modifiers) and [rigs](Workflow-Rig-and-Pose-a-Character) live when Kelcite opens it again.
 
 STEP import is an optional download, because its component is too large to ship with the app. You open **Downloads** from the download button beside the Asset Library, from the start screen or from the document list. Once downloaded, it works offline.
 
@@ -31,7 +31,7 @@ You import by dragging a file onto the Kelcite window, or by choosing **Importâ€
 
 ![The File menu in the Objects panel, with New Scene, Load Scene, Open, Save, Save As, Import and Export](images/Workflow-Import-and-Export-1-file-menu.png)
 
-Dropping a file onto a model changes what it becomes. An SVG dropped onto a model becomes a [[Workflow-Paint-Decals-and-Texture-Maps|decal]] on that surface; dropped anywhere else, it stands on the ground. An image dropped onto clay becomes a displacement map.
+Dropping a file onto a model changes what it becomes. An SVG dropped onto a model becomes a [decal](Workflow-Paint-Decals-and-Texture-Maps) on that surface; dropped anywhere else, it stands on the ground. An image dropped onto clay becomes a displacement map.
 
 ## Checking a model's size
 
@@ -49,9 +49,9 @@ Export writes the selection, or the whole scene when nothing is selected. You ch
 | **Compress the file** | 3MF only, on by default; makes the file about a seventh of the size |
 | **Include bake snapshot to maximize compatibility** | GLB only; adds baked copies of clay, hair and lattices for software that cannot read Kelcite's live data |
 
-STL and OBJ files are written in the **Files Without Units** setting. Every file Kelcite exports names the Kelcite version that wrote it. An OBJ export downloads its `.mtl` and texture files as separate files, so the browser may ask to allow several downloads. 3MF and OBJ carry materials, and 3MF can also carry [[Workflow-Prepare-for-Printing|filament assignments]].
+STL and OBJ files are written in the **Files Without Units** setting. Every file Kelcite exports names the Kelcite version that wrote it. An OBJ export downloads its `.mtl` and texture files as separate files, so the browser may ask to allow several downloads. 3MF and OBJ carry materials, and 3MF can also carry [filament assignments](Workflow-Prepare-for-Printing).
 
-STL, 3MF and OBJ hold triangle meshes, while clay, Extrude and displacing texture maps have no triangles until they are [[Workflow-Bake-an-SDF-to-a-Mesh|baked]]. The Export dialog refuses them, explains why and opens Bake on them. You can bake and export again, hide those objects, or export GLB to keep them editable.
+STL, 3MF and OBJ hold triangle meshes, while clay, Extrude and displacing texture maps have no triangles until they are [baked](Workflow-Bake-an-SDF-to-a-Mesh). The Export dialog refuses them, explains why and opens Bake on them. You can bake and export again, hide those objects, or export GLB to keep them editable.
 
 ## When an import or export fails
 

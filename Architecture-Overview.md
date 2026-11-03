@@ -12,7 +12,7 @@ The cost is that your computer does all the work. A boolean on a dense scan or a
 
 Kelcite is a progressive web app (PWA). The first visit downloads the app and stores it in the browser's cache; later visits start from that cache. A newer version installs in the background and takes effect on the next load, or immediately when you accept the update prompt (the open document is saved first).
 
-There is no account, no login and no server-side copy of your work, because [[Architecture-Storage-and-Privacy|documents stay in the browser]] until you save a file.
+There is no account, no login and no server-side copy of your work, because [documents stay in the browser](Architecture-Storage-and-Privacy) until you save a file.
 
 ## Layers
 
@@ -25,15 +25,15 @@ The app has four layers. Each one hands work to the next one down and gets resul
 | Viewport | The 3D view, gizmos, selection and hover overlays | Main thread and GPU (Three.js on WebGL) |
 | Geometry engine | Booleans, meshing clay, repair, segmentation, rigging solves, file parsing | Web workers, mostly WebAssembly, and the GPU (WebGPU) where available |
 
-The interface and the [[Architecture-Rendering|viewport]] read the scene state; tools change it. Anything slow goes to a worker in the [[Architecture-Geometry-Engine|geometry engine]], and its result comes back as a scene edit.
+The interface and the [viewport](Architecture-Rendering) read the scene state; tools change it. Anything slow goes to a worker in the [geometry engine](Architecture-Geometry-Engine), and its result comes back as a scene edit.
 
 ![The interface, viewport, scene state, geometry engine and browser storage inside the browser; only the app comes in, and a document leaves only as a saved file](images/arch-overview.svg)
 
 ## The editing model
 
-A document is a [[Architecture-Scene-Model|tree of nodes]]. A mesh, a clay body, a pin, a wire, an image and a bone are all nodes. Many changes are stored as **modifiers** on a node rather than written into its geometry, so you can adjust or remove them later. **Bake** turns a node and its modifiers into plain mesh geometry, which is what printers and most other software need ([[Workflow-Bake-an-SDF-to-a-Mesh|baking clay to a mesh]] walks through it).
+A document is a [tree of nodes](Architecture-Scene-Model). A mesh, a clay body, a pin, a wire, an image and a bone are all nodes. Many changes are stored as **modifiers** on a node rather than written into its geometry, so you can adjust or remove them later. **Bake** turns a node and its modifiers into plain mesh geometry, which is what printers and most other software need ([baking clay to a mesh](Workflow-Bake-an-SDF-to-a-Mesh) walks through it).
 
-[[Architecture-Tools-and-Modifiers|Tools]] are the way you change the scene. Most show a preview while you adjust them and apply the change when you commit (Space, or the accept button). Every committed change is an undo step.
+[Tools](Architecture-Tools-and-Modifiers) are the way you change the scene. Most show a preview while you adjust them and apply the change when you commit (Space, or the accept button). Every committed change is an undo step.
 
 ## Open source components
 

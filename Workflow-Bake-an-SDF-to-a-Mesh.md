@@ -1,13 +1,13 @@
 # Bake an SDF to a Mesh
 
-A print file holds only triangles, and much of what Kelcite edits has none yet. [[Workflow-Sculpt-with-Clay|Clay]], Extrude, displacement, decals, hair, lattices and arrays are all live: Kelcite [[Architecture-Geometry-Engine|recomputes them from their settings]] each time they change. **Baking** turns them into an ordinary triangle mesh that a slicer can read. It trades editability for a fixed mesh, so it belongs at the end, once the shape is final — or on a copy, with the unbaked original kept.
+A print file holds only triangles, and much of what Kelcite edits has none yet. [Clay](Workflow-Sculpt-with-Clay), Extrude, displacement, decals, hair, lattices and arrays are all live: Kelcite [recomputes them from their settings](Architecture-Geometry-Engine) each time they change. **Baking** turns them into an ordinary triangle mesh that a slicer can read. It trades editability for a fixed mesh, so it belongs at the end, once the shape is final — or on a copy, with the unbaked original kept.
 
 ## Running Bake
 
-Bake works on the selection: the clay, or the mesh that carries live [[Tool-Modifiers|modifiers]]. Its Tool panel shows one card for each operation that will be baked, each with its own settings and preview, and the clay's card is **SDF to Mesh**.
+Bake works on the selection: the clay, or the mesh that carries live [modifiers](Tool-Modifiers). Its Tool panel shows one card for each operation that will be baked, each with its own settings and preview, and the clay's card is **SDF to Mesh**.
 
 1. Select the objects to bake.
-2. Press **B**, or click [[Tool-Create-and-Bake|Bake]] in the tool palette.
+2. Press **B**, or click [Bake](Tool-Create-and-Bake) in the tool palette.
 3. On the **SDF to Mesh** card, choose a **Method**. Its buttons carry the method's initials, and hovering one shows the full name:
 
    | Button | Method | Description |
@@ -44,4 +44,4 @@ A hair that produces no strands — because it has no wall, or no strand reaches
 
 ## Tuning the result
 
-Cell size and **Detail** set the baked mesh's resolution. A baked mesh with too many triangles calls for **Target triangles**, a larger **Cell size**, or simplifying afterward with [[Tool-Surface-and-Refine|Refine]] (**T**). Fine relief that came out blocky or folded calls for a smaller cell size or a higher **Detail**; for a displacement map, the map's **Detail filter** should stay on.
+Cell size and **Detail** set the baked mesh's resolution. A baked mesh with too many triangles calls for **Target triangles**, a larger **Cell size**, or simplifying afterward with [Refine](Tool-Surface-and-Refine) (**T**). Fine relief that came out blocky or folded calls for a smaller cell size or a higher **Detail**; for a displacement map, the map's **Detail filter** should stay on.

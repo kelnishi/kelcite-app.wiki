@@ -1,12 +1,12 @@
 # Trace an SVG to a Mesh
 
-An SVG is flat outlines with no thickness, so a logo or drawing needs a surface and a depth before it can print. Kelcite has no one-step trace from SVG to geometry. Its **Trace** tool is something else — it [[Tool-Construction-and-Rigging|draws paths on a mesh surface]]. Instead, Kelcite brings an SVG onto a model in three stages: it projects the drawing onto the surface as a decal, bakes the decal into face groups shaped like the drawing, then raises or sinks those face groups with an Extrude modifier. Each stage is useful on its own: the face groups alone give a multi-color print, and the extrusion gives relief.
+An SVG is flat outlines with no thickness, so a logo or drawing needs a surface and a depth before it can print. Kelcite has no one-step trace from SVG to geometry. Its **Trace** tool is something else — it [draws paths on a mesh surface](Tool-Construction-and-Rigging). Instead, Kelcite brings an SVG onto a model in three stages: it projects the drawing onto the surface as a decal, bakes the decal into face groups shaped like the drawing, then raises or sinks those face groups with an Extrude modifier. Each stage is useful on its own: the face groups alone give a multi-color print, and the extrusion gives relief.
 
-The model has to be [[Workflow-Repair-a-Scan-for-Printing|manifold]] to receive the drawing. An SVG made of shapes works best; strokes need converting first.
+The model has to be [manifold](Workflow-Repair-a-Scan-for-Printing) to receive the drawing. An SVG made of shapes works best; strokes need converting first.
 
 ## Putting the SVG on the model
 
-Dragging the SVG file onto a model in the scene turns it into a [[Tool-Modifiers|Decal modifier]] on that surface. With the model selected, the Info panel's Modifiers section adjusts the decal's placement.
+Dragging the SVG file onto a model in the scene turns it into a [Decal modifier](Tool-Modifiers) on that surface. With the model selected, the Info panel's Modifiers section adjusts the decal's placement.
 
 ![The demo's decal ball: a checker SVG projected onto it, and its Decal modifier card in the Info panel's Modifiers section](images/Workflow-Trace-an-SVG-to-a-Mesh-1-decal-card.png)
 
@@ -20,7 +20,7 @@ A decal draws an SVG from its shapes when it can. When the SVG uses features its
 
 You select the model, press **B** and bake. The SVG decal becomes face groups shaped like the drawing. A decal drawn from an image, or from a masked SVG, stays a decal.
 
-The face groups are materials of the mesh. A multi-color print can stop here, with each one [[Workflow-Prepare-for-Printing|mapped to a filament]].
+The face groups are materials of the mesh. A multi-color print can stop here, with each one [mapped to a filament](Workflow-Prepare-for-Printing).
 
 ## Raising or sinking the drawing
 
@@ -37,11 +37,11 @@ The extrusion's side walls get a face group of their own, which baking turns int
 
 ## Baking the relief
 
-An Extrude is live until baked, and STL, 3MF and OBJ exports refuse it. [[Workflow-Bake-an-SDF-to-a-Mesh|Baking]] the model once more writes the relief into the mesh. Each step stays undoable, and the decal and Extrude stay editable until their bake.
+An Extrude is live until baked, and STL, 3MF and OBJ exports refuse it. [Baking](Workflow-Bake-an-SDF-to-a-Mesh) the model once more writes the relief into the mesh. Each step stays undoable, and the decal and Extrude stay editable until their bake.
 
 ## Other routes
 
-For lettering, the Text tool makes the decal for you, as part of [[Workflow-Paint-Decals-and-Texture-Maps|decals and painting]]. An SVG that sits under a mesh in the Objects panel has **Split & Paint from SVG** in its right-click menu, which splits the mesh along the SVG's outlines and paints the regions in one step.
+For lettering, the Text tool makes the decal for you, as part of [decals and painting](Workflow-Paint-Decals-and-Texture-Maps). An SVG that sits under a mesh in the Objects panel has **Split & Paint from SVG** in its right-click menu, which splits the mesh along the SVG's outlines and paints the regions in one step.
 
 ## Common problems
 

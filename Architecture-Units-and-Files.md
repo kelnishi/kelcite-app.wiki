@@ -18,7 +18,7 @@ These settings belong to your browser, and a document does not carry them. A Kel
 
 ## A model can carry its own measure
 
-A single scene can hold models made in different units, such as a part from a CAD file in inches beside a scan in millimeters. Each model can carry its own **measure** — the unit its numbers are read in. Its children inherit it. A model without one inherits its parent's, and at the top of the [[Architecture-Scene-Model|scene tree]], the scene unit.
+A single scene can hold models made in different units, such as a part from a CAD file in inches beside a scan in millimeters. Each model can carry its own **measure** — the unit its numbers are read in. Its children inherit it. A model without one inherits its parent's, and at the top of the [scene tree](Architecture-Scene-Model), the scene unit.
 
 The Inspector's Units row shows a model's measure and offers two actions.
 
@@ -31,7 +31,7 @@ Commit multiplies every length the model holds: vertices, modifier distances, ha
 
 ## How each format handles units
 
-On [[Workflow-Import-and-Export|import]], a format that names its unit either tags the model with that unit or converts the model into the scene unit. CAD formats keep their numbers and tag the model, so a part designed in inches stays a round number of inches. Character and animation formats are converted, because [[Architecture-Rigging-and-Pose|rigging and posing]] work best when the whole figure shares the scene's measure.
+On [import](Workflow-Import-and-Export), a format that names its unit either tags the model with that unit or converts the model into the scene unit. CAD formats keep their numbers and tag the model, so a part designed in inches stays a round number of inches. Character and animation formats are converted, because [rigging and posing](Architecture-Rigging-and-Pose) work best when the whole figure shares the scene's measure.
 
 | Format | Has a unit? | On import | On export |
 |---|---|---|---|
@@ -50,6 +50,6 @@ A unit Kelcite has no setting for, such as microns or feet in a 3MF or STEP file
 
 ## Exporting for printing
 
-Exports for [[Workflow-Prepare-for-Printing|printing]] (STL, 3MF, OBJ) need plain triangles. A scene that still holds clay or unbaked modifiers reports which bodies need [[Workflow-Bake-an-SDF-to-a-Mesh|Bake]] before it writes the file.
+Exports for [printing](Workflow-Prepare-for-Printing) (STL, 3MF, OBJ) need plain triangles. A scene that still holds clay or unbaked modifiers reports which bodies need [Bake](Workflow-Bake-an-SDF-to-a-Mesh) before it writes the file.
 
-The GLB export can also include a baked copy of the scene, so other software sees the finished shapes while Kelcite still reads the editable document. A GLB is also how a document [[Architecture-Storage-and-Privacy|outlives the browser]].
+The GLB export can also include a baked copy of the scene, so other software sees the finished shapes while Kelcite still reads the editable document. A GLB is also how a document [outlives the browser](Architecture-Storage-and-Privacy).
