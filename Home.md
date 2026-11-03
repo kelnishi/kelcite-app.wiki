@@ -27,6 +27,10 @@ Start with [Getting Started](Workflow-Getting-Started), then [Import and Export]
 | Keys and preferences | [Keyboard Shortcuts and Preferences](Workflow-Keyboard-Shortcuts-and-Preferences) |
 | Something went wrong | [Troubleshooting](Workflow-Troubleshooting) |
 
+## Examples
+
+[Moon Relief Test](Example-Moon-Relief-Test): lunar elevation wrapped onto a clay sphere and baked at a million triangles.
+
 ## Tool reference
 
 [Create and Bake](Tool-Create-and-Bake) · [Cut and Join](Tool-Cut-and-Join) · [Surface and Refine](Tool-Surface-and-Refine) · [Construction and Rigging](Tool-Construction-and-Rigging) · [Modifiers](Tool-Modifiers)
