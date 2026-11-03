@@ -30,7 +30,7 @@ Three panels carry most of the work beside the canvas.
 | **Info** | The selection: its notes, transform and [modifiers](Tool-Modifiers). |
 | **Tool** | The controls of the tool that is open. |
 
-![The Kelcite window with the demo scene: the Objects panel at the top left, the Info panel below it, the tool palette above the scene, and the view buttons at the right](images/Workflow-Getting-Started-1-app-window.png)
+![The Kelcite window with the demo's clay shapes selected: the Objects panel at the top left, the Info panel below it, the tool palette above the scene, and the view buttons at the right](images/Workflow-Getting-Started-1-app-window.png)
 
 The tool palette sits at the top left. Hovering over a tool's icon shows what the tool does, with a picture and its key. The **?** at the bottom right lists the keyboard shortcuts, and the menu at the top right opens **Preferences**, **Keybindings** and **About**.
 
