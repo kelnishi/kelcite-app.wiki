@@ -22,6 +22,8 @@ Bake works on the selection: the clay, or the mesh that carries live [[Tool-Modi
 7. Check the preview, where a purple grid shows the volume being meshed.
 8. Press **Space**, or click **Bake**.
 
+![Bake open on a clay shape: the SDF to Mesh card with Method, Size, Cell and the Refine passes, and a wireframe preview of the mesh](images/Workflow-Bake-an-SDF-to-a-Mesh-1-bake-panel.png)
+
 A selection with nothing live gives **"No bakeable operations on selection."** A target below what the shape can be meshed with gives **"No cell size gave N triangles or fewer."**, and raising the target clears it.
 
 ## What each live object becomes

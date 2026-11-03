@@ -29,11 +29,15 @@ The unit settings decide how every later import and export is read and written, 
 
 You import by dragging a file onto the Kelcite window, or by choosing **Import…** from the **File** menu in the Objects panel (**Ctrl+I**, or Cmd+I on a Mac). During a large import, the loading screen lists each step as it runs. A notice appears afterward if the file held anything this version could not bring in, and it says what.
 
+![The File menu in the Objects panel, with New Scene, Load Scene, Open, Save, Save As, Import and Export](images/Workflow-Import-and-Export-1-file-menu.png)
+
 Dropping a file onto a model changes what it becomes. An SVG dropped onto a model becomes a [[Workflow-Paint-Decals-and-Texture-Maps|decal]] on that surface; dropped anywhere else, it stands on the ground. An image dropped onto clay becomes a displacement map.
 
 ## Checking a model's size
 
 Each model carries a **measure** — the unit its numbers are read in — and the **Units** row in the Info panel shows it, with where that measure came from. When a model comes in at the wrong scale (typically 25.4 or 10 times too large or small, because the file's unit differs from **Files Without Units**), you pick the unit its file was really written in. Kelcite rereads the model's numbers in that unit and resizes nothing until you commit. **Commit** then multiplies the model's numbers into the scene's unit.
+
+![The Info panel's Transform section for a mesh, with its Units row set to mm, from Preferences](images/Workflow-Import-and-Export-2-units-row.png)
 
 ## Exporting
 

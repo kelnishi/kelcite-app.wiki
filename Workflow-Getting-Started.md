@@ -30,11 +30,15 @@ Three panels carry most of the work beside the canvas.
 | **Info** | The selection: its notes, transform and [modifiers](Tool-Modifiers). |
 | **Tool** | The controls of the tool that is open. |
 
+![The Kelcite window with the demo scene: the Objects panel at the top left, the Info panel below it, the tool palette above the scene, and the view buttons at the right](images/Workflow-Getting-Started-1-app-window.png)
+
 The tool palette sits at the top left. Hovering over a tool's icon shows what the tool does, with a picture and its key. The **?** at the bottom right lists the keyboard shortcuts, and the menu at the top right opens **Preferences**, **Keybindings** and **About**.
 
 ## Selecting objects
 
 A tool works on the selection, so selecting comes before almost everything else. You click an object in the scene or in the Objects panel to select it, and Shift-click or Ctrl-click (Cmd-click on a Mac) to add or remove one. Dragging with the left button across the scene draws a selection band; **'** (apostrophe) switches the band between a box and a lasso, Shift adds to the selection and Alt takes from it. **Escape** clears the selection — while a tool is open, Escape cancels the tool first.
+
+![A clay sphere selected in the scene, outlined by its selection box among the other clay primitives](images/Workflow-Getting-Started-2-selection.png)
 
 In a large scene, **Ctrl+F** (Cmd+F on a Mac) searches the Objects panel by name. The arrow keys move through the matches, and Enter selects the match and frames it.
 

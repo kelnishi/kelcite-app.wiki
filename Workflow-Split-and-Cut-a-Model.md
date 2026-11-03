@@ -22,9 +22,13 @@ Split cuts the selected model along a plane you draw, then lets you refine the p
 5. Turn on **Add centroid pin to result bodies** for a pin at the center of each piece.
 6. Press **Space** to apply.
 
+![Split on a ball, with the part above the plane in violet and the part below in orange, and the Split panel's axis, offset and Cuts settings](images/Workflow-Split-and-Cut-a-Model-1-split-plane.png)
+
 A plane that misses the model shows **"No cuts on this plane."**, and offsetting or realigning it brings the cuts back. If every loop has been clicked off, Split shows **"No cuts selected — select at least one cut loop."** until one is clicked back on.
 
 The model becomes an **A** piece, above the plane, and a **B** piece, below it. Both are closed, so each prints as a solid part. Each cut face carries a [[Tool-Construction-and-Rigging|pin]] — a ready attachment point for aligning the pieces or placing a connector.
+
+![The demo's split ball as two closed pieces, A above and B below, with pins on the cut faces](images/Workflow-Split-and-Cut-a-Model-2-a-and-b.png)
 
 On [[Workflow-Sculpt-with-Clay|clay]], Split adds a **Split Plane** modifier instead, which keeps the side the pin's up axis points to and stays editable.
 

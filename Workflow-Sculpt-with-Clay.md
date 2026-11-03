@@ -13,6 +13,8 @@ Every clay shape starts from a primitive, which the [[Tool-Create-and-Bake|Clay 
 
 While Clay is open, **T** cycles the gizmo between translate, rotate and scale, and **U** toggles uniform scale.
 
+![The Clay tool placing a star polygon beside the demo's clay shapes, with the Primitive Type, Sides, Shape, Draft, Round and Threshold controls in its panel](images/Workflow-Sculpt-with-Clay-1-clay-tool.png)
+
 ## Shaping it
 
 A selected clay shape shows four shape controls in the Tool panel and the Info panel.
@@ -23,6 +25,8 @@ A selected clay shape shows four shape controls in the Tool panel and the Info p
 | **Tension** | Morphs between sharp facets and a smooth sphere: −1 is spiky, 0 is flat, +1 is round. |
 | **Draft** | Tapers the shape from bottom to top: 0 is straight sides, 1 is a pointed tip. |
 | **Threshold** | Grows or shrinks the surface evenly. A negative value moves it inward. |
+
+![A selected clay star with its Info panel, showing the Polygon parameters Sides, Shape and Draft](images/Workflow-Sculpt-with-Clay-2-polygon-info.png)
 
 ## Joining and cutting clay
 
