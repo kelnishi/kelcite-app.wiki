@@ -22,6 +22,7 @@ Start with [Getting Started](Workflow-Getting-Started), then [Import and Export]
 | Hair and strands | [Hair and Strands](Workflow-Hair-and-Strands) |
 | Rig and pose a character | [Rig and Pose a Character](Workflow-Rig-and-Pose-a-Character) |
 | Turn an SVG into a mesh | [Trace an SVG to a Mesh](Workflow-Trace-an-SVG-to-a-Mesh) |
+| Assign spools to colors | [Manage Filaments](Workflow-Manage-Filaments) |
 | Check a model before slicing | [Prepare for Printing](Workflow-Prepare-for-Printing) |
 | Keys and preferences | [Keyboard Shortcuts and Preferences](Workflow-Keyboard-Shortcuts-and-Preferences) |
 | Something went wrong | [Troubleshooting](Workflow-Troubleshooting) |

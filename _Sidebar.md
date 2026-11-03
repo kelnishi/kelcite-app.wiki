@@ -11,6 +11,7 @@
 - [Hair and Strands](Workflow-Hair-and-Strands)
 - [Rig and Pose a Character](Workflow-Rig-and-Pose-a-Character)
 - [Trace an SVG to a Mesh](Workflow-Trace-an-SVG-to-a-Mesh)
+- [Manage Filaments](Workflow-Manage-Filaments)
 - [Prepare for Printing](Workflow-Prepare-for-Printing)
 - [Keyboard Shortcuts and Preferences](Workflow-Keyboard-Shortcuts-and-Preferences)
 - [Troubleshooting](Workflow-Troubleshooting)
