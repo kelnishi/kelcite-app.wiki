@@ -22,8 +22,8 @@ Kelcite neither ships nor hosts the elevation data. The maps come from [NASA's C
 The scene can be built by hand in the live app. It needs an equirectangular height map as an image, which Kelcite does not supply, and the steps below assume one is on hand.
 
 1. Place a clay **Sphere** with the [Clay tool](Tool-Create-and-Bake) (**A**) and scale it to 150 mm across.
-2. Drop the height map onto the sphere. This adds the image and a displacing texture map in one step (see [Texture maps and displacement](Workflow-Paint-Decals-and-Texture-Maps)).
-3. On the texture map's card, set **Projection** to **Equirectangular**.
+2. Drag the height map onto empty ground in the view, away from any model. An image dropped onto a model is given a dithered palette, which reads a 16-bit map at 8 bits.
+3. Select the sphere. In the Info panel's Modifiers section, click **Add Modifier**, choose [**Texture Map**](Workflow-Paint-Decals-and-Texture-Maps), and under **Image Source** choose the height map. Set **Projection** to **Equirectangular**.
 4. Set **Scale** to the relief range on the sphere, times the exaggeration. The Moon's roughly 20 km of relief on a 75 mm radius is under 1 mm at 1×.
 5. Set **Bias** to the gray level that should sit on the sphere's surface.
 6. Leave **Detail filter** on.
