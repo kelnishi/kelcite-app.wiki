@@ -34,7 +34,7 @@ A mesh denser than the printer's resolution slows the slicer without adding deta
 
 ## Colors and filaments
 
-For a multi-material print, each material of the mesh becomes a filament assignment in the 3MF file.
+For a multi-material print, each material of the mesh becomes a [filament assignment](Workflow-Manage-Filaments) in the 3MF file.
 
 1. Open the **Setup** panel and find **Filament Profiles**.
 2. Click **Add filament** for each filament you will load, or use **Auto setup** to generate profiles from your scene and map its materials to them. Its **Mapping strategy** can be **Closest color match**.

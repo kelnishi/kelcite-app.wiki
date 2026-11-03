@@ -17,7 +17,7 @@ A multi-material printer assigns a filament to each region of a model, so color 
 
 Paint works triangle by triangle, so a brushed border follows the triangle edges. A smooth border comes from drawing it first with [Trace](Tool-Construction-and-Rigging), then filling the region it bounds.
 
-Each face group becomes a material of the mesh. A 3MF export carries the materials, ready to [map to filaments](Workflow-Prepare-for-Printing).
+Each face group becomes a material of the mesh. A 3MF export carries the materials, ready to [map to filaments](Workflow-Manage-Filaments).
 
 ## Finding regions from the shape
 

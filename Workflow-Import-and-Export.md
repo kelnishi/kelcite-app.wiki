@@ -49,7 +49,7 @@ Export writes the selection, or the whole scene when nothing is selected. You ch
 | **Compress the file** | 3MF only, on by default; makes the file about a seventh of the size |
 | **Include bake snapshot to maximize compatibility** | GLB only; adds baked copies of clay, hair and lattices for software that cannot read Kelcite's live data |
 
-STL and OBJ files are written in the **Files Without Units** setting. Every file Kelcite exports names the Kelcite version that wrote it. An OBJ export downloads its `.mtl` and texture files as separate files, so the browser may ask to allow several downloads. 3MF and OBJ carry materials, and 3MF can also carry [filament assignments](Workflow-Prepare-for-Printing).
+STL and OBJ files are written in the **Files Without Units** setting. Every file Kelcite exports names the Kelcite version that wrote it. An OBJ export downloads its `.mtl` and texture files as separate files, so the browser may ask to allow several downloads. 3MF and OBJ carry materials, and 3MF can also carry [filament assignments](Workflow-Manage-Filaments).
 
 STL, 3MF and OBJ hold triangle meshes, while clay, Extrude and displacing texture maps have no triangles until they are [baked](Workflow-Bake-an-SDF-to-a-Mesh). The Export dialog refuses them, explains why and opens Bake on them. You can bake and export again, hide those objects, or export GLB to keep them editable.
 
