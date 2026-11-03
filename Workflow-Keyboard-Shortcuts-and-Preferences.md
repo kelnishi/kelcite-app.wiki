@@ -139,8 +139,9 @@ The **Units** section sets what the scene's numbers mean and what [[Architecture
 
 The Data tab moves your setup between browsers and resets it. Kelcite keeps that setup in [[Architecture-Storage-and-Privacy|this browser's storage]].
 
-- **Export settings** and **Import settings** copy keybindings, tool settings and preferences to another Kelcite as one file.
+- **Export…** and **Import…**, under **Transfer**, copy keybindings, tool settings and preferences to another Kelcite as one file.
 - **Tool settings**: tools reopen on the options you last chose. **Reset all tool settings** returns every tool to factory defaults, and each tool has its own reset.
+- **Reset tools to factory settings on each invocation** starts every tool from its defaults each time it opens.
 - **Remember tool mode between invocations** reopens tools in the mode you left them in, such as Move's rotate.
 - **Storage** shows how much this browser holds for Kelcite.
 - **Reset everything…** clears documents, the Asset Library, settings and downloads from this browser. Export what you want to keep first; this cannot be undone.

@@ -54,7 +54,7 @@ A **texture map** reads an image's brightness as height, and light parts rise. I
 
 1. Select the mesh. If only part of it should take the relief, paint that area as its own face group.
 2. In the Info panel's Modifiers section, use **Add Modifier** to add a **Texture Map**.
-3. Choose the image under **Image Source**.
+3. Choose the image in the card's image selector.
 4. Set **Mode** to **Displacement** and set **Scale**, the most the light parts rise above the **Bias**.
 5. Under **Face Groups**, switch on only the painted group, to keep the relief to that area.
 

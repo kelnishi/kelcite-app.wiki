@@ -31,7 +31,7 @@ The chain list shows the result. Picking a chain or joint shows the edits that a
 Weights say how strongly each bone moves each part of the mesh.
 
 1. Switch to the **Weights** stage.
-2. Click **Bind**. Kelcite binds each mesh to the bones with automatic weights.
+2. Click **Bind all bones** (or **Bind selected bones** for the picked bones). Kelcite binds each mesh to the bones with automatic weights.
 3. Turn on **Show weights** to see a bone's weight, from none to full.
 4. Drag on the figure to paint a correction. Alt-click picks the bone under the cursor, and **Shift+scroll** resizes the brush.
 
