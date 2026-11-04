@@ -16,7 +16,8 @@ Bake works on the selection: the clay, or the mesh that carries live [modifiers]
    | **SN** | Surface Nets | Smooth meshes, fast and simple |
    | **MC** | Marching Cubes | Classic approach, uniform voxel grid |
 
-4. Choose a **Size**. **Cell size** sets the largest cell the mesh may have, and a smaller cell gives more detail and more triangles. **Target triangles** sets the most triangles the mesh may have instead; Bake meshes the clay a few times to find the cell size that comes closest without going over, and shows the count and cell it reached.
+   The **GPU** checkbox beside the buttons runs the method on the graphics card, where the browser has WebGPU.
+4. Choose a **Size**. **Cell size** sets the largest cell the mesh may have, and a smaller cell gives more detail and more triangles. **Target triangles** sets the most triangles the mesh may have instead; Bake meshes the clay a few times to find the cell size that comes closest without going over, and shows the count and cell it reached. While the **Cell** slider is dragged, the preview stops meshing each position the slider leaves, so the position it stops on appears sooner.
 5. Set **Detail** if the clay carries displaced relief. Where the relief varies by more than this across a cell, the cell is split, up to two levels finer. At 0 the mesh is even.
 6. Turn on any clean-up passes the card offers, such as **Smooth**, **Relax**, **Decimate**, **Crease** or **Sharpen**. Hovering each shows what it does.
 7. Check the preview, where a purple grid shows the volume being meshed.
@@ -24,11 +25,24 @@ Bake works on the selection: the clay, or the mesh that carries live [modifiers]
 
 ![Bake open on a clay shape: the SDF to Mesh card with Method, Size, Cell and the Refine passes, and a wireframe preview of the mesh](images/Workflow-Bake-an-SDF-to-a-Mesh-1-bake-panel.png)
 
-A selection with nothing live gives **"No bakeable operations on selection."** A target below what the shape can be meshed with gives **"No cell size gave N triangles or fewer."**, and raising the target clears it.
+A selection with nothing live gives **"No bakeable operations on selection"**. A target below what the shape can be meshed with gives **"No cell size gave N triangles or fewer in M meshes."**, followed by the fewest triangles reached, which is what Bake then makes; raising the target clears it.
+
+The status line above the view gives the preview's triangle count, method and time. A GPU method falls back to the CPU when the graphics card cannot mesh the clay, and the status line then says why:
+
+- **Meshed on the CPU: WebGPU is not available in this browser.**
+- **Meshed on the CPU: the clay nests deeper than the GPU evaluates.**
+- **Meshed on the CPU: the mesh needs buffers past this device's GPU limit.**
+- **Meshed on the CPU: the GPU ran out of memory for this mesh.**
+- **Meshed on the CPU: the GPU reported an error while meshing.**
+- **Meshed on the CPU: the clay has nothing for the GPU to mesh.**
+
+A decal or texture map whose preview cannot be made shows the reason on its card. A texture map or color map whose image holds no pixels is not baked, and an alert gives that reason. When a decal's **SVG sampler** is NanoSVG and NanoSVG cannot read the SVG, the card shows the reason, and Bake skips that decal with an alert that links to the mesh and the SVG. The **DOM** sampler reads the SVG the browser's way.
 
 ## What each live object becomes
 
-Each clay node is replaced by a mesh. The demo's **Bake** stop shows a clay shape next to its baked mesh of 19,276 triangles. With every modifier turned off, baking clay that came from **Convert to Clay** returns the original mesh.
+Each clay node is replaced by a mesh. The demo's **Bake** stop shows a clay shape next to its baked mesh of 19,276 triangles. With every modifier turned off, baking clay that came from **Convert to Clay** returns the original mesh. A large baked mesh shows as a soft fog for a moment, in the space it will fill, until it is first drawn.
+
+A mesh's Difference, Intersect and Union bake to the result the view shows, face for face, and an Extrude bakes as its preview shows it. The faces a tool cuts or adds keep the tool's material, which joins the mesh's materials. A boolean that cannot be computed — most often because a mesh in it is not a closed solid — leaves the mesh unbaked, with its modifiers kept and an alert that gives the reason.
 
 | Live object | After baking |
 |---|---|
@@ -42,6 +56,18 @@ Each clay node is replaced by a mesh. The demo's **Bake** stop shows a clay shap
 
 A hair that produces no strands — because it has no wall, or no strand reaches one — is left in place rather than baked.
 
+A posed rig's card sets what becomes of its meshes under **Meshes**:
+
+| Meshes | Result |
+|---|---|
+| **Keep separate** | Each mesh stays its own mesh, in the pose |
+| **Union closed meshes** | The closed meshes are joined into one; meshes that are open stay out of the union, and an alert names them |
+| **Make solid** | One solid from every mesh, by **Remesh** (one closed surface at the **Resolution** set) or **Patch and union** (each hole capped flat, then the meshes unioned) |
+
+A mesh with a hole, a flipped face or a fin counts as open, and [Repair](Tool-Surface-and-Refine) can close it first. **Patch and union** gives two holes that meet at a single corner a cap each.
+
 ## Tuning the result
 
 Cell size and **Detail** set the baked mesh's resolution. A baked mesh with too many triangles calls for **Target triangles**, a larger **Cell size**, or simplifying afterward with [Refine](Tool-Surface-and-Refine) (**T**). Fine relief that came out blocky or folded calls for a smaller cell size or a higher **Detail**; for a displacement map, the map's **Detail filter** should stay on.
+
+With **Smooth** or **Decimate** on, a Dual Contouring bake can differ slightly from the mesh an earlier version of Kelcite baked from the same clay. Bakes without them come out the same.

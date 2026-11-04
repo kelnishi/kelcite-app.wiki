@@ -59,11 +59,17 @@ Array repeats a mesh, clay or a rig's posed figure in a line, a ring or a grid, 
 
 With two bodies selected, the first is repeated and the second is the surface it lies on. With the array selected, clicking a copy switches it off, for a gap such as a gate in a row of fence posts. **Materialize Nodes** makes each copy a node of its own.
 
+An array stands in the scene's own frame, where up is Y, whatever **Up Axis** is set in [Preferences](Workflow-Keyboard-Shortcuts-and-Preferences); that setting only says how files are read and written. An array made in an older document while Up Axis was Z can open with its copies tipped a quarter turn onto their side. **Flip** and **Turn** under **Orientation**, on the Array card, stand them back up.
+
 The demo's **Array** stop shows dice whose pips are arrays on the cube's faces.
 
 ## Bake
 
 Live geometry has no triangles of its own, so STL, 3MF and OBJ files cannot hold it until Bake writes it out. Bake converts live modifiers, clay, decals, texture maps, hair, lattices, arrays and poses into mesh geometry. Each operation has a card with its own settings and preview; clay adds a [meshing method and a cell size](Workflow-Bake-an-SDF-to-a-Mesh). Apply with **Bake**, or **Space**.
+
+- A card whose preview cannot be made, such as a decal or texture map, shows the reason.
+- When a GPU meshing method has to mesh clay on the CPU, the status line says why.
+- An operation that cannot be baked is left as it is, with an alert that names its node and gives the reason.
 
 ## Demo
 
@@ -72,4 +78,4 @@ Demo plays or edits a scene's tour. Each stop frames a pin and selects nodes, an
 - **Play** steps between stops.
 - **Edit** records the current view as a stop, and sets what each stop selects.
 
-A scene with a demo also plays it from an overlay while no tool is open. The [demo scene](Workflow-Getting-Started) is such a tour, with a stop for every tool.
+A scene with a demo also plays it from an overlay while no tool is open. The overlay's hide button clears it from the view, and **Show demo**, in the demo node's Info panel, brings it back. The [demo scene](Workflow-Getting-Started) is such a tour, with a stop for every tool.
