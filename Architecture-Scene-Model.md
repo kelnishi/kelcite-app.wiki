@@ -36,7 +36,7 @@ Modifiers run in the order the Modifiers panel lists them. Each one takes the re
 
 | Modifier | Applies to | What it does |
 |---|---|---|
-| Union, Difference, Intersect | Mesh, clay | Booleans against other nodes, or against every node on chosen layers |
+| Union, Difference, Intersect | Mesh, clay | Booleans against other nodes, or against every node on chosen layers. Where a tool shapes the body, its faces take the tool's material |
 | Round, Threshold | Clay | Grow, shrink or round off a clay body |
 | Split Plane | Clay | Cut away one side of a plane defined by a pin |
 | Constraint | Nodes | Keep a position, orientation, distance or joint relationship |
@@ -48,11 +48,13 @@ Modifiers run in the order the Modifiers panel lists them. Each one takes the re
 | Lattice | Mesh, clay | Turn the body into a strut lattice |
 | Array | Mesh, clay, rig | Repeat the body, or a rig's posed figure, in a line, a ring or a grid |
 
-A boolean's other bodies stay in the scene as ordinary nodes. Moving one of them updates the result.
+A boolean's other bodies stay in the scene as ordinary nodes. Moving one of them updates the result. A boolean on a mesh needs a closed solid, and on one that is not, the view leaves the boolean out with a message saying why, as Bake would.
 
 ### Array
 
 An **Array** draws copies of its node without adding nodes to the scene. A pin, a wire, another node or one of the scene's construction planes locates the layout, and the layout can also stand on a mesh's surface. Each copy can differ from the last by **variations** — a turn, a scale, a random offset, or, for a [rig](Architecture-Rigging-and-Pose), a different frame of an animation clip. Changing the original changes every copy. Baking an Array makes each copy a node of its own. Clay copies are separate bodies, so where two touch they meet with a crease instead of a blend.
+
+An Array stands in the scene's own frame, where up is Y, whatever Up Axis Preferences sets for [files](Architecture-Units-and-Files). An Array made in a document while Up Axis was Z can open with its copies tipped a quarter turn onto their side; Flip and Turn under Orientation stand them back.
 
 ## Bake: when the stack becomes geometry
 
@@ -70,4 +72,15 @@ The setup table holds named parameters and measured features, such as a wire's l
 
 ## Undo
 
-Every edit, from a panel slider to a node move, writes an undo step. The history is [saved with the document in the browser](Architecture-Storage-and-Privacy), so it survives a reload. Some tools also keep a short history of their own while they are active, which the same undo buttons and keys step through.
+Every edit writes an undo step: a node move, a tool's commit, and the smaller edits below.
+
+| Edit | Undo step |
+|---|---|
+| A change in the Info panel (colors, SVG, text and image settings, primitive settings, wire tangents) | One per change; a slider drag undoes as a whole |
+| Adding, renaming, hiding or removing a layer | One each |
+| Renaming an object in the Object Browser | One |
+| Solve in the setup table | One |
+| Recompute normals | One step covers every selected mesh, and undo brings the old normals back |
+| A color added to Paint's palette with Shift+Plus | One; the palette comes back as it was |
+
+The history is [saved with the document in the browser](Architecture-Storage-and-Privacy), so it survives a reload. Some tools also keep a short history of their own while they are active, which the same undo buttons and keys step through.

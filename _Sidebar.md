@@ -32,6 +32,7 @@
 - [Rigging and Pose](Architecture-Rigging-and-Pose)
 - [Storage and Privacy](Architecture-Storage-and-Privacy)
 - [Rendering](Architecture-Rendering)
+- [Performance](Architecture-Performance)
 
 **Examples**
 - [Moon Relief Test](Example-Moon-Relief-Test)

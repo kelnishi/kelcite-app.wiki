@@ -6,6 +6,10 @@ Tools are how you change a Kelcite scene. Some produce a finished result directl
 
 A tool is the unit of interaction in Kelcite. Activating one gives it the inspector panel, its own key bindings and, often, gizmos in the 3D view. Most tools preview their change while you adjust it, and apply it when you commit with Space or the accept button. The status bar shows hints for the active tool. A tool can refuse to activate, with a tooltip saying why, when the selection does not suit it.
 
+A commit keeps the result the preview built, so what you saw is what the scene gets. Combine and Refine therefore finish at once instead of computing again, and applying Refine while its preview is still computing waits for that preview. On a large mesh, Combine shows a progress bar naming the step it is on, and closing Combine stops it at once.
+
+When a tool cannot do its job, an alert names the mesh, with a link, and gives the reason. Refine and Split leave the mesh as it was, for example on a mesh that is not a closed solid or a cut that cannot be computed. Bake skips a decal whose SVG it cannot read, and fails on a texture map whose image holds no pixels. Refine's panel and a decal's or texture map's card also show the reason.
+
 ## Two levels of mesh editing
 
 Tools that change a mesh work at one of two levels, and the level explains their behavior.
@@ -51,7 +55,7 @@ The Character tools build and drive a [rig](Architecture-Rigging-and-Pose): a sk
 
 ### Regions: face groups
 
-Several tools share one idea: a **face group**, a set of triangles that belong together. Face groups drive coloring for multi-material prints, which faces Crack separates, and which faces Extrude pushes. Kelcite computes initial groups in the background after import. Scribe finds clean, separable regions from the surface's shape automatically. Paint works on triangles directly, for quick marking. Trace draws lines on the surface for clean edges that Paint and [Split](Workflow-Split-and-Cut-a-Model) can follow.
+Several tools share one idea: a **face group**, a set of triangles that belong together. Face groups drive coloring for multi-material prints, which faces Crack separates, and which faces Extrude pushes. Kelcite computes initial groups in the background after import. Scribe finds clean, separable regions from the surface's shape automatically. Paint works on triangles directly, for quick marking. Trace draws lines on the surface for clean edges that Paint and [Split](Workflow-Split-and-Cut-a-Model) can follow. All of them read which faces meet the [same way](Architecture-Geometry-Engine), so a brush, a fill or a trace crosses the seams of a textured mesh and the separate triangles of an STL as it crosses any other edge.
 
 ### Construct: pins, wires and constraints
 

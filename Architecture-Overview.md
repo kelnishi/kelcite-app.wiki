@@ -6,7 +6,7 @@ Kelcite is a 3D modeling app for 3D printing, and it runs entirely in your brows
 
 Kelcite edits files that people often do not want to upload: unreleased products, scans of their own bodies, client work. Keeping every step on your machine removes the question of where a model went. It also means the app keeps working with the network off once it has loaded, so a laptop in a workshop without Wi-Fi is a supported setup.
 
-The cost is that your computer does all the work. A boolean on a dense scan or a high-resolution Bake takes as long as your CPU and GPU need, with no server to hand it to. Much of the architecture exists to keep the interface responsive while that work runs.
+The cost is that your computer does all the work. A boolean on a dense scan or a high-resolution Bake takes as long as your CPU and GPU need, with no server to hand it to. Much of the architecture exists to keep the interface responsive while that work runs, and [performance](Architecture-Performance) covers how that holds for meshes of millions of triangles.
 
 ## How it is delivered
 
@@ -22,8 +22,8 @@ The app has four layers. Each one hands work to the next one down and gets resul
 |---|---|---|
 | Interface | Docked panels, the tool palette, the inspector, dialogs | Main thread (React) |
 | Scene state | The document: nodes, modifiers, geometry, materials, layers, undo history | Main thread (in-memory store) |
-| Viewport | The 3D view, gizmos, selection and hover overlays | Main thread and GPU (Three.js on WebGL) |
-| Geometry engine | Booleans, meshing clay, repair, segmentation, rigging solves, file parsing | Web workers, mostly WebAssembly, and the GPU (WebGPU) where available |
+| Viewport | The 3D view, gizmos, selection and hover overlays | Main thread and GPU (Three.js on WebGL); a large mesh's drawn geometry is built in a worker and picked on the GPU |
+| Geometry engine | Booleans, meshing clay, repair, Refine, mesh analysis, segmentation, rigging solves, file parsing, and Paint's brush preparation and modifier preview on a large mesh | Web workers, mostly WebAssembly, and the GPU (WebGPU) where available |
 
 The interface and the [viewport](Architecture-Rendering) read the scene state; tools change it. Anything slow goes to a worker in the [geometry engine](Architecture-Geometry-Engine), and its result comes back as a scene edit.
 

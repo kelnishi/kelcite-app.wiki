@@ -17,7 +17,7 @@ A rig is a subtree in the [scene](Architecture-Scene-Model). Copying, deleting o
 | Saved poses | Poses kept with the rig, stored by bone name |
 | Clips | Named animations, imported with a file or keyed in the Timeline |
 
-A skinned mesh draws by blending each vertex between the bones that weight it. Its stored vertices stay in the rest pose, and only what you see changes. Tools that edit a mesh's triangles are therefore unavailable on a skinned mesh: changing the triangles would leave the weights describing vertices that no longer exist.
+A skinned mesh draws by blending each vertex between the bones that weight it. Its stored vertices stay in the rest pose, and only what you see changes. Tools that edit a mesh's triangles are therefore unavailable on a skinned mesh: changing the triangles would leave the weights describing vertices that no longer exist. A posed figure is picked where it stands. A large one is picked through the graphics card that draws it, so a new pose brings no pause before the next click ([performance](Architecture-Performance)).
 
 ## Rig: building the skeleton
 
@@ -29,13 +29,15 @@ The Rig tool fits a skeleton to a figure in one of three ways.
 | Humanoid | A fit made for human-shaped figures, which places standard humanoid joints, so poses and exports follow common character conventions |
 | By hand | You place joints and grow chains of bones yourself |
 
-Both fits run in a [worker](Architecture-Geometry-Engine), so the view stays responsive. The optional Refine with vision step uses an image-segmentation model to find and name limbs more reliably. That model is an [optional download](Architecture-Storage-and-Privacy), and it runs locally like everything else.
+**New rig** stands the rig upright along the scene's Y, whatever Up Axis Preferences sets for [files](Architecture-Units-and-Files). A rig made in a document while Up Axis was Z lies along the scene's Z; Move turns its group to stand it up.
+
+Both fits run in a [worker](Architecture-Geometry-Engine), so the view stays responsive. The optional Refine with vision step uses an image-segmentation model to find and name limbs more reliably. That model is an [optional download](Architecture-Storage-and-Privacy), and it runs locally like everything else: on the graphics card through WebGPU, or, in Chrome and Firefox without WebGPU, on up to four CPU threads.
 
 A rig also carries a **template** — the naming and axis conventions it follows and exports with.
 
 ## Weights
 
-Automatic weights are solved on the figure's own meshes, one connected piece at a time, in a worker. Each piece is first classed by how it should move.
+Automatic weights are solved on the figure's own meshes, one connected piece at a time, in a worker. Pieces that touch only along an edge or across a face count as separate, as they do in Part. Each piece is first classed by how it should move.
 
 | Class | How it follows the skeleton |
 |---|---|
@@ -55,6 +57,6 @@ The Timeline also authors clips. You pose the figure and key that pose at the pl
 
 ## Baking a pose
 
-The Pose step of Bake writes each skinned mesh in its current pose as an ordinary mesh. Skinning moves vertices and nothing else, so each mesh keeps its triangles, face groups and materials. Closed meshes can then be unioned into one solid for printing; a mesh with holes stays separate, and Bake says which.
+The Pose step of Bake writes each skinned mesh in its current pose as an ordinary mesh. Skinning moves vertices and nothing else, so each mesh keeps its triangles, face groups and materials. Closed meshes can then be unioned into one solid for printing; a mesh with holes, a flipped face or a fin is baked as an open mesh and stays separate, and Bake says which.
 
 Before you bake, Kelcite checks in a worker where the pose makes the figure pass through itself, and shows those places. An arm sunk into a torso prints as a single fused lump, so it is worth seeing first.
