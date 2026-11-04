@@ -2,7 +2,7 @@
 
 Kelcite runs entirely in your browser and keeps your files there, so most problems come from the model itself, the browser's memory, or the browser's storage. Messages in Kelcite say what went wrong and, where they can, link to the tool that fixes it. A notification about an object names it as a link, and clicking the link selects and frames the object.
 
-A problem may already be fixed in a newer version. Clicking the Kelcite name at the top left opens **About**, where **Check for updates** says whether you have the latest version and offers the update when a newer one is out.
+A problem may already be fixed in a newer version. Clicking the Kelcite name at the top left opens **About**, where **Check for updates** says whether you have the latest version and offers the update when a newer one is out. A fix released between two versions carries a fourth number, as in 0.17.3.1, and is offered like any other version.
 
 ## Models and tools
 
@@ -10,12 +10,21 @@ Model problems come from the mesh, from a tool still waiting for input, or from 
 
 | Symptom or message | Cause | Fix |
 |---|---|---|
-| **"Mesh is not manifold. Repair it first."** | The mesh has holes, cracks or flipped faces. | Run Repair (**R**), as when [repairing a scan](Workflow-Repair-a-Scan-for-Printing). |
+| **"Mesh is not manifold. Repair it first."** | The mesh has holes, cracks, flipped faces, fins or duplicate faces. | Run Repair (**R**), as when [repairing a scan](Workflow-Repair-a-Scan-for-Printing). |
+| A notice that a mesh **is not manifold**, with **Repair now** | The mesh has fins, duplicate faces or faces wound against their neighbors. | **Repair now** removes the extra faces and winds every face outward, in one step you can undo. Holes still need Repair. |
 | Repair does not open | The mesh is already manifold, or nothing is selected. | Select a mesh. If it is manifold, it needs no repair. |
+| A mesh's Difference, Union or Intersect shows no cut, with a message | The mesh is not a closed solid, so the view leaves the boolean out, as Bake would. | Repair the mesh. |
+| **"“…” was not refined: … The mesh is unchanged."** | Refine could not simplify, refine or hull the mesh: it is not a closed solid, memory ran out, or the result had no triangles. The Refine panel shows the same reason under its options. | [Repair](Workflow-Repair-a-Scan-for-Printing) a mesh that is not a closed solid. |
+| **"“…” was not split: … The mesh is unchanged."** | The cut could not be computed, or pieces joined across a cut you turned off could not be united again. | Read the reason in the alert, which links to the mesh. |
+| Bake's status line reads **"Meshed on the CPU: …"** | A GPU meshing method could not run, and the reason follows: WebGPU is missing, the GPU ran out of memory or reported an error, the clay nests deeper than the GPU evaluates, or the mesh needs buffers past the device's limit. | Nothing; the clay is meshed on the CPU instead. |
+| A decal or texture map card in Bake shows a reason | Its preview could not be made, or the NanoSVG sampler could not read the SVG. A bake skips that decal with an alert that names the mesh and the SVG. | Fix what the card names. For an SVG that NanoSVG cannot read, choose the DOM sampler under **SVG sampler**. |
+| **"Paint could not prepare this mesh for the brush: …"** | Paint could not get a large mesh ready for the brush. | Press on the mesh to try again. |
 | A tool's apply button is grayed out | The tool is waiting for something. | Read the status line at the top left; it says what is missing. |
 | Combine does nothing | It needs a target and tools. | Select the target first, then Ctrl-click (Cmd-click on a Mac) the tools, then press **C**. |
 | The view is offset or lost | The camera points away from the model. | Press **H** to reset the view, or **F** to frame the selection. |
 | The panels are rearranged or missing | The panel layout was changed. | Search **Reset Panel Layout** with **Ctrl+K**. |
+| **"Preparing shaders — the view may pause briefly"**, at the top left of the view | The graphics card is compiling shaders, and the view can stop drawing meanwhile. | Wait; the notice goes when the compiles are done. |
+| A soft fog fills the space where a large mesh will appear | A mesh of 200,000 triangles or more is being prepared for drawing, as after a Bake or an undo. | Wait; the mesh replaces the fog. |
 
 ## Files
 
@@ -28,6 +37,9 @@ File problems come from formats Kelcite cannot read, from the browser's memory l
 | **"It is too large for the memory this browser gives Kelcite."** | The browser limits the memory a page may use. | Close other tabs, or reduce the model in the app that made it. |
 | **"It was saved by a newer Kelcite than this one."** | The file uses features this version cannot read. | **About → Check for updates**, then open it again. |
 | An import "holds things this version cannot read" | Part of the file uses unsupported features. | The rest was imported. The message lists what was left out. |
+| A glTF or GLB comes in with a warning that **Assimp opened it** | Kelcite's own glTF reader could not read the file, so the second reader did. | Check its materials and rig, which may be missing. [Import and Export](Workflow-Import-and-Export) lists the 3MF warnings too. |
+| **"Could not import filaments from "…": …"** | The file is not a filament JSON or 3MF, cannot be read, or lists no filaments. | Check the file against the formats [Manage Filaments](Workflow-Manage-Filaments) describes. |
+| A banner above the document list says a document **was not exported** | That document's export failed, or it has no saved scene. **Download All** lists every document it left out. | Fix what the reason names, then export again. |
 | The model is the wrong size | The file's unit differs from what Kelcite assumed. | Use the model's **Units** row in the Info panel, and check **Files Without Units** in [Preferences](Workflow-Keyboard-Shortcuts-and-Preferences). |
 | Export refuses clay, Extrude or texture maps | STL, 3MF and OBJ hold only triangles. | [Bake](Workflow-Bake-an-SDF-to-a-Mesh) them first, or export GLB to keep them editable. |
 | An OBJ export downloads several files | OBJ keeps materials and textures in separate files. | Allow the browser to download several files. |
@@ -35,6 +47,8 @@ File problems come from formats Kelcite cannot read, from the browser's memory l
 ## Storage, privacy and offline use
 
 Files you edit stay on your device, in the browser's own storage, and Kelcite [collects and sends no data](Architecture-Storage-and-Privacy): it has no analytics, no tracking, no login and no cloud storage. Save writes a `.glb` copy wherever you choose. Clearing site data in the browser removes the documents stored there, so important scenes belong in saved files as you go.
+
+When the browser's storage cannot be read, the Asset Library says so in an alert and in a line at the top of its panel, with the reason. The library may then hold assets it does not show.
 
 Kelcite is a progressive web app. Once loaded, it works without a connection, and all processing happens on your computer. Chrome and other browsers also offer to install it locally. Optional downloads, such as STEP import, work offline once downloaded.
 
@@ -52,4 +66,4 @@ Kelcite is free, with no paywalls, subscriptions, tiers, "Pro" versions, tokens 
 
 ## Reporting a bug
 
-Bugs and feature requests go to the [Kelcite Issue Tracker](https://github.com/kelnishi/kelcite-app/issues). A report that includes the Kelcite version, from **About**, and the exact message you saw is easiest to act on.
+Bugs and feature requests go to the [Kelcite Issue Tracker](https://github.com/kelnishi/kelcite-app/issues). A report that includes the Kelcite version, from **About**, and the exact message you saw is easiest to act on. A preview or test build shows the branch and commit it was built from after its version, as in **v0.17.3 · dev@1a2b3c4**; a report from one should include all of it.

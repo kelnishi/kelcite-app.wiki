@@ -23,12 +23,14 @@ To add a profile by hand:
 2. Type a **Filament name**. The editor will not save a profile without one.
 3. Type a filament type, or pick one from the presets beside the field: PLA, PETG, ABS, ASA, TPU, PA, PC, PVA or HIPS.
 4. Click the color square and choose the filament's color.
-5. Set **Extruder #**, the slot the spool sits in, counted from 0, and optionally a **Manufacturer**.
+5. Set **Extruder #**, the slot the spool sits in, counted from 0, and optionally a **Manufacturer**. A new profile starts at the slot after the highest one in use.
 6. Click **Add**.
 
 The palette button on a row (**Edit**) opens the same editor on that profile, with **Save** in place of **Add**. The trash button (**Delete**) removes the profile, and every material linked to it loses its link. Adding, editing, removing and assigning profiles can each be undone.
 
-A filament JSON file holds a `filaments` list whose entries carry `name`, `type`, `color`, `density`, `manufacturer` and `extruderIndex`. A 3MF given to **Import filaments** supplies the filament names, colors and types it records, which is how a slicer project's spools come into Kelcite. Imported profiles join the end of the list, after the ones already there.
+A filament JSON file holds a `filaments` list whose entries carry `name`, `type`, `color`, `density`, `manufacturer` and `extruderIndex`. A 3MF given to **Import filaments** supplies the filament names, colors and types it records, which is how a slicer project's spools come into Kelcite. Imported profiles join the end of the list. Each keeps the slot its file gives it when no other profile holds that slot, and otherwise takes the slot after the highest one in use. A file that cannot be read, or lists no filaments, adds nothing, and an alert names the file and gives the reason.
+
+[Importing](Workflow-Import-and-Export) a model 3MF also adds its filament profiles, so the model's materials link to profiles that exist. A profile the document already has, with the same name, type and color, is reused, and the model's materials link to it.
 
 ## Auto Setup Filaments
 
@@ -41,7 +43,7 @@ Typing a profile per color is slow for a scene painted in many colors. **Auto se
 | **Scene Summary** | Counts the **Meshes**, **Total materials** and **Unique colors**, with a swatch for each color |
 | **Filament type** | The type given to every new profile; each profile is also named after it |
 | **Color source** | **From scene** takes the scene's colors first and fills any remaining profiles with generated hues; **Generate** spreads hues evenly instead |
-| **Number of filaments** | How many profiles to create, up to 16; it starts at the number of unique colors, and at least 4 |
+| **Number of filaments** | How many profiles to create, from 1 to 16; it starts at the number of unique colors, at least 4 and at most 16 |
 | **Mapping strategy** | How materials link to the new profiles (below) |
 | **Meshes to map** | The meshes whose materials get linked, with **All** and **None** to check or clear the list |
 
@@ -53,7 +55,7 @@ The three mapping strategies decide which profile each material takes.
 | **Round-robin by group index** | The profile at its own position in the mesh's material list, wrapping around past the last profile |
 | **No auto-mapping** | Nothing; the dialog only creates profiles |
 
-The confirm button names the count, as in **Create 4 filaments**. It adds the profiles to the end of the list and replaces any earlier link on the checked meshes' materials. Profiles already in the list stay, and the new ones number their slots from 0 again, so running Auto setup on a document that already has profiles gives two profiles per slot.
+The confirm button names the count, as in **Create 4 filaments** or **Create 1 filament**. It adds the profiles to the end of the list and replaces any earlier link on the checked meshes' materials. Profiles already in the list stay, and the new ones continue the slot numbering after the highest slot in use, so running Auto setup again gives every profile a slot of its own.
 
 ## Linking materials to filaments
 
@@ -63,7 +65,7 @@ The Info panel shows the link for one mesh at a time. A selected mesh with more 
 
 Two buttons sit at the right of the **Materials** header. **Auto-map filaments** links each material that has no filament to the profile nearest its color, and leaves linked materials as they are. **Manage filaments** opens the Setup panel. Changing a material's color with its color chip keeps its filament link.
 
-Tools that rewrite a mesh's materials carry links forward by color: a new material takes the filament of an old material of the same color. New colors still need linking, which the next section covers.
+Tools that rewrite a mesh's materials carry links forward by color: a new material takes the filament of an old material of the same color. The faces a mesh's Difference, Union or Intersect [modifier](Tool-Modifiers) cuts, adds or keeps from the tool show the tool's material, and Bake and export add that material to the mesh's. New colors still need linking, which the next section covers.
 
 ## Automatic mapping after Bake and Scribe
 
@@ -89,7 +91,7 @@ A 3MF is the format that carries filament assignments to a slicer; STL holds geo
 | **Bambu** (the default) | Each triangle's filament as a paint color, which Bambu Studio reads, and each object's extruder |
 | **Slic3rPE** | Each triangle's filament in the Slic3r PE multi-material dialect, with a color group per filament |
 
-Both formats write the filament list with each profile's name, color and type. The file numbers filaments by their position in the Filament Profiles list, not by the **Extruder #** a profile shows, so the list's order is the slot order the slicer sees.
+Both formats write the filament list with each profile's name, color and type. A slicer numbers filaments by their position in the file, so the file lists profiles in **Extruder #** order, and editing a profile's Extruder # moves it to that slot in the slicer. Two profiles given the same Extruder # keep their order in the Filament Profiles list.
 
 A triangle's filament is its material's link. A material without one takes a profile of exactly its color; failing that, it takes the mesh's first material's filament, or the first profile.
 
@@ -104,6 +106,5 @@ How you set up profiles and links is part of the document. How the file is writt
 
 ## Limits
 
-- Profiles cannot be reordered. A profile's place in the 3MF follows the order profiles were added, so a list that must match the printer's slots is built in slot order.
-- **Import filaments** shows no message when it cannot read a file; the list simply stays as it was.
+- Profiles cannot be reordered in the list, which keeps the order they were added in. The 3MF follows **Extruder #** instead, so the slots are set by editing each profile.
 - Mapping by color measures distance in plain RGB, so two close shades can both land on the same profile.
