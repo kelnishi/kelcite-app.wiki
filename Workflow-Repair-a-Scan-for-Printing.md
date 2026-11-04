@@ -4,7 +4,7 @@ A slicer needs a closed surface to tell inside from outside. Scans and downloade
 
 ## What Repair finds
 
-Repair sorts a mesh's defects into four kinds, each with its own row in the panel and its own fix.
+Repair sorts a mesh's defects into four kinds, each with its own fix. A row appears in the panel only when the mesh has that kind of defect.
 
 | Row | What it lists | Fix |
 |---|---|---|
