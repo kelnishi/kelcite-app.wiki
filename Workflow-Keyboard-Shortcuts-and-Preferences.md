@@ -2,7 +2,7 @@
 
 Every tool has a single-letter key, and pressing that key again while the tool is open runs the tool's most common action, such as cycling its mode. Knowing the keys of the tools you use most saves a trip to the palette for each step. On a Mac, **Ctrl** is **Cmd**: Kelcite treats the two as one modifier so the same bindings work on every platform.
 
-Kelcite shows the keys in several places. **Shift+?**, or **?** at the bottom right, opens the keyboard cheatsheet. Hovering a tool's icon in the palette shows its key, and **Ctrl+K** opens a search that lists every tool with its key. **Keybindings**, in the menu at the top right, changes them.
+Kelcite shows the keys in several places. **Shift+?**, or **?** at the bottom right, opens the keyboard cheatsheet. Hovering a tool's icon in the palette shows its key, the File menu shows the key beside each command, and **Ctrl+K** opens a search that lists every tool with its key. **Keybindings**, in the menu at the top right, changes them.
 
 ![The keyboard cheatsheet beside the view buttons, listing the general and system keys with their Mac symbols](images/Workflow-Keyboard-Shortcuts-and-Preferences-1-cheatsheet.png)
 
@@ -101,6 +101,8 @@ While a tool is open, some keys take a meaning of their own within it.
 | Repair | **G** | Toggle face groups for patches |
 | Paint | **Tab** / **Shift+Tab** | Cycle palette colors |
 | Paint | **Shift+scroll** | Resize the brush |
+| Paint | **Shift** with **+** | Add a color to the palette |
+| Paint | **Shift** (held) | Hide the ghost of the mesh's modifiers |
 | Scribe | **Tab** | Place a seed by clicking |
 | Scribe | `\` | Switch output between face groups and traces |
 | Hair | **M** | Cycle the surface preview |
@@ -125,8 +127,8 @@ The **Units** section sets what the scene's numbers mean and what [files without
 | Section | Settings |
 |---|---|
 | **Units** | **Scene Units**, what one of the scene's numbers is; **Files Without Units**, the unit for STL, OBJ and PLY files; **Display Units**, the unit panels show |
-| **Import / Export** | **Up Axis** for STL files; **Crease Angle**, the threshold for face group detection; **Default Texture DPI** |
-| **Tools** | **Paint images through a mask** |
+| **Import / Export** | **Up Axis**, the axis STL files are read and written with; **Crease Angle**, the threshold for face group detection; **Default Texture DPI** |
+| **Tools** | **Paint images through a mask**; **Suspend slow updates during paint**; **FPS threshold** |
 | **Manufacturing** | **3MF filament format** (Bambu or Slic3rPE); **Auto-map filaments** |
 | **Mesh Colors** | The **Palette** and **Variance** (how far colors drift from the palette) used to read a model's colors on import, with **Reset to defaults** |
 | **Wireframe** | **Wireframe Color** for light and dark mode |
@@ -134,6 +136,13 @@ The **Units** section sets what the scene's numbers mean and what [files without
 | **Controls** | **Trackpad Pan**; **Show camera pivot**; **Orbit about the point under the cursor**; **Re-center the pivot after panning** |
 | **Effects** | Effects when deleting objects, dragging files and importing |
 | **Updates** | **Notify when a new version is available**; **Check for Updates** |
+
+A few of these settings need more than their row says.
+
+- **Up Axis** says only how STL files are read and written. The scene's own up is Y, so an [Array](Tool-Modifiers) and a [new rig](Workflow-Rig-and-Pose-a-Character) stand along Y whatever it is set to.
+- **Suspend slow updates during paint** stops [Paint](Workflow-Paint-Decals-and-Texture-Maps) from updating the ghost of a mesh's modifiers during strokes when its first update in a stroke is slower than the **FPS threshold** (1 to 60, default 20). The ghost then updates once each time you let go, until Paint is dismissed. Turning the toggle off also ends a suspension already in effect.
+- **Re-center the pivot after panning** moves the pivot to the body at the center of the view when a pan ends, and the pivot diamond lands there. A 6DoF controller never re-centers the pivot: its slides do not count as a pan, and a mouse pan that ends while the controller is moving keeps its pivot.
+- **Check for Updates** also offers a fix released between two versions, which has a fourth number, as in 0.17.3.1.
 
 ### Data
 

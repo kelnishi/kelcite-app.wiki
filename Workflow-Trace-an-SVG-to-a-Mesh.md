@@ -33,11 +33,11 @@ Relief comes from an Extrude modifier, which raises a face group off the surface
 
 ![An Extrude modifier limited to face group 1 of a painted ball, raising it 1 mm along its normals, with the Face Groups, Wall Groups, Depth, Inset, Direction and End Limit settings](images/Workflow-Trace-an-SVG-to-a-Mesh-2-extrude-card.png)
 
-The extrusion's side walls get a face group of their own, which baking turns into a material named after the top's.
+The extrusion's side walls get a face group of their own, which baking turns into a material named after the top's. While you drag **Depth** or **Inset**, the view follows the drag; the **Wall Groups** rows update when you let go.
 
 ## Baking the relief
 
-An Extrude is live until baked, and STL, 3MF and OBJ exports refuse it. [Baking](Workflow-Bake-an-SDF-to-a-Mesh) the model once more writes the relief into the mesh. Each step stays undoable, and the decal and Extrude stay editable until their bake.
+An Extrude is live until baked, and STL, 3MF and OBJ exports refuse it. [Baking](Workflow-Bake-an-SDF-to-a-Mesh) the model once more writes the relief the preview shows into the mesh, on a mesh with seams and on an STL alike. Each step stays undoable, and the decal and Extrude stay editable until their bake.
 
 ## Other routes
 
@@ -50,3 +50,4 @@ For lettering, the Text tool makes the decal for you, as part of [decals and pai
 | The decal does not become face groups | A decal drawn from pixels stays a decal. Read the reason on its card; for strokes, turn on **Outline Strokes**. |
 | **"This decal draws the SVG from pixels."** | The SVG uses gradients, filters or other effects, or has more detail than its shapes can be drawn with. Its edges are only as sharp as the SVG's **Texture Resolution**. Simplify the SVG in a vector editor for clean face groups. |
 | The export is refused | The Extrude or the SVG decal is still live. Bake it. |
+| **"The decal of … on … was not baked: NanoSVG could not sample it"** | Bake's **SVG sampler** is set to **NanoSVG**, which cannot read this SVG, and the decal's card gives the reason. Choose **DOM** as the sampler to read it the browser's way. |

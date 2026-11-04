@@ -18,7 +18,11 @@ You select the meshes to rig and press **I**. The **Skeleton** stage offers thre
 | **Generic** | A creature, a robot or any other figure. Finds its limbs automatically. |
 | **By hand** | Any figure, joint by joint. |
 
+A new rig stands upright in the scene, where up is Y, whatever **Up Axis** is set in [Preferences](Workflow-Keyboard-Shortcuts-and-Preferences); that setting says only how STL files are read and written. A rig made while Up Axis was Z, in an older document, lies along the scene's Z, and Move turns its group to stand it up.
+
 For **Humanoid**, you pick each marker in the panel, then click its place on the figure. Once you place one side, the other mirrors until you place it too. **Guess markers** proposes the markers you have not placed, from the shape of the body, for you to confirm or drag. Then you build the rig.
+
+**Generic** reads a figure as organic (one body, its limbs found from a core) or as a robot (rigid parts, cut where they touch), and the **Robot path** switch corrects its reading. Parts that touch along an edge or across a face count as separate parts, as they do in [Part](Tool-Surface-and-Refine#part).
 
 For **By hand**, each click on the figure places a joint of a chain. Each joint goes midway through the body; holding **Shift** puts it on the surface. **Enter** or **Esc** ends the chain, and **E** starts another from the selected joint.
 
@@ -72,14 +76,14 @@ Presets such as **Victory** pose the figure on its own proportions. They need th
 
 **Poses** keeps named poses with the rig. The **Timeline** opens with the Pose tool and plays and scrubs the rig's clips. **Key pose at playhead** writes the posed bones as keys into the clip shown, and **New clip from pose** starts a clip of your own. Dragging a key moves it, and Shift-clicking it deletes it. The clip menu — the **…** button beside the clip name — renames, duplicates, trims, reorders and deletes clips.
 
-Rigs and authored clips are saved with the document and export to GLB and FBX.
+Rigs and authored clips are saved with the document and export to GLB and FBX. A rigged mesh exports with the normals that **Recompute normals** (in its right-click menu in the Objects panel) stores, so a GLB of it shades smooth across texture seams.
 
 ## Printing the pose
 
 A pose lives in the [skin](Architecture-Rigging-and-Pose) until baked, so printing it means [baking](Workflow-Bake-an-SDF-to-a-Mesh) the figure.
 
 1. Select the posed figure and press **B**.
-2. Bake the pose. Each skinned mesh keeps the pose it stands in, as an ordinary mesh.
+2. Bake the pose. Each skinned mesh keeps the pose it stands in, as an ordinary mesh. A mesh with holes, a flipped face or an extra fin bakes as an open mesh.
 3. Read the overlap report. Places where the pose makes the figure pass through itself are marked in orange. Most slicers merge overlapping volumes on their own.
 4. [Export for printing](Workflow-Prepare-for-Printing).
 
