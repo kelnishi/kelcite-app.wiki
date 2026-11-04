@@ -20,6 +20,8 @@ Split cuts along a plane and puts a [pin](Tool-Construction-and-Rigging) on each
 
 On a mesh, Split makes an **A** piece (above the plane) and a **B** piece (below). On clay, it adds a **Split Plane** [modifier](Tool-Modifiers), which keeps the side the pin's up axis points to and stays editable.
 
+A mesh with a few triangles wound inside out still splits, and its pieces come out wound outward. When the cut cannot be computed, or the pieces on either side of a loop you clicked off cannot be joined again, the mesh stays as it was and an alert links to it with the reason.
+
 ## Combine
 
 Combine is a wizard for booleans. The first selected node is the target, and the nodes added with Ctrl-click (Cmd-click on a Mac) are the tools.
@@ -33,5 +35,8 @@ Combine is a wizard for booleans. The first selected node is the target, and the
 - **C** cycles the operation.
 - Without **Bake on apply**, the tools move under the target and drive a live Boolean modifier, so you can still move them. With it, the result becomes one mesh.
 - **Consume tool meshes** deletes the tools after combining, and **Reparent tool meshes** moves them under the target as children.
+- A boolean of large meshes builds in the background, and a progress bar shows its step. Closing Combine stops it, and **Apply** keeps the result the preview built.
+
+The faces a tool cuts or adds take the tool's material on a mesh, and the tool's color on [clay](Workflow-Sculpt-with-Clay). A live Boolean shows the result [Bake](Workflow-Bake-an-SDF-to-a-Mesh) will write, face for face. On a mesh that is not a closed solid, the Boolean is left out of the view, and an alert says why.
 
 A Boolean modifier's **Smooth** control rounds the seam into a blend over the distance set.

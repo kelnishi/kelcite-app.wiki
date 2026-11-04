@@ -38,6 +38,8 @@ Each primitive takes its own shape controls. **Round** and **Threshold** apply t
 4. Choose **Union**, **Difference** or **Intersect**. Pressing **C** again cycles them.
 5. Apply. The tools move under the target and drive a Boolean modifier on it.
 
+Where a tool shapes the target, the target takes the tool's color. While a tool is dragged, or a displacement map's **Scale** slider is scrubbed, the view keeps the last shape on screen until the next one is ready.
+
 When Combine says the target has no meshes, or asks for tools, the selection order was wrong. A Boolean modifier's **Smooth** control blends the seam over a distance, for a filleted join instead of a sharp crease. To slice clay with a plane, [Split](Workflow-Split-and-Cut-a-Model) adds a **Split Plane** modifier to it.
 
 ## The modifier stack
@@ -46,7 +48,7 @@ Every [modifier](Tool-Modifiers) on the clay is listed in the Info panel's Modif
 
 ## Turning a mesh into clay
 
-An existing mesh becomes clay through **Convert to Clay** in its right-click menu in the Objects panel. You can then round, offset, cut, join and blend it like any other clay. **Exact edges**, in the Info panel, keeps the mesh's sharp edges sharp.
+An existing mesh becomes clay through **Convert to Clay** in its right-click menu in the Objects panel. You can then round, offset, cut, join and blend it like any other clay. **Exact edges**, in the Info panel, keeps the mesh's sharp edges sharp, and the **Read exactly** row gives the share of the surface it reads that way. Exact edges need a closed mesh: on an open one, the Info panel says the field reads its samples instead. A face wound the wrong way is read from samples too, around that face only. Seams whose copies of a point differ only by rounding still count as closed.
 
 ## Surface detail
 
