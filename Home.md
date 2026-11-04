@@ -39,4 +39,4 @@ Start with [Getting Started](Workflow-Getting-Started), then [Import and Export]
 
 How Kelcite is put together, at the level that explains its behavior. Start with [Overview](Architecture-Overview).
 
-[Scene Model](Architecture-Scene-Model) · [Geometry Engine](Architecture-Geometry-Engine) · [Tools and Modifiers](Architecture-Tools-and-Modifiers) · [Units and Files](Architecture-Units-and-Files) · [Rigging and Pose](Architecture-Rigging-and-Pose) · [Storage and Privacy](Architecture-Storage-and-Privacy) · [Rendering](Architecture-Rendering)
+[Scene Model](Architecture-Scene-Model) · [Geometry Engine](Architecture-Geometry-Engine) · [Tools and Modifiers](Architecture-Tools-and-Modifiers) · [Units and Files](Architecture-Units-and-Files) · [Rigging and Pose](Architecture-Rigging-and-Pose) · [Storage and Privacy](Architecture-Storage-and-Privacy) · [Rendering](Architecture-Rendering) · [Performance](Architecture-Performance)
