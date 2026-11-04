@@ -42,7 +42,7 @@ With the mesh selected, the repair goes in this order.
 5. If the panel still lists cracks, flipped faces, or fins and duplicate faces, use **Weld All Cracks**, **Fix Normals** and **Remove fins and duplicate faces**.
 6. Press **Space**, or click the blue apply button, to keep the repair.
 
-![Repair open on a box with its top missing: the panel lists the Liepa, RBF, Star and Smooth strategies and one detected hole, and the scene labels the hole](images/Workflow-Repair-a-Scan-for-Printing-1-repair-panel.png)
+![Repair open on a box with its top missing and a fin on one edge: the panel lists the Liepa, RBF, Star and Smooth strategies, one detected hole, and one fin or duplicate face with its remove button, and the scene labels the hole](images/Workflow-Repair-a-Scan-for-Printing-1-repair-panel.png)
 
 Accepting a repair winds every face as its neighbors are, and turns each separate part outward on its own. Each patch is wound to match the triangles around it. A patch that looks dented or bulged can be undone and redone with another strategy; RBF is the stable choice on curved surfaces, and Smooth blends the patch with the surrounding normals.
 
