@@ -6,6 +6,8 @@ Kelcite is a 3D modeling app for people who print what they make, and it runs in
 
 The quickest way to see what Kelcite does, before you bring in your own files, is the demo scene — a tour of every tool, with a model for each one. On the start screen, you click **Click here to open the demo scene to learn more about Kelcite…** at the bottom right; from the document list, the same link reads **Open the tour**. The arrows in the tour overlay step between stops, and each stop frames a model, selects it and shows a caption. Clicking the demo icon on a flag over the scene jumps straight to a stop. The tour's Interface stops point out where the file, settings, help, search, view, panel and library controls are.
 
+The **×** at the top right of the tour overlay (**Hide demo**) hides the tour and leaves nothing over the view. To bring the controls back, you select the demo node in the Objects panel and click **Show demo** in its Info panel.
+
 ## Moving the view
 
 The camera answers to the mouse and a few keys.
@@ -19,6 +21,8 @@ The camera answers to the mouse and a few keys.
 | Frame the selection | **F**, or the target button |
 
 The view cube turns the camera to look at one side. While you orbit or zoom, a diamond marks the point the view turns about. The options for this pivot, and **Trackpad Pan** for two-finger panning, live in [**Preferences → Controls**](Workflow-Keyboard-Shortcuts-and-Preferences).
+
+Some work makes the view wait a moment, and Kelcite marks the wait. The 3D view can stop drawing while the graphics card compiles shaders, so **Preparing shaders — the view may pause briefly** shows at the top left of the view until the compiles are done. A large mesh that has just appeared, as after a Bake or an undo, shows as a soft fog in the space it will take until it is drawn. A click or hover on a large mesh that is not yet ready to be picked takes effect, where you made it, once the mesh is ready.
 
 ## The panels
 
@@ -34,9 +38,13 @@ Three panels carry most of the work beside the canvas.
 
 The tool palette sits at the top left. Hovering over a tool's icon shows what the tool does, with a picture and its key. The **?** at the bottom right lists the keyboard shortcuts, and the menu at the top right opens **Preferences**, **Keybindings** and **About**.
 
+The version shows beside the Kelcite name at the top left and in About. A fix released between two versions has a fourth number, as in 0.17.3.1. A preview or test build adds the branch and commit it was built from, as in **v0.17.3 · dev@1a2b3c4**; kelcite.app shows the version alone.
+
 ## Selecting objects
 
 A tool works on the selection, so selecting comes before almost everything else. You click an object in the scene or in the Objects panel to select it, and Shift-click or Ctrl-click (Cmd-click on a Mac) to add or remove one. Dragging with the left button across the scene draws a selection band; **'** (apostrophe) switches the band between a box and a lasso, Shift adds to the selection and Alt takes from it. **Escape** clears the selection — while a tool is open, Escape cancels the tool first.
+
+A selected object is outlined by its selection box, bright cyan around one body and green around a group, in light and dark mode.
 
 ![A clay sphere selected in the scene, outlined by its selection box among the other clay primitives](images/Workflow-Getting-Started-2-selection.png)
 
@@ -53,6 +61,6 @@ Most tools [preview their change](Architecture-Tools-and-Modifiers) before it is
 
 Tools that have nothing to apply, such as [Move and Pin](Tool-Construction-and-Rigging), show **Dismiss** instead. Some tools need a particular selection and do nothing on any other: [Repair](Tool-Surface-and-Refine), for example, opens only on a mesh that is not manifold. When an icon seems dead, the status line says what is missing.
 
-**Ctrl+Z** undoes, and **Ctrl+Shift+Z** (Mac) or **Ctrl+Y** (Windows and Linux) redoes. Kelcite keeps your documents in this browser; Save, in the File menu, also writes the scene to a `.glb` file, which is Kelcite's own document format. If the panels end up in the wrong place, **Reset Panel Layout**, found with Ctrl+K, puts them back.
+**Ctrl+Z** undoes, and **Ctrl+Shift+Z** (Mac) or **Ctrl+Y** (Windows and Linux) redoes. Each change in the Info panel is one undo step, and a slider drag undoes as a whole; adding, renaming, hiding and removing layers, and renaming objects in the Objects panel, undo too. Kelcite keeps your documents in this browser; Save, in the File menu, also writes the scene to a `.glb` file, which is Kelcite's own document format. If the panels end up in the wrong place, **Reset Panel Layout**, found with Ctrl+K, puts them back.
 
 From here, most work starts by [importing a model](Workflow-Import-and-Export) or by [placing clay](Workflow-Sculpt-with-Clay), and ends by [preparing the result for a printer](Workflow-Prepare-for-Printing).

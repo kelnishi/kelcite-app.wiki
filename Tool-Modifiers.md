@@ -12,6 +12,7 @@ An object's modifiers apply in the order listed, from top to bottom.
 - **Reorder:** drag a modifier's grip, or focus the grip and press **↑** or **↓**.
 - **Turn one off:** uncheck it. It stays in the list.
 - **Read what it does:** hover the modifier's title.
+- **Undo a change:** **Ctrl+Z**. Each change on a card is one step, and a slider drag undoes as a whole.
 - **Make it permanent:** Bake (**B**).
 
 ## Modifier types
@@ -34,6 +35,24 @@ Each modifier is usually made by a tool — [Combine](Tool-Cut-and-Join), [Clay]
 | **Constraint** | Holds this node to a rule the solver keeps while things move. | Jig |
 
 Decals, texture maps and masks are how Kelcite [puts images on a model](Workflow-Paint-Decals-and-Texture-Maps). A decal baked into face groups, then raised by an Extrude, turns a drawing [into relief](Workflow-Trace-an-SVG-to-a-Mesh).
+
+### Booleans
+
+A mesh's Difference, Intersect and Union show the result Bake will write, face for face. The faces a Difference cuts, a Union adds or an Intersect keeps from a tool take the tool's material, and Bake and export keep it there as one of the mesh's materials. On clay, a body cut, joined or intersected by a tool shows the tool's color where the tool shapes it. A boolean on a mesh that is not a closed solid is left out: the mesh shows without it, with a message saying why, as Bake would leave it. [Repair](Tool-Surface-and-Refine#repair) can close such a mesh. While you move a tool on a large mesh, the previous cut stays drawn until the new one is ready.
+
+### Extrude
+
+While you drag **Depth** or **Inset**, the view follows the drag, and letting go builds the final mesh. The **Wall Groups** rows on the card, in the Info panel and in the Hair panel update when you let go. Bake gives the result the preview shows, on a mesh with seams and on an STL alike.
+
+### Decals and texture maps
+
+Hovering a Decal card outlines its projection on the surface. A **Wrap (LSCM)** projection, on a Decal or a Texture Map, is solved again after any edit to its mesh or face groups, such as Orient turning a few faces. Where a decal's wrap cuts a seam through the mesh's own seam or an STL's triangles, each side of the cut stays with the faces it belongs to.
+
+A Texture Map's displacement and normal maps keep the mesh closed along its seams and its hard edges, as [Paint, Decals and Texture Maps](Workflow-Paint-Decals-and-Texture-Maps) describes. A decal or texture map whose preview cannot be made shows the reason on its card. A texture map or color map whose image holds no pixels fails Bake with that reason in an alert, and export with the reason in the Export dialog. A Mask whose chosen target image cannot be read still takes the target, and warns, with a link to the image, why it kept its source.
+
+### Array
+
+An Array stands in the scene's own frame, where up is Y, whatever **Up Axis** is set in [Preferences](Workflow-Keyboard-Shortcuts-and-Preferences); that setting says only how STL files are read and written. An array made in an older document while Up Axis was Z can open with its copies tipped a quarter turn onto their side, and an **Upright** one stands along the vertical. **Flip** and **Turn**, under **Orientation** on the Array card, stand the copies back.
 
 ## Constraints
 

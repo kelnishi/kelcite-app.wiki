@@ -2,6 +2,8 @@
 
 The first group in the tool palette places things and relates them to each other: it moves objects, marks points on surfaces, measures between them, and holds parts in position. Pins are the common thread. A **pin** is an oriented attachment point on a surface, and wires, traces, constraints, text and arrays all attach to pins. **Alt+N** hides or shows every pin, wire and trace at once.
 
+Right after an edit to a large mesh, Pin, Trace and Jig wait for the mesh to be ready for picking. The preview under the pointer appears once it is ready, and a click made meanwhile takes effect then.
+
 | Tool | Key | What it does |
 |---|---|---|
 | [Move](#move) | **V** | Positions, rotates and scales the selection |
@@ -21,6 +23,10 @@ Move places the selection about a pivot, by gizmo or by typed values in the Tool
 - While translating, hold **Shift** to snap to surfaces or **Alt** to snap to pins. A pin dragged with surface snap stands out of the surface along its normal.
 - **W** toggles world and local space, and **U** toggles uniform scale.
 - **S** toggles **Auto-solve constraints**, so constrained parts follow as you move.
+
+Below **Transform Origin**, the Tool panel offers one-shot edits for the selection. The **Body** section's **Drop to ground** drops bodies **Onto** the ground, a plane or face, or the **Surface below**, touching by their **Bounds** or their **Surface**. The **Arrange** section's **Stack** piles bodies on each other, with the same **Contact** choice.
+
+A body that cuts or joins another with a [Boolean modifier](Tool-Modifiers) lands on that body's surface as it is without the cut. This holds for surface snap, for **Surface below**, and for a **Surface** contact in Stack, so a moved tool does not dive into the hole it makes. A mesh that a drop or an Arrange edit lands on keeps its face groups, materials and paint where they were.
 
 Move has nothing to apply; you click **Dismiss** or press **Space** when done.
 
@@ -57,6 +63,17 @@ Trace draws paths on a mesh surface and can cut the surface along them into new 
 4. Turn on **Split mesh on apply** to re-cut the faces along each path, and **Re-paint face groups** to recolor the regions it makes.
 5. Click **Create Trace**, or press **Space**.
 
+Tracing a face group's border gives one closed trace per loop, also where two of the group's regions touch at a corner. A trace snaps to the mesh's edges across seams and on an STL, and the regions it paints stop at the trace. Splitting cuts the faces on both sides of a seam alike, so the regions can be painted afterward. On a mesh with an edge shared by three or more faces, applying a trace removes the faces left over there (a fin, or a face stored twice) and keeps two parts that meet along that edge closed, the same way every time the mesh loads.
+
+A selected trace's Info panel reports how it sits on the mesh. **Cache** reads **Split** when the mesh's edges follow the trace, and **Floating** when the nearest path of mesh edges strays from it; a trace that no path of mesh edges can follow stays **Floating**. **Loop Type** reads one of four values:
+
+| Loop Type | The trace |
+|---|---|
+| **Closed (single)** | Closes on itself |
+| **Closed (with siblings)** | Leads round to its other end through the traces that meet it |
+| **Open (with siblings)** | Touches other traces without closing a loop through them |
+| **Open** | Meets no other trace |
+
 The demo's **Trace** stop shows a path through four pins that splits a ball into two face groups.
 
 ## Jig
@@ -71,7 +88,7 @@ In the demo's **Jig** stop, a bounding-box alignment holds a block on one end of
 
 ## Rig
 
-Rig and Pose let one figure print in many poses without resculpting. Rig builds a [skeleton](Architecture-Rigging-and-Pose) in three stages (**Skeleton**, **Weights**, **Test**) so the Pose tool can pose a figure. The skeleton comes from the **Humanoid** auto-rig, the **Generic** auto-rig, or joints placed by hand.
+Rig and Pose let one figure print in many poses without resculpting. Rig builds a [skeleton](Architecture-Rigging-and-Pose) in three stages (**Skeleton**, **Weights**, **Test**) so the Pose tool can pose a figure. The skeleton comes from the **Humanoid** auto-rig, the **Generic** auto-rig, or joints placed by hand. A new rig stands upright in the scene, where up is Y, whatever **Up Axis** is set in Preferences. The automatic rigs treat parts that touch along an edge or across a face as separate parts, as [Part](Tool-Surface-and-Refine#part) does.
 
 ## Pose
 
