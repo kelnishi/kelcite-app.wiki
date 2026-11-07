@@ -46,6 +46,16 @@ The live view samples a height map at 512 pixels on its longest side, so close-u
 
 ![A closer view of the 4.5 mm relief, with a round crater at center and clusters of craters toward the lower right; edges are soft because the live view samples the map coarsely](images/Example-Moon-Relief-Test-4-craters-close.png)
 
+## Adding the albedo map
+
+A second texture map in **Color** mode paints an albedo map onto the same sphere while the first one displaces it. The screenshots below use the LROC color map of NASA's CGI Moon Kit (`lroc_color_2k.jpg`, 2048 × 1024, equirectangular), with **Projection** set to **Equirectangular** like the elevation map. The color adds what relief alone cannot show: the dark maria and the bright rays thrown out from young craters.
+
+![The same 4.5 mm relief with the LROC albedo map on a second Texture Map: dark maria, bright highlands and the ray system around Copernicus left of center](images/Example-Moon-Relief-Test-5-albedo-full.png)
+
+![The close-up with the albedo map: Copernicus, the round crater at center, sits in a ray system, with maria to the left and highlands to the right](images/Example-Moon-Relief-Test-6-albedo-close.png)
+
+The color map is not hosted in this wiki; it comes from [NASA's CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), and each reader downloads it.
+
 ## Viewing the high-resolution mesh
 
 On an earlier test scene (a 150 mm sphere at 1×, 5× and 10×), a bake from the 16 pixel-per-degree map at the 1,000,000-triangle target takes about 18 seconds on an Apple M3 Max and produces about 981,000 triangles with 0.465 mm cells. The 64 pixel-per-degree map takes about 47 seconds and uses about 9 GB of browser memory. Both meshes are watertight. The two meshes lie 0.34 µm apart (RMS).
