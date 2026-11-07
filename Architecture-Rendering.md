@@ -67,7 +67,7 @@ The Rig tool's weight view colors each vertex by how strongly a [bone](Architect
 | Aid | What it does |
 |---|---|
 | Grid and shadows | A ground grid and soft shadows, to read height and contact |
-| Wireframe | Draws triangle edges over the surface as continuous lines (the old lines broke into dashes at a close view) at a weight Preferences sets. On a large mesh a worker lists each edge once, the wireframe wipes in across the model when the mesh's geometry finishes building, and turning it off gives back its memory |
+| Wireframe | Draws triangle edges over the surface as continuous lines at a weight Preferences sets. On a large mesh a worker lists each edge once, the wireframe wipes in across the model when the mesh's geometry finishes building, and turning it off gives back its memory |
 | Zebra stripes | Reflective stripes that show breaks in surface smoothness |
 | Face groups | Colors each face group, to check how a surface is divided |
 | Labels | The selection box's dimension labels |
@@ -77,8 +77,20 @@ The Rig tool's weight view colors each vertex by how strongly a [bone](Architect
 
 ## Depth range
 
-Zooming far in or out keeps the ground, grid, thin layers, decals and bodies solid, from 0.1 mm away to a building's scale. The view used to cut everything closer than half a millimeter and to tear a 0.2 mm layer apart at 10 m. The viewport also gives back the graphics memory its shadows held after a zoom, which had grown by about 32 MB for each zoom past half a meter from the origin.
+A view that zooms from a part's detail to a building's scale needs one depth range to hold both. The ground, grid, thin layers, decals and bodies stay solid from 0.1 mm away to a building's scale, so a 0.2 mm layer holds together at 10 m and nothing closer than half a millimeter is cut away.
 
 ## Preview intent
 
-An open tool whose preview takes longer than 300 ms (a large mesh) draws a violet hint of the result on its way: Bake's grid, Refine's density lines, Skeletonize's lattice grid, Clay's field cell, a decal's outline, a Combine tool body's outline, or a rim on Paint's ghost. Previews that finish sooner show nothing. Violet means a result is coming; it is not a selection, a construction or a warning. When no tool preview marks the wait, a large mesh being rebuilt shows a neutral gray wave for as long as it is out of date, and its row in the Object Browser shows a spinner (a button, with the operation and body named, when Enter can cancel the work).
+A tool's preview that takes longer than 300 ms (a large mesh) draws a violet hint of the result, so the wait reads as work in progress. A preview that finishes sooner shows nothing.
+
+| Tool | The hint |
+|---|---|
+| Bake | A grid over the clay |
+| Refine | Density lines at the new setting |
+| Skeletonize | A grid at the lattice's spacing |
+| Clay | A grid at the field's cell, on clay made from a mesh |
+| Decals | An outline where the decal will land |
+| Combine, Move | The tool body's outline through the target |
+| Paint | A rim on the ghost where the stroke painted |
+
+Where no tool preview marks the wait, a large mesh being rebuilt shows a neutral gray wave for as long as it is out of date, and its row in the Object Browser shows a spinner. When Enter can cancel the work, the spinner is a button that names the operation and the body.

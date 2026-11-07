@@ -45,7 +45,7 @@ A mesh's Difference, Intersect and Union show the result Bake will write, face f
 
 While you drag **Depth** or **Inset**, the view follows the drag, and letting go builds the final mesh. The **Wall Groups** rows on the card, in the Info panel and in the Hair panel update when you let go. Bake gives the result the preview shows, on a mesh with seams and on an STL alike.
 
-A **Shape** section on the card leans, turns or bends the walls:
+Walls that rise straight are the exception on a printed part: a drafted wall releases from a mold, a twisted one grips, and a bent one makes a handle. A **Shape** section on the card leans, turns or bends the walls:
 
 | Setting | Effect |
 |---|---|
@@ -54,9 +54,15 @@ A **Shape** section on the card leans, turns or bends the walls:
 | **Twist** | Turns the top about the direction of travel, up to two turns either way, and the walls follow in a spiral. Along Normals has no single direction to turn about, so Twist is off there. |
 | **Path** | Sweeps the faces along a Wire, so a handle grows from a face and bends as the Wire does. |
 
-When a draft would fold the top over, a line under Depth says how far the Depth is held, so the top never turns inside out. **Wall segments** places the rings that carry a twist or a bend: **Auto** adds as many as keep the walls within a **Tolerance** (0.05 mm to start) of the true curve, and **Count** sets the number. Dragging Depth, Draft, End scale or Twist moves the walls as you drag, on a mesh of a million triangles.
+A large draft on a small face would fold the top over. Kelcite holds the Depth short of the fold instead, and a line under Depth says how far.
 
-With a Path set, the Wire is the direction. Depth, Direction and End Limit give way to a **Length** along the Wire (to its end by default; a negative Length cuts a groove). A sharp corner in the Wire, a pin with no tangent weight, takes a miter. Where the Wire turns tighter than the profile is wide, the sweep is still built, each fold is marked on the Wire in the print-warning color, and the card lists where along the Wire it sits. **New wire from faces** places two pins at the faces' center and one face-width above, joins them with a Wire and picks it as the path; the Wire tool bends it from there, and one undo covers all of it.
+**Wall segments** places the rings that carry a twist or a bend. **Auto** adds as many as keep the walls within a **Tolerance** of the true curve (0.05 mm to start), and **Count** sets the number. Dragging Depth, Draft, End scale or Twist moves the walls as you drag, on a mesh of a million triangles.
+
+With a Path set, the Wire is the direction, so Depth, Direction and End Limit give way to a **Length** along the Wire. Length runs to the Wire's end by default, and a negative Length cuts a groove. A sharp corner in the Wire, a pin with no tangent weight, takes a miter.
+
+Where the Wire turns tighter than the profile is wide, the sweep is still built. Each fold is marked on the Wire in the print-warning color, and the card lists where along the Wire it sits.
+
+**New wire from faces** starts a path for you. It places two pins at the faces' center and one face-width above, joins them with a Wire and picks it as the path; the Wire tool bends it from there. One undo covers all of it.
 
 ### Loft
 
@@ -69,7 +75,12 @@ A Loft turns a series of outlines into a solid. Any of a Trace, an SVG or text, 
 - **On a mesh:** a Trace along a mesh's edges, as a face group's outline is, closes the body's end with the mesh's own faces under the loop, so the body meets the mesh with no gap. **Region** chooses the smaller or larger side of the loop. A Trace that lies on the surface but off its vertices closes on the mesh's faces cut along the Trace; one that has left the surface closes flat, and the card says how far off it is. **Project onto surface** moves it back.
 - **Combine into:** a Loft on a Trace has a **Combine into** control, named for the mesh the Trace is on. It joins the body to that mesh as a Union (a boss or a handle) or a Difference (a pocket or a tunnel), and the join shares the Trace's vertices, so the result is one closed solid with no gap. On a mesh of a million triangles it evaluates about four times faster than the same cut through the Boolean. A body that cannot use the Trace joins through the ordinary Boolean, and the card says why.
 
-**Matches** say which point of one section meets which point of the next. **Add match**, then a click on each section's outline in turn, places a match; **Done** or **Escape** ends it once it has two points. A pin on a star's tip and another on a square's corner give the loft the turn between them. Pins drag along their outline with the card open, one undo step per drag. Two or more matches split both outlines into spans that map onto each other, and **Turns** adds whole turns that still end at the pins, for a corkscrew. Matches that would cross are refused: the card names them, draws red rings around their pins, and the Loft builds nothing until one moves.
+A loft between a star and a square needs to know which point of one meets which point of the other, or it turns arbitrarily. **Matches** say so.
+
+- **Place one:** **Add match**, then click each section's outline in turn. **Done** or **Escape** ends it once it has two points. A pin on a star's tip and another on a square's corner fix the turn between them.
+- **Adjust:** pins drag along their outline with the card open, one undo step per drag.
+- **Spans:** two or more matches split both outlines into spans that map onto each other. **Turns** adds whole turns that still end at the pins, for a corkscrew.
+- **Crossing:** matches that would cross are refused. The card names them and draws red rings around their pins, and the Loft builds nothing until one moves.
 
 The card names the nodes it uses (sections, tool bodies, an outline) as gray chips that light the node in the viewport on hover or keyboard focus. What a build found reads as one line with an icon: a note, a warning (the result holds with something given up) or an error (nothing was built).
 

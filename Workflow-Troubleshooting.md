@@ -74,4 +74,4 @@ After 8 seconds the panel offers **Show the scene now**. Objects whose shaders a
 
 ## An older Kelcite says a file was saved by a newer version
 
-Scenes now record a newer file format, so features such as Profile clay, Lofts, closed Wires and Extrude's taper, twist and path are not lost silently. Open the file in the current version at kelcite.app.
+The scene uses a feature the older version cannot read (Profile clay, a Loft, a closed Wire, or Extrude's taper, twist or path). Open it at kelcite.app.

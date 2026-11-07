@@ -31,7 +31,7 @@ Each primitive takes its own shape controls. **Round** and **Threshold** apply t
 
 ### Profile clay
 
-A **Profile** extrudes an outline as clay. The outline can be an SVG, text, a closed Trace or a closed Wire. Pick it in the **Outline** row, set the **Height**, and add a **Draft** angle, an **End scale** and a **Twist** as needed. The clay follows the outline when it changes, and Round, Threshold, Combine and Bake work on it as on any clay. The demo's **Clay profile** stop shows a star outline and the twisted, rounded knob made from it.
+A flat outline has no thickness, so an SVG, text, a closed Trace or a closed Wire needs a height before it prints. A **Profile** gives it one as clay. Pick the outline in the **Outline** row and set the **Height**; a **Draft** angle, an **End scale** and a **Twist** shape the sides. The clay follows the outline when it changes, and Round, Threshold, Combine and Bake work on it as on any clay. The demo's **Clay profile** stop shows a star outline and the twisted, rounded knob made from it.
 
 ## Joining and cutting clay
 
