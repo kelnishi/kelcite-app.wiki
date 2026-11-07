@@ -7,7 +7,7 @@ A shape built from triangles loses its history: once an edge is rounded or a hol
 Every clay shape starts from a primitive, which the [Clay tool](Tool-Create-and-Bake) places.
 
 1. Press **A**, or click Clay in the tool palette.
-2. Pick a **Primitive Type**: **Sphere**, **Platonic**, **Cylinder** or **Polygon**. Pressing **A** again cycles through them. **Platonic** offers a tetrahedron, octahedron, cube, dodecahedron and icosahedron; **Polygon** sets its number of **Sides** and can be a star.
+2. Pick a **Primitive Type**: **Sphere**, **Platonic**, **Cylinder**, **Polygon** or **Profile**. Pressing **A** again cycles through them. **Platonic** offers a tetrahedron, octahedron, cube, dodecahedron and icosahedron; **Polygon** sets its number of **Sides** and can be a star.
 3. Click in the scene to place the clay, then drag the gizmo to position it. Holding **Shift** snaps to surfaces, and **Alt** snaps to pins.
 4. Press **Space**, or click **Create**.
 
@@ -25,8 +25,13 @@ Each primitive takes its own shape controls. **Round** and **Threshold** apply t
 | **Tension** | Morphs between sharp facets and a smooth sphere: −1 is spiky, 0 is flat, +1 is round. |
 | **Draft** | Tapers the shape from bottom to top: 0 is straight sides, 1 is a pointed tip. |
 | **Threshold** | Grows or shrinks the surface evenly. A negative value moves it inward. |
+| **Twist** | Turns a Polygon's section about its up axis over its height. |
 
 ![A selected clay star with its Info panel, showing the Polygon parameters Sides, Shape and Draft](images/Workflow-Sculpt-with-Clay-2-polygon-info.png)
+
+### Profile clay
+
+A **Profile** extrudes an outline as clay. The outline can be an SVG, text, a closed Trace or a closed Wire. Pick it in the **Outline** row, set the **Height**, and add a **Draft** angle, an **End scale** and a **Twist** as needed. The clay follows the outline when it changes, and Round, Threshold, Combine and Bake work on it as on any clay. The demo's **Clay profile** stop shows a star outline and the twisted, rounded knob made from it.
 
 ## Joining and cutting clay
 

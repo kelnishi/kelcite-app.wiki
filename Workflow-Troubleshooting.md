@@ -67,3 +67,11 @@ Kelcite is free, with no paywalls, subscriptions, tiers, "Pro" versions, tokens 
 ## Reporting a bug
 
 Bugs and feature requests go to the [Kelcite Issue Tracker](https://github.com/kelnishi/kelcite-app/issues). A report that includes the Kelcite version, from **About**, and the exact message you saw is easiest to act on. A preview or test build shows the branch and commit it was built from after its version, as in **v0.17.3 · dev@1a2b3c4**; a report from one should include all of it.
+
+## Preparing the scene takes a long time
+
+After 8 seconds the panel offers **Show the scene now**. Objects whose shaders are still compiling stay hidden, with a spinner in the Object Browser, and appear as each is ready. A shader that has compiled for a minute is reported in the notification log with links to the objects it keeps hidden.
+
+## An older Kelcite says a file was saved by a newer version
+
+Scenes now record a newer file format, so features such as Profile clay, Lofts, closed Wires and Extrude's taper, twist and path are not lost silently. Open the file in the current version at kelcite.app.

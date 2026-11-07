@@ -50,6 +50,8 @@ A wire measures the distance between pins and is a target for [constraints](Tool
 
 The panel lists each segment's length and the **Total Length**.
 
+A **Closed** switch in the Info panel returns the wire from its last pin to its first, so three pins or more bound a loop. A closed wire can lead a [Loft](Tool-Modifiers#loft), be the outline of Profile clay, and carry an Array all the way round it. A scene saved before this reads every wire as open.
+
 ## Trace
 
 Trace draws paths on a mesh surface and can cut the surface along them into new face groups. Traces give [Paint](Tool-Surface-and-Refine) a smooth border to fill up to. Trace does not turn an SVG into geometry; that runs through a decal and a bake, as in [tracing an SVG to a mesh](Workflow-Trace-an-SVG-to-a-Mesh).
@@ -57,7 +59,7 @@ Trace draws paths on a mesh surface and can cut the surface along them into new 
 1. Select a mesh and press **Z**.
 2. Make a path in one of three ways:
    - Click a face group to trace its border.
-   - Click a wire to lay it onto the surface.
+   - Click a wire to lay it onto the surface, or choose one in the **Wire** picker. A closed wire gives a closed trace that follows it to a tolerance you set (0.05 mm to start). **Closest point** projects each point to the nearest surface; **Along up** casts from each point in the direction of its pins' up axes, so a loop above a concave face lands directly below it and keeps its outline. The panel names a wire with no surface along its up, and warns when the projected trace crosses itself.
    - Select pins before opening Trace to make a path through them.
 3. Press **Z** again to cycle the snap mode.
 4. Turn on **Split mesh on apply** to re-cut the faces along each path, and **Re-paint face groups** to recolor the regions it makes.

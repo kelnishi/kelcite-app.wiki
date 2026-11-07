@@ -131,7 +131,7 @@ The **Units** section sets what the scene's numbers mean and what [files without
 | **Tools** | **Paint images through a mask**; **Suspend slow updates during paint**; **FPS threshold** |
 | **Manufacturing** | **3MF filament format** (Bambu or Slic3rPE); **Auto-map filaments** |
 | **Mesh Colors** | The **Palette** and **Variance** (how far colors drift from the palette) used to read a model's colors on import, with **Reset to defaults** |
-| **Wireframe** | **Wireframe Color** for light and dark mode |
+| **Wireframe** | **Wireframe Color** for light and dark mode; **Wireframe line weight**, to make the lines lighter or heavier |
 | **Notes and Tour** | **Flag Font Size** and **Tour Font Size** |
 | **Controls** | **Trackpad Pan**; **Show camera pivot**; **Orbit about the point under the cursor**; **Re-center the pivot after panning** |
 | **Effects** | Effects when deleting objects, dragging files and importing |

@@ -43,7 +43,8 @@ Modifiers run in the order the Modifiers panel lists them. Each one takes the re
 | Decal | Mesh, clay | Project an SVG, image or BitCanvas onto the surface |
 | Texture Map | Mesh, clay | Use an image to displace the surface, or, on clay, to color it |
 | Mask | Image | Clip an image to a shape before other modifiers read it |
-| Extrude | Mesh | Push chosen face groups outward or inward |
+| Extrude | Mesh | Push chosen face groups outward or inward, with draft, twist or a path |
+| Loft | Trace, SVG, text, closed wire, pin | Build a solid through a series of sections, as a part of its own |
 | Hair | Mesh | Grow printable hair from one material's faces |
 | Lattice | Mesh, clay | Turn the body into a strut lattice |
 | Array | Mesh, clay, rig | Repeat the body, or a rig's posed figure, in a line, a ring or a grid |

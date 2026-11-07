@@ -114,3 +114,21 @@ Two settings in Preferences, on the General tab under Tools, control this ([keyb
 The **performance overlay** shows where a session's time and memory go. It opens from the menu at the top right, or with Alt+P. It graphs the frame rate, the CPU and GPU cost of a frame, the JS memory and the scene's GPU buffers, and lists what the renderer draws and what the caches hold. For each worker it lists the memory pools and the WASM heap's peak. It also states each time a worker was restarted and why: an idle worker whose heap had grown, or a worker ended to stop a request it could not cancel.
 
 The **performance guard** watches the frame rate, the JS memory and the GPU buffers against limits set under Performance guard in Preferences. Near the JS memory or GPU buffer limit, it first frees the memory pools nothing is using, on the page and in the workers, which changes nothing you see. It warns only if the measure is still over its limit. A warning names the nodes with the most triangles as links and offers to show the overlay; for the frame rate and the GPU buffers it also offers to stop drawing the scene. Stopping is a button you press, and the stopped view has a button to draw the scene again.
+
+## Recent speedups on large meshes
+
+| Work | Change |
+|---|---|
+| Convert to clay, mesh made clay | The mesh's distance field is built on the GPU where WebGPU is available: about 1 s at 1 million triangles (20 s before) and about 2 s at 5 million (over a minute before). Round takes about 0.6 s at a million, and each step of its slider about 0.3 s. Without WebGPU, or when the GPU cannot hold the mesh, the field is built on the CPU and the Info panel says why |
+| Trace Split mesh | Changes only the triangles along the trace, so a mesh of millions of triangles splits in about the time it takes to draw the result. It runs in the background with Cancel and no longer repairs defects far from the trace; Repair handles those |
+| Repair | Detecting and applying fixes run in the background with Cancel |
+| Split's plane preview | Finds the cut loops in a worker, so dragging the plane through a mesh of a million triangles stays smooth. The model itself is tinted blue (Above) and orange (Below), instead of drawn again for each side |
+| Booleans | A boolean on a 5-million-triangle mesh completes; one too large for the engine's memory stops with a message that says so |
+| Clay shaders | A clay body drawn for the first time no longer freezes the view; a displaced clay with a decal compiles in about 2 s, from 17 s |
+| Import and save | A large import no longer freezes the view while its undo step is encoded; STL files open as shared-vertex meshes; saving a mesh to the Asset Library takes about a quarter of the space |
+| Export | STL and 3MF files of 1.6 million triangles build without freezing the page |
+| Skeleton | Lattices on meshes of a million triangles or more no longer crash the page and build faster |
+
+When the scene is preparing, **Show the scene now** appears after 8 seconds and shows the scene while the rest finishes. Objects whose shaders are still compiling stay hidden, with a spinner in the Object Browser, and the notification log names what was skipped.
+
+Vertex positions of meshes made or edited by Import, Combine, Bake, Repair and Commit units snap to one fixed grid, 2^-16 of a unit (about 15 nanometers in a millimeter scene), so two points that were the same stay the same in every tool. Exports of those meshes can differ from earlier ones in the sixth decimal place. A document with hair saved before this shows a notice on open, because its hair is regenerated on the new weld.

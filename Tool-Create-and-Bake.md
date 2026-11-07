@@ -15,7 +15,7 @@ The palette's last tool, [Demo](#demo), plays or edits a scene's tour.
 
 ## Clay
 
-Clay creates a [signed-distance](Architecture-Geometry-Engine) primitive at the pointer: a **Sphere**, a **Platonic** solid, a **Cylinder** or a **Polygon**. The shape is a distance field rather than triangles, so it stays editable until baked; [sculpting with clay](Workflow-Sculpt-with-Clay) works on that editable shape.
+Clay creates a [signed-distance](Architecture-Geometry-Engine) primitive at the pointer: a **Sphere**, a **Platonic** solid, a **Cylinder**, a **Polygon** or a **Profile**. The shape is a distance field rather than triangles, so it stays editable until baked; [sculpting with clay](Workflow-Sculpt-with-Clay) works on that editable shape.
 
 - **A** cycles the primitive type.
 - **Round**, **Tension** and **Draft** shape it.

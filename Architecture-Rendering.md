@@ -67,10 +67,18 @@ The Rig tool's weight view colors each vertex by how strongly a [bone](Architect
 | Aid | What it does |
 |---|---|
 | Grid and shadows | A ground grid and soft shadows, to read height and contact |
-| Wireframe | Draws triangle edges over the surface. On a large mesh a worker lists each edge once, the wireframe wipes in across the model when the mesh's geometry finishes building, and turning it off gives back its memory |
+| Wireframe | Draws triangle edges over the surface as continuous lines (the old lines broke into dashes at a close view) at a weight Preferences sets. On a large mesh a worker lists each edge once, the wireframe wipes in across the model when the mesh's geometry finishes building, and turning it off gives back its memory |
 | Zebra stripes | Reflective stripes that show breaks in surface smoothness |
 | Face groups | Colors each face group, to check how a surface is divided |
 | Labels | The selection box's dimension labels |
 | X-ray | Draws a mesh transparent, so geometry inside it is visible |
 | Note flags | Shows a node's notes as a flag above it |
 | Light and dark themes | Chosen in Preferences; the view's overlays follow the theme |
+
+## Depth range
+
+Zooming far in or out keeps the ground, grid, thin layers, decals and bodies solid, from 0.1 mm away to a building's scale. The view used to cut everything closer than half a millimeter and to tear a 0.2 mm layer apart at 10 m. The viewport also gives back the graphics memory its shadows held after a zoom, which had grown by about 32 MB for each zoom past half a meter from the origin.
+
+## Preview intent
+
+An open tool whose preview takes longer than 300 ms (a large mesh) draws a violet hint of the result on its way: Bake's grid, Refine's density lines, Skeletonize's lattice grid, Clay's field cell, a decal's outline, a Combine tool body's outline, or a rim on Paint's ghost. Previews that finish sooner show nothing. Violet means a result is coming; it is not a selection, a construction or a warning. When no tool preview marks the wait, a large mesh being rebuilt shows a neutral gray wave for as long as it is out of date, and its row in the Object Browser shows a spinner (a button, with the operation and body named, when Enter can cancel the work).
