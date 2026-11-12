@@ -69,6 +69,8 @@ Tracing a face group's border gives one closed trace per loop, also where two of
 
 A trace's points can be **corners**, where the path turns sharply instead of curving. A trace made from a face group's outline gets a corner wherever the outline meets a different neighboring group, so the outline of a box's face has the box's four corners. Corners show as orange diamonds, and each trace in the panel shows its corner count.
 
+![The Trace tool with Corners on: a trace down a ball's seam with orange diamonds at its corners and the one under the pointer in magenta, and the panel showing the trace's 178 points and 5 corners](images/Tool-Construction-and-Rigging-trace-corners.png)
+
 - **Place or clear one:** hold **Alt** (Option on a Mac) and click a vertex, or turn on the **Corners** switch and click.
 - **Tag corners:** places them wherever the trace crosses from one face group to another.
 

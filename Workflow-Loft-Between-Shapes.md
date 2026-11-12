@@ -26,6 +26,8 @@ There are three ways in, and all of them end at the same card in the Info panel.
 
 The card lists the sections, each with buttons to move or remove it. A node the card names (a section, a match) is a gray chip that lights the node in the viewport when you hover it or focus it with the keyboard.
 
+![The Loft card after choosing Loft from a face group: one section, Joined outline, Add Section highlighted with "Select target section" and a Cancel button, then Blend, Twist and Tolerance, Bake to a mesh, and the Combine into Joined plate block with Union, Difference, Bake on apply and Combine](images/Workflow-Loft-Between-Shapes-3-target-section.png)
+
 ## Shaping the walls
 
 | Setting | Effect |
@@ -69,7 +71,7 @@ A face group's outline is a Trace on the mesh's own edges, so a loft that starts
 
 ### Combining the loft with the mesh
 
-A Loft on a Trace has a **Combine into** control, named for the mesh the Trace is on. It joins the body to that mesh as a **Union** (a boss or a handle) or a **Difference** (a pocket or a tunnel). **Bake on apply** bakes the result as [Combine](Tool-Cut-and-Join) does.
+A Loft on a Trace has a **Combine into** block, named for the mesh the Trace is on. It joins the body to that mesh as a **Union** (a boss or a handle) or a **Difference** (a pocket or a tunnel), when you press **Combine**. **Bake on apply** bakes the result as [Combine](Tool-Cut-and-Join) does. A line under the button says what the join did, such as "Joined at the Trace: 8 triangles of Joined plate replaced by the body."
 
 Where the Trace is on the mesh, the join replaces the mesh's faces inside the Trace with the body and shares the Trace's vertices. The result is one closed solid with no gap or doubled wall at the Trace, and every other triangle of the mesh keeps its place, group and material. On a mesh of a million triangles, the join evaluates about four times faster than the same cut through the Boolean.
 

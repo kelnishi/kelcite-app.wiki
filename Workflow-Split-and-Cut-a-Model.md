@@ -42,12 +42,16 @@ A cut leaves a hole in each piece, and the two pieces must close it in the same 
 
 | Strategy | Use it for |
 |---|---|
-| **Flat** | A cut that should be flat, so two pieces glue or press together |
+| **Flat** | The default: a flat face in the cut's plane, with points added inside so no triangle is thin. It works for every cut, and suits two pieces that glue or press together |
 | **Liepa**, **Star**, **RBF**, **Smooth** | A cut face that should follow the surface around it, as in [Repair's patch strategies](Workflow-Repair-a-Scan-for-Printing#choosing-a-patch-strategy) |
+
+![Split on the demo's ball with the Cap strategy menu open: Flat, Liepa, Star, RBF and Smooth, and the tooltip describing Flat](images/Workflow-Split-and-Cut-a-Model-3-cap-strategy.png)
 
 Hovering a strategy says what it does and when it falls back to Flat. The choice is remembered, and undoing a split and redoing it from history reproduces the strategy and the clearance it used.
 
 **Clearance** sets how close to the plane a surface point may lie before the cut treats it as on the plane. It runs from two lattice steps up to 0.1 mm and starts at 5 µm. Points within the clearance move onto the plane, so a plane that only grazes a body makes a flat cut or no cut instead of a sliver. A line under the slider says how many vertices the cut moved onto the plane and the largest move.
+
+![The demo's split ball in wireframe: the two pieces tessellated finely and the flat cap between them, in green, tessellated more coarsely](images/Workflow-Split-and-Cut-a-Model-5-cut-cap-wireframe.png)
 
 A cut that cannot be closed cleanly, such as a plane that skims a surface closer than the finest detail the model can hold, is refused with the place and the reason, and the body stays as it was. A plane that passes exactly through a mesh's vertices finds its cut; the plane the tool places when it opens, through the center of a UV sphere, is one.
 
@@ -58,6 +62,8 @@ A plane is flat, and a cut along a model's own outline is not. A [Trace](Workflo
 1. Select the model, press **S**, and choose **Trace** at the top of the Split panel.
 2. Pick a closed Trace on the body. A Trace that is part of a closed loop of Traces picks the whole loop.
 3. Check the preview: the Trace is drawn in the construction blue, and a translucent preview of the cut face appears over the body.
+
+![Split in Trace mode on the demo's plate: the Traces list holds Boss outline with 8 points, the hint reads "Split meshes along a closed Trace", and the Trace loop is drawn in blue on the plate](images/Workflow-Split-and-Cut-a-Model-4-trace-mode.png)
 4. Apply. The body is cut into two pieces along the Trace.
 
 The face that closes a Trace cut is a smooth surface stretched across the loop, so a Trace that does not lie in one plane gets a curved cut face. Where a face would touch the body's surface, it is pushed into the body until it clears. The two pieces share the same cut face, so they fit back together.
