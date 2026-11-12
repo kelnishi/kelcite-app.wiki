@@ -44,6 +44,8 @@ With the mesh selected, the repair goes in this order.
 5. If the panel still lists cracks, flipped faces, or fins and duplicate faces, use **Weld All Cracks**, **Fix Normals** and **Remove fins and duplicate faces**.
 6. Press **Space**, or click the blue apply button, to keep the repair.
 
+A large scan should not stop the view while it is repaired, so Repair works in the background. The panel finds a mesh's holes, cracks and wrongly wound faces there, so opening Repair on a large mesh does not freeze the view. **Accept**, **Repair now** and the Repair script operations repair the mesh there too: the view keeps drawing and the body shows it is busy. At 5 million triangles the view used to stop for about six seconds. While it runs, the tool stays open and its panel shows a progress line with **Cancel**, which puts the scene back as it was before Accept; change your choices and accept again. A repair that fails says which mesh and why, and leaves the mesh unchanged.
+
 ![Repair open on a box with its top missing and a fin on one edge: the panel lists the Liepa, RBF, Star and Smooth strategies, one detected hole, and one fin or duplicate face with its remove button, and the scene labels the hole](images/Workflow-Repair-a-Scan-for-Printing-1-repair-panel.png)
 
 ## Choosing a patch strategy

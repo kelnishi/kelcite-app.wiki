@@ -58,29 +58,32 @@ A large draft on a small face would fold the top over. Kelcite holds the Depth s
 
 **Wall segments** places the rings that carry a twist or a bend. **Auto** adds as many as keep the walls within a **Tolerance** of the true curve (0.05 mm to start), and **Count** sets the number. Dragging Depth, Draft, End scale or Twist moves the walls as you drag, on a mesh of a million triangles.
 
+**Bands** and **Sides**, in the same section, divide the walls into wall groups of their own, so a rim can print in stripes or one side of a boss can take another color. Bands divides the walls into equal bands along the travel, at most one **Pitch** each; Sides divides them at every corner sharper than an **Angle**. With Bands on, the rings are placed so each band is a whole number of rings, and the card says when that raises a Count you set. The **Wall Groups** section lists a row for every side and band, with its number, its name and a color that sets the walls' material for that segment alone; a segment without a color of its own draws in its group's walls. Bake writes each segment into the mesh with the material the view drew, and a band or side can be picked as a [Hair](Workflow-Hair-and-Strands) region once the Extrude is baked. ![A boss extruded in three colored bands, with the Extrude card's Wall Groups rows, Wall segments set to Auto with Bands on and a 4 mm Pitch, and Sides off](images/Tool-Modifiers-extrude-bands.png)
+
+The demo's **Extrude bands** stop shows a rim in three bands and a boss with two colored sides.
+
 With a Path set, the Wire is the direction, so Depth, Direction and End Limit give way to a **Length** along the Wire. Length runs to the Wire's end by default, and a negative Length cuts a groove. A sharp corner in the Wire, a pin with no tangent weight, takes a miter.
 
 Where the Wire turns tighter than the profile is wide, the sweep is still built. Each fold is marked on the Wire in the print-warning color, and the card lists where along the Wire it sits.
+
+![An Extrude following a wire: a handle grows from a plate's face, turns a corner with the wire drawn through it, and the card's Shape section reads Along a Wire with the Cornered path picked](images/Tool-Modifiers-extrude-path.png)
 
 **New wire from faces** starts a path for you. It places two pins at the faces' center and one face-width above, joins them with a Wire and picks it as the path; the Wire tool bends it from there. One undo covers all of it.
 
 ### Loft
 
-A Loft turns a series of outlines into a solid. Any of a Trace, an SVG or text, a closed Wire or a Pin can lead it, and the sections after it are the outlines it passes through. The solid is a part of its own: it draws beside the node that carries the Loft, exports as a separate part, and Bake turns it into a mesh that moves on its own.
+A Loft turns a series of outlines into one solid: a Trace, an SVG or text, a closed Wire or a Pin leads it, and the sections after it are the outlines it passes through. The solid is a part of its own, which draws beside the node that carries the Loft, exports as a separate part, and Bake turns into a mesh that moves on its own.
 
-- **Make one:** in the Info panel's menu for a face group, **Loft from this group** traces the group's outline and puts a Loft on the new Trace. Or select several nodes and choose **Add Loft** in the tool search or the Add Modifier menu; the selection becomes the sections in order.
-- **Sections:** the card lists them, each with buttons to move or remove it. **Add Section** picks the next one.
-- **Blend** is **Ruled** or **Smooth**, **Twist** turns each pair of sections against each other, and **Tolerance** sets how finely a curved span is cut into rings.
-- **Take-off:** each section leaves along its take-off, either **Auto** (the direction its outline faces) or a Pin you aim. **Strength** sets how far it keeps going before it bends toward the next section, and **Start** turns where one section's outline meets the next.
-- **On a mesh:** a Trace along a mesh's edges, as a face group's outline is, closes the body's end with the mesh's own faces under the loop, so the body meets the mesh with no gap. **Region** chooses the smaller or larger side of the loop. A Trace that lies on the surface but off its vertices closes on the mesh's faces cut along the Trace; one that has left the surface closes flat, and the card says how far off it is. **Project onto surface** moves it back.
-- **Combine into:** a Loft on a Trace has a **Combine into** control, named for the mesh the Trace is on. It joins the body to that mesh as a Union (a boss or a handle) or a Difference (a pocket or a tunnel), and the join shares the Trace's vertices, so the result is one closed solid with no gap. On a mesh of a million triangles it evaluates about four times faster than the same cut through the Boolean. A body that cannot use the Trace joins through the ordinary Boolean, and the card says why.
+| Setting | Effect |
+|---|---|
+| **Add Section** | Picks the next outline, including a mesh's face group, whose outline is traced for you. |
+| **Blend**, **Twist**, **Tolerance** | **Ruled** or **Smooth** walls, the turn between each pair of sections, and how finely a curved span is cut into rings. |
+| **Take-off**, **Strength**, **Start** | The direction each section leaves along, how far it keeps going before it bends, and where one outline meets the next. |
+| **Matches** | Which point of one section meets which point of the next. |
+| **Combine into** | Joins the body to the mesh its Trace is on, as a Union or a Difference. |
+| **Tag corners for face groups**, **Groups** | Divide the walls into face groups, each with its own color. |
 
-A loft between a star and a square needs to know which point of one meets which point of the other, or it turns arbitrarily. **Matches** say so.
-
-- **Place one:** **Add match**, then click each section's outline in turn. **Done** or **Escape** ends it once it has two points. A pin on a star's tip and another on a square's corner fix the turn between them.
-- **Adjust:** pins drag along their outline with the card open, one undo step per drag.
-- **Spans:** two or more matches split both outlines into spans that map onto each other. **Turns** adds whole turns that still end at the pins, for a corkscrew.
-- **Crossing:** matches that would cross are refused. The card names them and draws red rings around their pins, and the Loft builds nothing until one moves.
+[Loft Between Shapes](Workflow-Loft-Between-Shapes) walks through each of these.
 
 The card names the nodes it uses (sections, tool bodies, an outline) as gray chips that light the node in the viewport on hover or keyboard focus. What a build found reads as one line with an icon: a note, a warning (the result holds with something given up) or an error (nothing was built).
 

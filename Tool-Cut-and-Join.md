@@ -4,7 +4,7 @@ The second group in the tool palette changes how many solids a model is. Split d
 
 | Tool | Key | What it does |
 |---|---|---|
-| [Split](#split) | **S** | Cuts a model with a plane into A and B pieces |
+| [Split](#split) | **S** | Cuts a model with a plane, or along a closed Trace, into A and B pieces |
 | [Combine](#combine) | **C** | Boolean union, intersection and difference |
 
 ## Split
@@ -17,6 +17,8 @@ Split cuts along a plane and puts a [pin](Tool-Construction-and-Rigging) on each
 - `\` flips the plane. **S** switches the gizmo between translate and rotate, and **Tab** cycles its pivot.
 - Click a cut loop in the scene to leave that loop uncut.
 - **Add centroid pin to result bodies** adds a pin at the center of each piece.
+- **Cap strategy** chooses how each cut face is closed: **Flat**, **Liepa**, **Star**, **RBF** or **Smooth**. **Clearance** sets how close to the plane a surface point may lie before it counts as on the plane.
+- **Trace**, at the top of the panel, cuts along a closed Trace instead of a plane, with a curved cut face where the Trace is not flat.
 
 On a mesh, Split makes an **A** piece (above the plane) and a **B** piece (below). On clay, it adds a **Split Plane** [modifier](Tool-Modifiers), which keeps the side the pin's up axis points to and stays editable.
 

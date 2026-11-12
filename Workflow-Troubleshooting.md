@@ -75,3 +75,19 @@ After 8 seconds the panel offers **Show the scene now**. Objects whose shaders a
 ## An older Kelcite says a file was saved by a newer version
 
 The scene uses a feature the older version cannot read (Profile clay, a Loft, a closed Wire, or Extrude's taper, twist or path). Open it at kelcite.app.
+
+## A panel says part of the app did not load
+
+A panel whose code cannot load, for example because the browser cleared its storage, names what did not load and offers **Reload**, which saves the open document first. If part of the app cannot load after an update while the page was open and offline, an error names the feature and asks you to reload the page while online.
+
+## A tab was left open during an update
+
+A tab left open while a new version installs keeps working on the version it loaded. Its panels and tools still load and it does not reload by itself; the update banner offers the new version.
+
+## A popped-out panel group is gone after reopening
+
+A panel group popped out to its own window comes back as a floating panel group in the main window when Kelcite opens again. **Pop out** on its header reopens it as a window.
+
+## "Open without drawing the scene?" appears
+
+Kelcite asks only when an earlier session of that document really ended without closing. A document that is already open in another tab no longer triggers it.

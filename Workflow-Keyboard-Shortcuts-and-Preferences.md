@@ -48,7 +48,7 @@ The **Alt** keys change what the view draws without changing the scene.
 | **Alt+L** | Measurement labels |
 | **Alt+F** | Face group coloring |
 | **Alt+S** | Smooth shading |
-| **Alt+X** | X-ray on the selected meshes |
+| **Alt+X** | X-ray on the selected meshes. With the wireframe also on, only the wires draw: the faces draw nothing, and every edge shows whether it faces you or not |
 | **Alt+N** | All construction (pins, wires, traces) |
 | **Alt+U** | Cycle display units: mm, cm, m, in |
 
@@ -131,6 +131,7 @@ The **Units** section sets what the scene's numbers mean and what [files without
 | **Tools** | **Paint images through a mask**; **Suspend slow updates during paint**; **FPS threshold** |
 | **Manufacturing** | **3MF filament format** (Bambu or Slic3rPE); **Auto-map filaments** |
 | **Mesh Colors** | The **Palette** and **Variance** (how far colors drift from the palette) used to read a model's colors on import, with **Reset to defaults** |
+| **Display** | **Antialiasing**: **Auto** (the default), **On** or **Off**. Auto turns smoothing off on displays at a pixel ratio of 2 or more, such as Retina screens and phones, where edges already look smooth. Off saves about 80 to 100 MB of graphics memory on a desktop canvas at a pixel ratio of 2 and about 21 MB on a phone |
 | **Wireframe** | **Wireframe Color** for light and dark mode; **Wireframe line weight**, to make the lines lighter or heavier |
 | **Notes and Tour** | **Flag Font Size** and **Tour Font Size** |
 | **Controls** | **Trackpad Pan**; **Show camera pivot**; **Orbit about the point under the cursor**; **Re-center the pivot after panning** |
@@ -142,6 +143,7 @@ A few of these settings need more than their row says.
 - **Up Axis** says only how STL files are read and written. The scene's own up is Y, so an [Array](Tool-Modifiers) and a [new rig](Workflow-Rig-and-Pose-a-Character) stand along Y whatever it is set to.
 - **Suspend slow updates during paint** stops [Paint](Workflow-Paint-Decals-and-Texture-Maps) from updating the ghost of a mesh's modifiers during strokes when its first update in a stroke is slower than the **FPS threshold** (1 to 60, default 20). The ghost then updates once each time you let go, until Paint is dismissed. Turning the toggle off also ends a suspension already in effect.
 - **Re-center the pivot after panning** moves the pivot to the body at the center of the view when a pan ends, and the pivot diamond lands there. A 6DoF controller never re-centers the pivot: its slides do not count as a pan, and a mouse pan that ends while the controller is moving keeps its pivot.
+- **Antialiasing** redraws the view at once when it changes, and the scene, selection and camera stay as they were.
 - **Check for Updates** also offers a fix released between two versions, which has a fourth number, as in 0.17.3.1.
 
 ### Data

@@ -8,6 +8,8 @@ Development happens in a private repository; this repository tracks the deployed
 
 Start with [Getting Started](Workflow-Getting-Started), then [Import and Export](Workflow-Import-and-Export) to bring in a model, and [Prepare for Printing](Workflow-Prepare-for-Printing) when it is ready to print.
 
+The app's own pages are on the web too. kelcite.app/faq opens the FAQ and kelcite.app/changelog opens About scrolled to the changelog. The FAQ, the changelog and each tool's tutorial are also plain web pages under kelcite.app/docs/, in English, each with a Markdown copy, so search engines and language models can read them without running the app; kelcite.app/llms.txt, sitemap.xml and robots.txt list them.
+
 ## How-to workflows
 
 | Goal | Page |
@@ -18,6 +20,7 @@ Start with [Getting Started](Workflow-Getting-Started), then [Import and Export]
 | Sculpt with clay | [Sculpt with Clay](Workflow-Sculpt-with-Clay) |
 | Turn clay into a mesh | [Bake an SDF to a Mesh](Workflow-Bake-an-SDF-to-a-Mesh) |
 | Cut a model apart | [Split and Cut a Model](Workflow-Split-and-Cut-a-Model) |
+| Build a solid through several outlines | [Loft Between Shapes](Workflow-Loft-Between-Shapes) |
 | Paint, decals and texture maps | [Paint Decals and Texture Maps](Workflow-Paint-Decals-and-Texture-Maps) |
 | Hair and strands | [Hair and Strands](Workflow-Hair-and-Strands) |
 | Rig and pose a character | [Rig and Pose a Character](Workflow-Rig-and-Pose-a-Character) |
@@ -29,7 +32,7 @@ Start with [Getting Started](Workflow-Getting-Started), then [Import and Export]
 
 ## Examples
 
-[Moon Relief Test](Example-Moon-Relief-Test): lunar elevation wrapped onto a clay sphere and baked at a million triangles.
+[Moon Relief Test](Example-Moon-Relief-Test): lunar elevation and albedo wrapped onto a 100 mm clay sphere, with a bake at a million triangles as an option.
 
 ## Tool reference
 

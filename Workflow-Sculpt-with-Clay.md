@@ -7,31 +7,58 @@ A shape built from triangles loses its history: once an edge is rounded or a hol
 Every clay shape starts from a primitive, which the [Clay tool](Tool-Create-and-Bake) places.
 
 1. Press **A**, or click Clay in the tool palette.
-2. Pick a **Primitive Type**: **Sphere**, **Platonic**, **Cylinder**, **Polygon** or **Profile**. Pressing **A** again cycles through them. **Platonic** offers a tetrahedron, octahedron, cube, dodecahedron and icosahedron; **Polygon** sets its number of **Sides** and can be a star.
+2. Pick a **Primitive Type**: **Sphere**, **Platonic**, **Cylinder** or **Profile**. Pressing **A** again cycles through them. **Platonic** offers a tetrahedron, octahedron, cube, dodecahedron and icosahedron; **Profile** has three shapes of its own, described under [Profile clay](#profile-clay).
 3. Click in the scene to place the clay, then drag the gizmo to position it. Holding **Shift** snaps to surfaces, and **Alt** snaps to pins.
 4. Press **Space**, or click **Create**.
 
 While Clay is open, **T** cycles the gizmo between translate, rotate and scale, and **U** toggles uniform scale.
 
-![The Clay tool placing a star polygon beside the demo's clay shapes, with the Primitive Type, Sides, Shape, Draft, Round and Threshold controls in its panel](images/Workflow-Sculpt-with-Clay-1-clay-tool.png)
+![The Clay tool's panel with Profile chosen and its Star shape: Points, Inner radius, Taper with Draft and End scale, Twist, Corner radius, Round and Threshold, then Position, Rotation and Scale](images/Workflow-Sculpt-with-Clay-1-clay-tool.png)
 
 ## Shaping it
 
-Each primitive takes its own shape controls. **Round** and **Threshold** apply to every primitive, **Tension** to Platonic and Cylinder, and **Draft** to Cylinder and Polygon. The Clay tool's panel shows the ones that apply to the primitive being placed. On a selected clay shape, the Info panel shows Tension and Draft with the primitive's other parameters, while Round and Threshold are modifiers in its Modifiers section, which **Add Modifier** can add later.
+Each primitive takes its own shape controls. **Round** and **Threshold** apply to every primitive, **Tension** to Platonic and Cylinder, **Draft** to Cylinder, and **Taper**, **Twist** and **Corner radius** to every Profile shape. The Clay tool's panel shows the ones that apply to the primitive being placed. On a selected clay shape, the Info panel shows Tension, Draft and the Profile controls with the primitive's other parameters, while Round and Threshold are modifiers in its Modifiers section, which **Add Modifier** can add later.
 
 | Control | Effect |
 |---|---|
 | **Round** | Softens edges and corners with a fillet radius. The clay keeps its size. |
 | **Tension** | Morphs between sharp facets and a smooth sphere: −1 is spiky, 0 is flat, +1 is round. |
-| **Draft** | Tapers the shape from bottom to top: 0 is straight sides, 1 is a pointed tip. |
+| **Draft** | On a Cylinder, tapers the shape from bottom to top: 0 is straight sides, 1 is a pointed tip. |
+| **Taper** | On a Profile, a **Draft angle** or an **End scale** (up to 2, for a wider top). |
 | **Threshold** | Grows or shrinks the surface evenly. A negative value moves it inward. |
-| **Twist** | Turns a Polygon's section about its up axis over its height. |
+| **Twist** | Turns a Profile's section about its up axis over its height. |
+| **Corner radius** | Rounds a Profile's corners in its plane before it is extruded. |
 
-![A selected clay star with its Info panel, showing the Polygon parameters Sides, Shape and Draft](images/Workflow-Sculpt-with-Clay-2-polygon-info.png)
+![The demo's clay knob selected, a twisted star extruded from an outline, with the Info panel's Profile section: the Polygon, Star and Outline shapes, the Star outline source, Outline strokes, Height, Taper at End scale 0.70, Twist 72° and Corner radius, and a Round modifier below](images/Workflow-Sculpt-with-Clay-2-polygon-info.png)
 
 ### Profile clay
 
-A flat outline has no thickness, so an SVG, text, a closed Trace or a closed Wire needs a height before it prints. A **Profile** gives it one as clay. Pick the outline in the **Outline** row and set the **Height**; a **Draft** angle, an **End scale** and a **Twist** shape the sides. The clay follows the outline when it changes, and Round, Threshold, Combine and Bake work on it as on any clay. The demo's **Clay profile** stop shows a star outline and the twisted, rounded knob made from it.
+A flat outline has no thickness, so a polygon, a star, an SVG, text, a closed Trace or a closed Wire needs a height before it prints. A **Profile** gives it one as clay. It has three shapes, and switching between them keeps the height, twist, taper, Corner radius and Round modifier, so a shape can be tried without setting everything again. Choosing Profile starts on a five-sided Polygon.
+
+| Shape | What it extrudes | Its own settings |
+|---|---|---|
+| **Polygon** | A regular polygon | **Sides**, **Radius**, **Height** |
+| **Star** | A star | **Points**, **Inner radius**, **Radius**, **Height** |
+| **Outline** | An SVG, text, closed Trace or closed Wire | The source picked in the **Outline** row, and **Height** |
+
+Clay bodies saved as polygons or stars open as Profile's Polygon or Star, unchanged. All three shapes share **Taper**, **Twist** and **Corner radius**, below their own settings.
+
+- **Taper** is a **Draft angle** or an **End scale** on all three. A Polygon's or Star's Draft leans its walls by that angle at any size and keeps it when the body is resized.
+- **Twist** turns the section about the shape's up axis over its height.
+- **Corner radius** rounds every corner of a Polygon, a Star's points (its inner corners stay sharp), or an Outline's convex corners, keeping the size. The **Round** modifier, which rounds every edge of the body, stays a modifier of its own, and the two do not change each other.
+
+#### Outline
+
+An Outline follows its source. Reshaping the SVG, text, Trace or Wire it reads updates the clay at once, and moving, turning or tilting an SVG or text carries the clay with it, with no rebuild and no lag behind the drag. The clay stands on an SVG or text at no offset, raised half its height, so the body lies over the shapes path for path; moving the clay moves it off the SVG, and the SVG then carries it from there.
+
+Opening the Clay tool with one SVG, text, closed Trace or closed Wire selected opens **Profile → Outline** on it, with the body previewed there, and **Create** makes the clay. With nothing like that selected, or several nodes selected, Clay opens as before.
+
+- **Several paths.** An SVG or text with several paths lists them with checkboxes. Check one path, several or all; several join as one outline, a hole stays a hole while the path around it is checked, and hovering a row lights that path in the scene. An SVG path's holes cut through the Outline as they show in the SVG, so the counter of an "O" or an "e" stays open.
+- **Outline strokes.** On by default, it counts the SVG's strokes, outlined the way the SVG's own Outline strokes outlines them, so a stroked open path can be checked. Off, the Outline reads the SVG's fills alone.
+- **Clearing the source.** The × in the source picker clears it. The Outline keeps its place and every setting, draws nothing until a source is picked, and the Inspector says so. Picking the same source again brings the body back on it where it now is, and picking another keeps the clay where it is and shows the new shape there.
+- **Size.** An Outline's selection box, measures and **Size** are its body's, through its taper and twist.
+
+A baked Profile has a face group for each wall (each side of a Polygon, each facet of a Star, each run of an Outline between corners) and one for each cap, so [Paint](Workflow-Paint-Decals-and-Texture-Maps) and [Trace](Workflow-Trace-an-SVG-to-a-Mesh) can pick a wall or a cap's rim. The demo's **Clay profile** stop shows a star outline and the twisted, rounded knob made from it.
 
 ## Joining and cutting clay
 
@@ -54,6 +81,8 @@ Every [modifier](Tool-Modifiers) on the clay is listed in the Info panel's Modif
 ## Turning a mesh into clay
 
 An existing mesh becomes clay through **Convert to Clay** in its right-click menu in the Objects panel. You can then round, offset, cut, join and blend it like any other clay. **Exact edges**, in the Info panel, keeps the mesh's sharp edges sharp, and the **Read exactly** row gives the share of the surface it reads that way. Exact edges need a closed mesh: on an open one, the Info panel says the field reads its samples instead. A face wound the wrong way is read from samples too, around that face only. Seams whose copies of a point differ only by rounding still count as closed.
+
+Converting a large mesh takes seconds because the browser's graphics card builds the mesh's distance field, where WebGPU is available. A mesh of a million triangles shows its clay in about a second and one of 5 million in about 2 seconds; the mesh stays on screen, marked as updating, until the clay's data has reached the card. Where there is no WebGPU, or the card cannot hold the mesh, the field is built on the processor as before, and the Info panel says so and why. A **Round** on mesh clay takes about 0.6 s at a million triangles and about 1.4 s at 5 million, and each step of the Round slider takes about 0.3 s. The slider saves its value to the document about a second after it rests, so reopening the document finds it.
 
 ## Surface detail
 

@@ -42,7 +42,7 @@ A decal or texture map whose preview cannot be made shows the reason on its card
 
 Each clay node is replaced by a mesh. The demo's **Bake** stop shows a clay shape next to its baked mesh of 19,276 triangles. With every modifier turned off, baking clay that came from **Convert to Clay** returns the original mesh. A large baked mesh shows as a soft fog for a moment, in the space it will fill, until it is first drawn.
 
-A mesh's Difference, Intersect and Union bake to the result the view shows, face for face, and an Extrude bakes as its preview shows it. The faces a tool cuts or adds keep the tool's material, which joins the mesh's materials. A boolean that cannot be computed — most often because a mesh in it is not a closed solid — leaves the mesh unbaked, with its modifiers kept and an alert that gives the reason.
+A mesh's Difference, Intersect and Union bake to the result the view shows, face for face, and an Extrude bakes as its preview shows it: the same triangles the viewport draws, where Bake used to rebuild the extrusion through a separate boolean and give a mesh with more triangles (47% more on a sphere's raised cap). An Extrude whose new faces cross the surface still bakes through the boolean. The faces a tool cuts or adds keep the tool's material, which joins the mesh's materials. A boolean that cannot be computed — most often because a mesh in it is not a closed solid — leaves the mesh unbaked, with its modifiers kept and an alert that gives the reason.
 
 | Live object | After baking |
 |---|---|
@@ -50,9 +50,12 @@ A mesh's Difference, Intersect and Union bake to the result the view shows, face
 | SVG decal | [Face groups](Workflow-Paint-Decals-and-Texture-Maps) shaped like the SVG |
 | Decal drawn from an image | Stays a decal |
 | [Hair](Workflow-Hair-and-Strands) | Separate meshes of strands; the surface it grows from is unchanged |
+| [Loft](Workflow-Loft-Between-Shapes) | A mesh that moves on its own, with a material for each wall and cap |
 | Lattice | The strut mesh replaces its body |
 | Posed [rig](Workflow-Rig-and-Pose-a-Character) | An ordinary mesh that keeps the pose |
 | Array | One node per copy, in a group where the original stood |
+
+A selected Loft's Trace, or the body its first section lies on, lists the Loft in the Bake panel. Its chip can combine the baked Loft with the body its first section lies on, with the body its last section lies on, or with both, and **Consume Traces** deletes its section Traces; all three start off and Bake remembers the last choice. [Loft Between Shapes](Workflow-Loft-Between-Shapes#baking-a-loft) has the details.
 
 A hair that produces no strands — because it has no wall, or no strand reaches one — is left in place rather than baked.
 

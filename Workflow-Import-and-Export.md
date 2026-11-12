@@ -27,9 +27,9 @@ The unit settings decide how every later import and export is read and written, 
 
 ## Importing
 
-You import by dragging a file onto the Kelcite window, or by choosing **Import…** from the **File** menu in the Objects panel (**Ctrl+I**, or Cmd+I on a Mac). During a large import, the loading screen lists each step as it runs. A notice appears afterward if the file held anything this version could not bring in, and it says what.
+You import by dragging a file onto the Kelcite window, or by choosing **Import…** from the **File** menu in the Objects panel (**Ctrl+I**, or Cmd+I on a Mac). **Load Scene** is a grid button at the top, left of the scene's name, that lists your scenes to load; it is no longer in the **File** menu. During a large import, the loading screen lists each step as it runs. A notice appears afterward if the file held anything this version could not bring in, and it says what.
 
-![The File menu in the Objects panel, with New Scene, Load Scene, Open, Save, Save As, Import and Export](images/Workflow-Import-and-Export-1-file-menu.png)
+![The File menu in the Objects panel, with New Scene, Open, Save, Save As, Import, Export and Demo, and the Load Scene button at the top, left of the scene's name](images/Workflow-Import-and-Export-1-file-menu.png)
 
 Kelcite checks each imported mesh and changes none of them on its own. A mesh that is not a closed solid gets a not-manifold notice, which can offer **Repair now**. [Repair a Scan for Printing](Workflow-Repair-a-Scan-for-Printing) explains the notice and the repair.
 

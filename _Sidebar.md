@@ -7,6 +7,7 @@
 - [Sculpt with Clay](Workflow-Sculpt-with-Clay)
 - [Bake an SDF to a Mesh](Workflow-Bake-an-SDF-to-a-Mesh)
 - [Split and Cut a Model](Workflow-Split-and-Cut-a-Model)
+- [Loft Between Shapes](Workflow-Loft-Between-Shapes)
 - [Paint Decals and Texture Maps](Workflow-Paint-Decals-and-Texture-Maps)
 - [Hair and Strands](Workflow-Hair-and-Strands)
 - [Rig and Pose a Character](Workflow-Rig-and-Pose-a-Character)

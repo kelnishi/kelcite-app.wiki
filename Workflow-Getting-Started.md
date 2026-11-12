@@ -4,7 +4,7 @@ Kelcite is a 3D modeling app for people who print what they make, and it runs in
 
 ## The demo tour
 
-The quickest way to see what Kelcite does, before you bring in your own files, is the demo scene — a tour of every tool, with a model for each one. On the start screen, you click **Click here to open the demo scene to learn more about Kelcite…** at the bottom right; from the document list, the same link reads **Open the tour**. The arrows in the tour overlay step between stops, and each stop frames a model, selects it and shows a caption. Clicking the demo icon on a flag over the scene jumps straight to a stop. The tour's Interface stops point out where the file, settings, help, search, view, panel and library controls are.
+The quickest way to see what Kelcite does, before you bring in your own files, is the demo scene — a tour of every tool, with a model for each one. On the start screen, you click **Click here to open the demo scene to learn more about Kelcite…** at the bottom right; from the document list, the same link reads **Open the tour**. The **Demo** entry is the last item of the **File** menu, and searching for Demo with the tool search opens it too. The arrows in the tour overlay step between stops, and each stop frames a model, selects it and shows a caption. Clicking the demo icon on a flag over the scene jumps straight to a stop. The tour's Interface stops point out where the file, settings, help, search, view, panel and library controls are.
 
 The **×** at the top right of the tour overlay (**Hide demo**) hides the tour and leaves nothing over the view. To bring the controls back, you select the demo node in the Objects panel and click **Show demo** in its Info panel.
 

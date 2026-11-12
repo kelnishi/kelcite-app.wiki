@@ -58,7 +58,7 @@ Trace draws paths on a mesh surface and can cut the surface along them into new 
 
 1. Select a mesh and press **Z**.
 2. Make a path in one of three ways:
-   - Click a face group to trace its border.
+   - Click a face group to trace its border. **Loft** beside each picked group traces it and starts a [Loft](Workflow-Loft-Between-Shapes) from the outline.
    - Click a wire to lay it onto the surface, or choose one in the **Wire** picker. A closed wire gives a closed trace that follows it to a tolerance you set (0.05 mm to start). **Closest point** projects each point to the nearest surface; **Along up** casts from each point in the direction of its pins' up axes, so a loop above a concave face lands directly below it and keeps its outline. The panel names a wire with no surface along its up, and warns when the projected trace crosses itself.
    - Select pins before opening Trace to make a path through them.
 3. Press **Z** again to cycle the snap mode.
@@ -67,7 +67,16 @@ Trace draws paths on a mesh surface and can cut the surface along them into new 
 
 Tracing a face group's border gives one closed trace per loop, also where two of the group's regions touch at a corner. A trace snaps to the mesh's edges across seams and on an STL, and the regions it paints stop at the trace. Splitting cuts the faces on both sides of a seam alike, so the regions can be painted afterward. On a mesh with an edge shared by three or more faces, applying a trace removes the faces left over there (a fin, or a face stored twice) and keeps two parts that meet along that edge closed, the same way every time the mesh loads.
 
-A selected trace's Info panel reports how it sits on the mesh. **Cache** reads **Split** when the mesh's edges follow the trace, and **Floating** when the nearest path of mesh edges strays from it; a trace that no path of mesh edges can follow stays **Floating**. **Loop Type** reads one of four values:
+A trace's points can be **corners**, where the path turns sharply instead of curving. A trace made from a face group's outline gets a corner wherever the outline meets a different neighboring group, so the outline of a box's face has the box's four corners. Corners show as orange diamonds, and each trace in the panel shows its corner count.
+
+- **Place or clear one:** hold **Alt** (Option on a Mac) and click a vertex, or turn on the **Corners** switch and click.
+- **Tag corners:** places them wherever the trace crosses from one face group to another.
+
+A [Loft](Workflow-Loft-Between-Shapes) divides its walls at a section's corners.
+
+**Split mesh**, **Split all traces**, **Repaint edge** and the Create Trace split run in the background: the view keeps drawing, the body shows it is busy, and **Cancel** stops the split with the mesh as it was. Split mesh changes only the triangles along the trace and leaves the rest of the mesh as it was, so a mesh of millions of triangles splits in about the time it takes to draw the result. It no longer repairs holes, gaps and other defects far from the trace; [Repair](Workflow-Repair-a-Scan-for-Printing) handles those. A defect the cut itself reaches is still repaired, and if a repair needs more room than the split allows, Split mesh stops with the reason and leaves the mesh unchanged. A split that fails says which mesh and why.
+
+A selected trace's Info panel reports how it sits on the mesh. **Split cache** describes what a split of the trace would use and reads **Cut into the mesh**, **Follows the nearest edges** or **Not computed**. It can read **Not computed** on a trace that a [Loft](Workflow-Loft-Between-Shapes) follows along the mesh's edges, because no split has been made. **Loop Type** reads one of four values:
 
 | Loop Type | The trace |
 |---|---|
