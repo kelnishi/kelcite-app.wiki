@@ -78,4 +78,6 @@ Demo plays or edits a scene's tour. Each stop frames a pin and selects nodes, an
 - **Play** steps between stops.
 - **Edit** records the current view as a stop, and sets what each stop selects.
 
+The tour that ships with Kelcite is not a file in the file browser. It starts over each time it opens, and the app keeps a copy on your device for offline use, replaced when the app updates. A link to it (kelcite.app/glhf/kelcite-demo.glb) opens it on any browser. The first edit to the tour says that its changes are not kept and offers **Save a copy**, which opens as a file of your own, named kelcite-demo-copy, then kelcite-demo-copy#1 and so on. The tour's name at the top of the window saves a copy too. Playing the tour turns **Labels** on if they are off, so its flags show, and they stay on when the tour ends.
+
 A scene with a demo also plays it from an overlay while no tool is open. The overlay's hide button clears it from the view, and **Show demo**, in the demo node's Info panel, brings it back. The [demo scene](Workflow-Getting-Started) is such a tour, with a stop for every tool.

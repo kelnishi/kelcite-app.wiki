@@ -44,6 +44,8 @@ Each clay node is replaced by a mesh. The demo's **Bake** stop shows a clay shap
 
 A mesh's Difference, Intersect and Union bake to the result the view shows, face for face, and an Extrude bakes as its preview shows it: the same triangles the viewport draws, where Bake used to rebuild the extrusion through a separate boolean and give a mesh with more triangles (47% more on a sphere's raised cap). An Extrude whose new faces cross the surface still bakes through the boolean. The faces a tool cuts or adds keep the tool's material, which joins the mesh's materials. A boolean that cannot be computed — most often because a mesh in it is not a closed solid — leaves the mesh unbaked, with its modifiers kept and an alert that gives the reason.
 
+A baked clay keeps the names of its face groups (Top cap, Side 1, Side 2 and so on, Bottom cap), and Paint, Trace, the Inspector's Materials, the face group menu and the modifier cards show the names instead of numbers. The names show in the language Kelcite runs in, and a saved file keeps them. Baking a mesh's modifiers writes its booleans and extrudes into the mesh and keeps its decals, texture maps, masks and constraints. A selection whose only modifiers are constraints does not open Bake, which has nothing to bake there; a constraint beside a Boolean stays off the Boolean's card, and stays on the body after the bake. **Dual Contouring** keeps sharp ridges thinner than a cell, such as a star's points, as straight creases where they run across the grid, and the **Crease** option works on a Sweep's twisted or curved ridges.
+
 | Live object | After baking |
 |---|---|
 | Clay color map | Vertex colors |

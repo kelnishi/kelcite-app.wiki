@@ -97,13 +97,15 @@ While a tool is open, some keys take a meaning of their own within it.
 | Split | **X**, **Y**, **Z** | Align the plane to an axis |
 | Split | **↑** / **↓** (with Shift, ×10) | Move the plane |
 | Split | `\` | Flip the plane |
-| Repair | **Tab** | Patch all holes and fix normals |
+| Repair | **Tab** | Patch and weld all detected holes and cracks, and fix normals; a hole that already has a patch keeps it and its strategy |
+| Crack, Repair, Move | **Space** | On a focused row of Crack's list, Repair's hole list or Move's pivot list, selects it, as **Enter** does, and the tool stays open |
 | Repair | **G** | Toggle face groups for patches |
 | Paint | **Tab** / **Shift+Tab** | Cycle palette colors |
 | Paint | **Shift+scroll** | Resize the brush |
 | Paint | **Shift** with **+** | Add a color to the palette |
 | Paint | **Shift** (held) | Hide the ghost of the mesh's modifiers |
 | Scribe | **Tab** | Place a seed by clicking |
+| Scribe | **Esc** | End seed placement and keep Scribe open with its seeds and clustering; a second **Esc** closes Scribe |
 | Scribe | `\` | Switch output between face groups and traces |
 | Hair | **M** | Cycle the surface preview |
 | Rig | **Enter** | End the chain being placed |

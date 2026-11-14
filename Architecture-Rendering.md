@@ -70,7 +70,7 @@ The Rig tool's weight view colors each vertex by how strongly a [bone](Architect
 | Wireframe | Draws triangle edges over the surface as continuous lines at a weight Preferences sets. On a large mesh a worker lists each edge once, the wireframe wipes in across the model when the mesh's geometry finishes building, and turning it off gives back its memory |
 | Zebra stripes | Reflective stripes that show breaks in surface smoothness |
 | Face groups | Colors each face group, to check how a surface is divided |
-| Labels | The selection box's dimension labels |
+| Labels | The selection box's dimension labels, measurements and note flags |
 | X-ray | Draws a mesh transparent, so geometry inside it is visible |
 | Note flags | Shows a node's notes as a flag above it |
 | Light and dark themes | Chosen in Preferences; the view's overlays follow the theme |

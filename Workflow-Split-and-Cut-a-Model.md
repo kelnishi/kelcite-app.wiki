@@ -55,6 +55,14 @@ Hovering a strategy says what it does and when it falls back to Flat. The choice
 
 A cut that cannot be closed cleanly, such as a plane that skims a surface closer than the finest detail the model can hold, is refused with the place and the reason, and the body stays as it was. A plane that passes exactly through a mesh's vertices finds its cut; the plane the tool places when it opens, through the center of a UV sphere, is one.
 
+## Names and Loft joins
+
+Each piece keeps the names of the face groups it came with, and the face a cut closes is named **Cut face**. The pieces list in Objects in the order of their names, the Above side's first, so after a horizontal split the upper piece is the upper row and the names read `_A`, `_B` down the list (`_A0`, `_A1`, `_B0`, `_B1` when a side has several pieces).
+
+### Joining the two faces with a Loft
+
+A printed part that was split to fit the bed often needs a bridge between its halves once they move apart. Each selected cut in the Split panel has a **Loft split bodies** checkbox. Checked, the split puts a Trace on each of the two faces the cut leaves, named **Trace_A** on the piece above the plane and **Trace_B** on the piece below, and joins them with a [Loft](Workflow-Loft-Between-Shapes) on the lower piece. The Loft's sections take off from pins Split places on those faces: it leaves one face straight out and arrives straight into the other. It has no length until the pieces are moved apart, and it appears while you drag them, as soon as the gap allows. A cut whose face has a hole is not lofted, and an alert says so.
+
 ## Cutting along a Trace
 
 A plane is flat, and a cut along a model's own outline is not. A [Trace](Workflow-Trace-an-SVG-to-a-Mesh) drawn on the model sets that outline, and Split cuts along it.

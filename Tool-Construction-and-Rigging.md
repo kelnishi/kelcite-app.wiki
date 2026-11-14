@@ -30,6 +30,13 @@ A body that cuts or joins another with a [Boolean modifier](Tool-Modifiers) land
 
 Move has nothing to apply; you click **Dismiss** or press **Space** when done.
 
+- **Opening.** Opening the tool leaves the selection where it is, and an undo straight after opening does not move it.
+- **What Move can move.** Selecting only something Move cannot move, such as a Trace or a Wire, closes the tool, and the toolbar shows Move unavailable. A selection that also holds a body keeps Move open on the body, and so does clearing the selection.
+- **Rigs.** A selected rig moves, turns and scales as one body: the figure, its skeleton and its pose go together, from the gizmo, typed Position, Rotation and Scale values and the quick edits. Selecting the rigged mesh moves its rig, and each edit undoes on its own. **Drop**, **Align**, **Distribute** and **Stack** measure a rigged figure in the pose it stands in, not the shape it was bound in.
+- **Groups.** Typed Position, Rotation and Scale values apply to a selected group.
+- **Dragging.** Dragging a body updates only what depends on it: rigged characters, clay bodies with modifiers, hair walls, Lofts and note flags that the drag does not touch are not rebuilt, so a drag keeps up with the pointer. A rig being dragged is not posed again.
+- **Pins.** A pin's red, green and blue arrows turn with it while you rotate it, and a clay body's split plane on that pin turns with it. A pin you rotated keeps its direction when you select something else with Move open.
+
 ## Pin
 
 Pins mark where things attach. Some tools use a pin up: Text, for example, removes the pin it places its decal at. A pin's axes show which way it faces.
@@ -65,7 +72,7 @@ Trace draws paths on a mesh surface and can cut the surface along them into new 
 4. Turn on **Split mesh on apply** to re-cut the faces along each path, and **Re-paint face groups** to recolor the regions it makes.
 5. Click **Create Trace**, or press **Space**.
 
-Tracing a face group's border gives one closed trace per loop, also where two of the group's regions touch at a corner. A trace snaps to the mesh's edges across seams and on an STL, and the regions it paints stop at the trace. Splitting cuts the faces on both sides of a seam alike, so the regions can be painted afterward. On a mesh with an edge shared by three or more faces, applying a trace removes the faces left over there (a fin, or a face stored twice) and keeps two parts that meet along that edge closed, the same way every time the mesh loads.
+The border of a single named face group gets that group's name, such as "Top cap boundary". Tracing a face group's border gives one closed trace per loop, also where two of the group's regions touch at a corner. A trace snaps to the mesh's edges across seams and on an STL, and the regions it paints stop at the trace. Splitting cuts the faces on both sides of a seam alike, so the regions can be painted afterward. On a mesh with an edge shared by three or more faces, applying a trace removes the faces left over there (a fin, or a face stored twice) and keeps two parts that meet along that edge closed, the same way every time the mesh loads.
 
 A trace's points can be **corners**, where the path turns sharply instead of curving. A trace made from a face group's outline gets a corner wherever the outline meets a different neighboring group, so the outline of a box's face has the box's four corners. Corners show as orange diamonds, and each trace in the panel shows its corner count.
 
@@ -96,6 +103,16 @@ Jig is a wizard for constraints. Each item places the pins, wires and constraint
 1. Select a wire or pin and press **J**. Pressing **J** again adds an item from the selection.
 2. Set up each item in the Tool panel.
 3. Preview to run the solver, then apply.
+
+**Anchor Orient** places a pin by a click on a surface or an existing pin, as Pin Orient does, and Preview and Apply add what its form turns on:
+
+- **Stick to Surface**, on a plane, a mesh or a clay body, with an offset along the surface normal and **Align up to normal**.
+- A **Position Lock**.
+- An **Orient Lock**.
+
+Its surface, Position Lock and Orient Lock targets are picked with the crosshair or the list, as other references are, and the offset is a slider in the display unit. The item names what is missing before Apply: no option turned on, no surface chosen, or Align up to normal beside an Orient Lock.
+
+A pin's position constraint (Position Lock and Pin Position) and its surface snap move the pin's body to the target once, carrying the pin; Pin Distance does the same, and AABB Align moves a body's pins with it. During Preview, the pins of Pin Orient, Pin Position and Pin Distance items follow the solve, and deleting an item takes its pins and constraints out of the scene at once and solves again for the items that remain. **J** opens Jig with a pin on a mesh or clay body selected, such as the pin Apply just made, so a pin item can be added without selecting the body first.
 
 In the demo's **Jig** stop, a bounding-box alignment holds a block on one end of a base, and moving the base moves the block with it.
 

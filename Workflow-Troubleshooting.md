@@ -91,3 +91,15 @@ A panel group popped out to its own window comes back as a floating panel group 
 ## "Open without drawing the scene?" appears
 
 Kelcite asks only when an earlier session of that document really ended without closing. A document that is already open in another tab no longer triggers it.
+
+## A Loft shows a warning triangle in Objects
+
+The Loft cannot build, or builds a broken body. Hover the triangle for the reasons, which [Loft Between Shapes](Workflow-Loft-Between-Shapes#when-a-loft-cannot-build) lists. Sections that sit on each other, such as the two faces a split leaves, clear once the pieces are moved apart.
+
+## The tour's edits are not kept
+
+The tour starts over each time it opens. Its first edit offers **Save a copy**, which opens as a file of your own, and the tour's name at the top of the window saves a copy too. A tour file kept from an earlier version is removed if it was never edited; one you edited or renamed stays, under an address of its own, without its undo history.
+
+## Clicks in the scene stop selecting
+
+A click made while a Loft's body was rebuilding could leave every later click ignored, while band selection still worked. Kelcite 0.17.390 fixes this.

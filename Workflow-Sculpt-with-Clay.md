@@ -58,6 +58,12 @@ Opening the Clay tool with one SVG, text, closed Trace or closed Wire selected o
 - **Clearing the source.** The × in the source picker clears it. The Outline keeps its place and every setting, draws nothing until a source is picked, and the Inspector says so. Picking the same source again brings the body back on it where it now is, and picking another keeps the clay where it is and shows the new shape there.
 - **Size.** An Outline's selection box, measures and **Size** are its body's, through its taper and twist.
 
+An Outline, and a Sweep of an SVG or text, follows the drawing's own curves, so a circle is round instead of showing a flat face every two SVG units. Overlapping shapes, strokes and a Corner radius still read the outline as they did. A Corner radius that rounds away the whole Outline says so under the slider, and the body stays empty until the radius is smaller. Dragging Corner radius keeps the interface responsive, and the body shows the last value when you let go.
+
+### Sweep
+
+A **Sweep** carries a section along a Wire as clay, so it bends with the Wire and stays editable until baked. The section is an SVG, text, a closed Trace or a closed Wire, and the Path is the Wire. The Sweep's card in the Info panel picks the **Section** and the **Path** and sets **Taper** and **Twist** over its length. It follows its section and its Wire as they change, and it shades smooth along a bend; a sharp corner, where a pin's tangent weight is 0, stays an exact miter. Where the Wire bends tighter than the section is wide, the Sweep keeps its last shape and the card says where the Wire folds. A scene with a clay Sweep saves as file format version 5, so an older Kelcite opens it as far as it can and says it came from a newer one. A large Sweep draws a still view once, and while the camera moves or a pin or slider is dragged it draws at a quarter of the pixels, sharpening when you stop. The demo's **Clay sweep** stop shows one.
+
 A baked Profile has a face group for each wall (each side of a Polygon, each facet of a Star, each run of an Outline between corners) and one for each cap, so [Paint](Workflow-Paint-Decals-and-Texture-Maps) and [Trace](Workflow-Trace-an-SVG-to-a-Mesh) can pick a wall or a cap's rim. The demo's **Clay profile** stop shows a star outline and the twisted, rounded knob made from it.
 
 ## Joining and cutting clay
